@@ -259,7 +259,7 @@ button:disabled {
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--btn-primary-bg) 28%, transparent);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   transition:
     background-color 220ms var(--ease-luxury),
     border-color 220ms var(--ease-luxury),
@@ -273,7 +273,7 @@ button:disabled {
   border-color: var(--btn-primary-hover);
   color: var(--btn-primary-text);
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--btn-primary-bg) 40%, transparent);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .btn-primary:active {
@@ -331,7 +331,7 @@ button:disabled {
   color: var(--btn-outline-hover-text);
   background-color: var(--btn-outline-hover-bg);
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--btn-outline-border) 18%, transparent);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
 .btn-outline:active {
@@ -358,39 +358,22 @@ button:disabled {
 }
 
 /* =========================================================
-   GRADIENTS
+   TEXT UTILITIES (no gradients)
    ========================================================= */
 .gradient-gold-text {
-  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 50%, var(--color-gold) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-gold);
   display: inline-block;
 }
 
 .gradient-gold {
-  background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 50%, var(--color-gold-dark) 100%);
+  background: var(--color-gold);
 }
 
 /* =========================================================
-   HERO GLOW
+   HERO BACKGROUND (clean, no glow)
    ========================================================= */
 .hero-glow {
-  position: absolute;
-  top: -15%; left: 50%;
-  transform: translateX(-50%);
-  width: 900px; height: 700px;
-  background: none;
-  pointer-events: none;
-  z-index: 0;
-  filter: none;
-}
-
-.dark .hero-glow {
-  background: radial-gradient(ellipse at center,
-    rgba(79, 209, 154, 0.12) 0%,
-    rgba(30, 138, 94, 0.05) 50%,
-    transparent 75%);
+  display: none;
 }
 
 /* =========================================================
@@ -413,83 +396,45 @@ button:disabled {
 }
 
 /* =========================================================
-   BRAND LOGO — crisp di dark dan light mode
-   Logo sudah berwarna emerald, tidak perlu filter.
-   Light mode: shadow tipis agar terlihat di background putih.
-   Dark mode: glow emerald halus.
+   BRAND LOGO (clean, no glow)
    ========================================================= */
 .brand-logo {
-  /* tidak ada filter — logo sudah emerald by design */
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.15));
+  filter: none;
 }
 
 .dark .brand-logo {
-  filter: drop-shadow(0 0 8px rgba(79, 209, 154, 0.25));
+  filter: none;
 }
 
 /* =========================================================
-   PROJECT CARDS — premium editorial glass cards
-   Dual-mode safe: semua warna pakai CSS vars
+   PROJECT CARDS (clean, no gradients/glow)
    ========================================================= */
 .project-card {
   position: relative;
   isolation: isolate;
   background: var(--color-surface) !important;
-  box-shadow:
-    0 1px 3px rgba(0,0,0,0.08),
-    0 8px 24px -8px rgba(0,0,0,0.14);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
   transition:
     transform 300ms var(--ease-luxury),
     border-color 300ms ease,
     box-shadow 300ms ease;
 }
 
-/* Subtle emerald top-edge highlight */
+/* Remove gradient overlays */
 .project-card::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 10%; right: 10%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-gold) 60%, transparent), transparent);
-  opacity: 0;
-  transition: opacity 300ms ease;
-  pointer-events: none;
+  display: none;
 }
 
-/* Inner shine overlay */
 .project-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--color-gold) 8%, transparent) 0%,
-    transparent 30%,
-    transparent 70%,
-    color-mix(in srgb, var(--color-gold) 4%, transparent) 100%
-  );
-  opacity: 0;
-  transition: opacity 300ms ease;
+  display: none;
 }
 
 .project-card:hover,
 .project-card:focus-visible {
-  border-color: color-mix(in srgb, var(--color-gold) 60%, var(--color-border)) !important;
-  box-shadow:
-    0 4px 6px rgba(0,0,0,0.05),
-    0 20px 48px -16px color-mix(in srgb, var(--color-gold) 40%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--color-gold) 20%, transparent) inset;
-  transform: translateY(-6px) !important;
+  border-color: var(--color-gold) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-4px) !important;
 }
-
-.project-card:hover::before,
-.project-card:focus-visible::before { opacity: 1; }
-
-.project-card:hover::after,
-.project-card:focus-visible::after { opacity: 1; }
 
 .project-card:focus-visible {
   outline: 2px solid var(--color-gold);
@@ -498,7 +443,7 @@ button:disabled {
 
 /* Image container bg */
 .project-card > div:first-child {
-  background: color-mix(in srgb, var(--color-border) 80%, var(--color-surface)) !important;
+  background: var(--color-surface) !important;
 }
 
 /* Zoom-shimmer wrapper ensure z-stacking */
@@ -529,64 +474,46 @@ button:disabled {
 }
 
 /* =========================================================
-   SECTION BACKGROUNDS — subtle alternating + glow accents
+   SECTION BACKGROUNDS (clean, no glows)
    ========================================================= */
 
-/* Projects section — very subtle top glow */
 #projects {
-  background:
-    radial-gradient(ellipse 80% 30% at 50% 0%, color-mix(in srgb, var(--color-gold) 4%, transparent), transparent 60%),
-    var(--color-bg) !important;
+  background: var(--color-bg) !important;
 }
 
-/* About section — offset glow */
 #about {
-  background:
-    radial-gradient(ellipse 60% 40% at 90% 50%, color-mix(in srgb, var(--color-gold) 4%, transparent), transparent 60%),
-    var(--color-bg) !important;
+  background: var(--color-bg) !important;
 }
 
-/* Experience section — subtle grid lines */
 #experience {
-  background:
-    radial-gradient(ellipse 70% 40% at 10% 60%, color-mix(in srgb, var(--color-gold) 4%, transparent), transparent 60%),
-    var(--color-bg) !important;
+  background: var(--color-bg) !important;
 }
 
-/* Contact section — stronger glow */
 #contact {
-  background:
-    radial-gradient(ellipse 65% 35% at 50% 100%, color-mix(in srgb, var(--color-gold) 5%, transparent), transparent 65%),
+  background: var(--color-bg) !important;
+}
     var(--color-bg) !important;
 }
 
 .dark #projects {
-  background:
-    radial-gradient(ellipse 80% 30% at 50% 0%, rgba(79,209,154,0.055), transparent 65%),
-    var(--color-bg) !important;
+  background: var(--color-bg) !important;
 }
 .dark #about {
-  background:
-    radial-gradient(ellipse 60% 40% at 90% 50%, rgba(79,209,154,0.045), transparent 60%),
-    var(--color-bg) !important;
+  background: var(--color-bg) !important;
 }
 .dark #experience {
-  background:
-    radial-gradient(ellipse 70% 40% at 10% 60%, rgba(79,209,154,0.045), transparent 60%),
-    var(--color-bg) !important;
+  background: var(--color-bg) !important;
 }
 .dark #contact {
-  background:
-    radial-gradient(ellipse 65% 40% at 50% 100%, rgba(79,209,154,0.06), transparent 65%),
-    var(--color-bg) !important;
+  background: var(--color-bg) !important;
 }
 
 /* =========================================================
-   SECTION DIVIDERS — emerald accent line between sections
+   SECTION DIVIDERS (clean, no gradient)
    ========================================================= */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, var(--color-border) 30%, var(--color-gold) 50%, var(--color-border) 70%, transparent 100%);
+  background: var(--color-border);
   opacity: 0.7;
 }
 
@@ -643,7 +570,7 @@ button:disabled {
 }
 
 /* =========================================================
-   TIMELINE ENHANCEMENTS
+   TIMELINE ENHANCEMENTS (clean, no gradient)
    ========================================================= */
 .timeline-line {
   position: absolute;
@@ -651,7 +578,7 @@ button:disabled {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: linear-gradient(to bottom, var(--color-gold) 0%, var(--color-border) 30%, var(--color-border) 100%);
+  background: var(--color-border);
 }
 
 .timeline-dot {
@@ -666,7 +593,7 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 260ms ease, box-shadow 260ms ease;
+  transition: border-color 260ms ease;
 }
 
 .timeline-dot::after {
@@ -679,11 +606,10 @@ button:disabled {
 
 .timeline-item:hover .timeline-dot {
   border-color: var(--color-gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 20%, transparent);
 }
 
 /* =========================================================
-   CONTACT CARDS — hover glow
+   CONTACT CARDS (clean, no gradient/glow)
    ========================================================= */
 .contact-card {
   position: relative;
@@ -695,21 +621,14 @@ button:disabled {
 }
 
 .contact-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--color-gold) 6%, transparent) 0%, transparent 50%);
-  opacity: 0;
-  transition: opacity 300ms ease;
-  pointer-events: none;
+  display: none;
 }
 
 .contact-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--color-gold) 30%, transparent);
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
 }
-
-.contact-card:hover::before { opacity: 1; }
 
 /* =========================================================
    SCROLL REVEAL ANIMATIONS
@@ -837,11 +756,13 @@ button:disabled {
 .animate-fade-up { animation: fade-up 0.6s var(--ease-luxury) forwards; }
 
 /* =========================================================
-   NAVBAR BLUR
+   NAVBAR (clean, no blur)
    ========================================================= */
 .navbar-blur {
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* =========================================================
@@ -1017,9 +938,7 @@ button:disabled {
   min-height: min(600px, calc(92vh - 64px));
   place-items: center;
   padding: clamp(1.25rem, 5vw, 3rem);
-  background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--color-gold) 12%, transparent), transparent 58%),
-    var(--color-bg);
+  background: var(--color-bg);
   color: var(--color-text);
 }
 
@@ -1039,7 +958,7 @@ button:disabled {
   background: color-mix(in srgb, var(--color-gold) 14%, var(--color-surface));
   color: var(--color-gold);
   font-size: 1.6rem;
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--color-gold) 16%, transparent);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
 .game-result__eyebrow {
