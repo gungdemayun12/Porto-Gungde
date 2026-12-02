@@ -11,6 +11,7 @@ import './ProjectPoster.css';
 
 /* One accent per project, so the grid reads as a set but each card is distinct. */
 const ACCENTS = {
+  'gungdev-ai-chatbot': '#E5764C',
   'bali-play-golf': '#2FA36B',
   'ubud-digital-creative': '#C9A24B',
   'undangan-digital-sony-dan-dewi': '#D1547F',
