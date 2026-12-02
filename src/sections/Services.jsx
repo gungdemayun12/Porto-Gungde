@@ -1,19 +1,18 @@
 /**
  * Services — ringkasan layanan web dan pemasaran digital
  */
-import { Code2, Globe, Megaphone, PanelsTopLeft, Workflow } from 'lucide-react';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
 import { servicesData } from '../data/services';
 
-// Mapping ikon
+// Mapping ikon Font Awesome
 const iconMap = {
-  Globe,
-  Code2,
-  Megaphone,
-  PanelsTopLeft,
-  Workflow,
+  Globe: 'fa-solid fa-globe',
+  Code2: 'fa-solid fa-code',
+  Megaphone: 'fa-solid fa-bullhorn',
+  PanelsTopLeft: 'fa-solid fa-table-columns',
+  Workflow: 'fa-solid fa-diagram-project',
 };
 
 export default function Services() {
@@ -31,7 +30,7 @@ export default function Services() {
         <div className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6
           transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           {servicesData.map((service, i) => {
-            const Icon = iconMap[service.icon];
+            const iconClass = iconMap[service.icon] || iconMap.Code2;
             const title = service.title[lang] || service.title.en;
             const description = service.description[lang] || service.description.en;
 
@@ -45,7 +44,7 @@ export default function Services() {
                 {/* Ikon */}
                 <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4
                   group-hover:bg-gold/20 transition-colors duration-300">
-                  {Icon && <Icon size={21} strokeWidth={1.7} className="text-gold" />}
+                  <i className={`${iconClass} text-lg text-gold`} aria-hidden="true" />
                 </div>
 
                 {/* Judul */}

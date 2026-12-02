@@ -4,7 +4,6 @@
  */
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { X, ArrowUpRight } from 'lucide-react';
 import { useLang } from '../../hooks/useLang';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CONTACT, whatsappLink } from '../../data/contact';
@@ -162,7 +161,7 @@ export default function MobileMenu({
                   transition-all duration-300 ease-out
                   cursor-pointer active:scale-95 shadow-xs"
               >
-                <X size={16} strokeWidth={2} />
+                <i className="fa-solid fa-xmark text-base" aria-hidden="true" />
               </button>
             </div>
 
@@ -216,14 +215,13 @@ export default function MobileMenu({
                         {navLabels[id]}
                       </span>
                     </div>
-                    <ArrowUpRight
-                      size={16}
-                      strokeWidth={2}
-                      className={`text-gold transition-all duration-300 ease-out ${
+                    <i
+                      className={`fa-solid fa-arrow-up-right text-xs text-gold transition-all duration-300 ease-out ${
                         isActive
                           ? 'opacity-100 translate-x-0'
                           : 'opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0'
                       }`}
+                      aria-hidden="true"
                     />
                   </motion.button>
                 );
@@ -291,7 +289,7 @@ export default function MobileMenu({
 
               <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted">
                 <i className="fa-solid fa-location-dot text-xs text-gold" aria-hidden="true" />
-                <span>{CONTACT.locationShort}</span>
+                <span>{CONTACT.location}</span>
               </div>
             </motion.div>
           </motion.aside>

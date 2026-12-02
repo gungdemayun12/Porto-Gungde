@@ -3,7 +3,6 @@
  * High-contrast colors in both dark and light mode, matched dual button CTA.
  */
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import SectionTitle from '../components/ui/SectionTitle';
 import Button from '../components/ui/Button';
 import { useLang } from '../hooks/useLang';
@@ -170,7 +169,7 @@ export default function Contact() {
                 style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-whatsapp)' }}
               >
                 <span>{isId ? 'Buka WhatsApp' : 'Open WhatsApp'}</span>
-                <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <i className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
               </div>
             </a>
 
@@ -247,7 +246,7 @@ export default function Contact() {
                 style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-gold-text)' }}
               >
                 <span>{isId ? 'Kirim Pesan Email' : 'Send An Email'}</span>
-                <ArrowUpRight size={16} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                <i className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
               </a>
             </div>
 
@@ -282,14 +281,14 @@ export default function Contact() {
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold" style={{ color: 'var(--color-gold-text)' }}>
                     <i className="fa-regular fa-clock text-xs text-gold" aria-hidden="true" />
-                    <span>UTC+8 (WITA)</span>
+                    <span>UTC+8</span>
                   </div>
                 </div>
                 <h3 className="text-lg font-bold mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}>
                   {isId ? 'Lokasi & Zona Waktu' : 'Location & Timezone'}
                 </h3>
                 <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>
-                  {CONTACT.location}
+                  Bali
                 </p>
                 <p className="text-xs sm:text-sm mt-1.5" style={{ color: 'var(--color-muted)' }}>
                   {isId ? 'Bekerja secara remote untuk klien lokal dan global' : 'Working remotely with local and global clients'}

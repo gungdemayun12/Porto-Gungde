@@ -1,21 +1,17 @@
 /**
  * About — dual-mode safe, Font Awesome icons, matched dual button pair.
  */
-import { MapPin, CheckCircle2 } from 'lucide-react';
 import gungdePhoto from '../assets/gungde.webp';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { CONTACT } from '../data/contact';
-import { projectCounts, firstProjectYear } from '../data/stats';
+import { projectCounts } from '../data/stats';
 import Button from '../components/ui/Button';
 
 // Angka di kartu About dihitung dari data proyek & pengalaman yang sebenarnya.
-const yearsBuilding = new Date().getFullYear() - firstProjectYear + 1;
 const STAT_ITEMS = [
   { value: `${projectCounts.total}`, icon: 'fa-solid fa-briefcase', label: { en: 'Projects', id: 'Proyek' } },
   { value: `${projectCounts.mobile}`, icon: 'fa-solid fa-mobile-screen-button', label: { en: 'Android Apps', id: 'Aplikasi Android' } },
-  { value: `${yearsBuilding}+`, icon: 'fa-solid fa-route', label: { en: 'Years Building', id: 'Tahun Berkarya' } },
 ];
 
 const SKILLS = [
@@ -93,26 +89,12 @@ export default function About() {
                     decoding="async"
                   />
                   <div className="absolute inset-0 bg-transparent pointer-events-none" />
-                  {/* Location badge */}
-                  <div
-                    className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full px-3.5 py-1.5"
-                    style={{
-                      background: '#111815',
-                      border: '1px solid rgba(255,255,255,0.15)',
-                      backdropFilter: 'none',
-                      WebkitBackdropFilter: 'none',
-                      color: '#fff',
-                    }}
-                  >
-                    <MapPin size={12} style={{ color: 'var(--color-gold)' }} />
-                    <span className="text-[11px] font-mono font-medium">{CONTACT.locationShort}</span>
-                  </div>
                 </div>
               </div>
 
               {/* Stats row */}
               <div
-                className="mt-4 grid grid-cols-3 rounded-xl overflow-hidden"
+                className="mt-4 grid grid-cols-2 rounded-xl overflow-hidden"
                 style={{
                   border: '1px solid var(--color-border)',
                   background: 'var(--color-surface)',
@@ -337,7 +319,7 @@ export default function About() {
 
             {/* Disclaimer / reassurance note */}
             <div className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--color-muted)' }}>
-              <CheckCircle2 size={14} style={{ color: 'var(--color-gold)', flexShrink: 0 }} />
+              <i className="fa-solid fa-circle-check text-sm" style={{ color: 'var(--color-gold)', flexShrink: 0 }} aria-hidden="true" />
               <span>
                 {isId
                   ? 'Fokus pada hasil nyata, kepuasan klien, dan komunikasi yang transparan.'

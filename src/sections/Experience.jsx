@@ -2,9 +2,7 @@
  * Experience — clean 2-column timeline, fully dual-mode safe.
  * Font Awesome icons, high contrast text, matched dual button CTA.
  */
-import { MapPin } from 'lucide-react';
 import SectionTitle from '../components/ui/SectionTitle';
-import Button from '../components/ui/Button';
 import { useLang } from '../hooks/useLang';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { experienceData } from '../data/experience';
@@ -23,28 +21,6 @@ const EDUCATION = [
       id: 'Sedang menempuh pendidikan tinggi di bidang Teknologi Informasi untuk memperluas pemahaman tentang komputasi dan penerapan teknologi dalam menyelesaikan kebutuhan nyata.',
     },
     location: 'Indonesia',
-  },
-  {
-    year: '2021 — 2024',
-    yearId: '2021 — 2024',
-    institution: { en: 'SMA Dwijendra Denpasar', id: 'SMA Dwijendra Denpasar' },
-    field: { en: 'Senior High School', id: 'Sekolah Menengah Atas' },
-    description: {
-      en: 'Completed senior high school at SMA Dwijendra Denpasar, continuing general education and developing the learning foundation for further study.',
-      id: 'Menyelesaikan pendidikan SMA di SMA Dwijendra Denpasar, melanjutkan pendidikan umum dan membangun dasar pembelajaran untuk studi berikutnya.',
-    },
-    location: 'Denpasar, Bali',
-  },
-  {
-    year: '2018 — 2021',
-    yearId: '2018 — 2021',
-    institution: { en: 'SMP Negeri 5 Sukawati', id: 'SMP Negeri 5 Sukawati' },
-    field: { en: 'Junior High School', id: 'Sekolah Menengah Pertama' },
-    description: {
-      en: 'Completed junior high school at SMP Negeri 5 Sukawati, establishing the foundation for continued education.',
-      id: 'Menyelesaikan pendidikan SMP di SMP Negeri 5 Sukawati sebagai dasar untuk melanjutkan pendidikan ke jenjang berikutnya.',
-    },
-    location: 'Sukawati, Bali',
   },
 ];
 
@@ -97,7 +73,6 @@ export default function Experience() {
   const titleRef = useScrollReveal();
   const workRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
   const eduRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
-  const ctaRef = useScrollReveal({ rootMargin: '0px 0px -20px 0px' });
   const isId = lang === 'id';
 
   return (
@@ -176,7 +151,7 @@ export default function Experience() {
                       {/* Location */}
                       {item.location && (
                         <div className="flex items-center gap-1.5 mt-3">
-                          <MapPin size={12} style={{ color: 'var(--color-gold)' }} />
+                          <i className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
                           <span
                             className="text-xs font-mono font-medium"
                             style={{ color: 'var(--color-muted)' }}
@@ -244,7 +219,7 @@ export default function Experience() {
                         {item.description[lang] || item.description.en}
                       </p>
                       <div className="flex items-center gap-1.5">
-                        <MapPin size={12} style={{ color: 'var(--color-gold)' }} />
+                        <i className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
                         <span
                           className="text-xs font-mono font-medium"
                           style={{ color: 'var(--color-muted)' }}
@@ -258,51 +233,6 @@ export default function Experience() {
               </div>
 
             </div>
-          </div>
-        </div>
-
-        {/* CTA bottom — matched dual button pair */}
-        <div
-          ref={ctaRef}
-          className="sr-fade-up mt-14 pt-10 flex flex-col sm:flex-row items-center justify-between gap-6"
-          style={{ borderTop: '1px solid var(--color-border)' }}
-        >
-          <div>
-            <p
-              className="text-lg font-bold mb-1"
-              style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
-            >
-              {isId ? 'Tertarik bekerja sama dengan saya?' : 'Interested in working together?'}
-            </p>
-            <p className="text-sm font-medium" style={{ color: 'var(--color-muted)' }}>
-              {isId ? 'Mari diskusikan ide dan kebutuhan proyek Anda.' : "Let's discuss your ideas and project requirements."}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center w-full sm:w-auto">
-            <Button
-              variant="primary"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              <i className="fa-solid fa-paper-plane text-sm" aria-hidden="true" />
-              <span>{isId ? 'Hubungi Saya' : 'Get In Touch'}</span>
-            </Button>
-
-            <Button
-              variant="outline"
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              <i className="fa-solid fa-layer-group text-sm" aria-hidden="true" />
-              <span>{isId ? 'Lihat Proyek' : 'View Projects'}</span>
-            </Button>
           </div>
         </div>
       </div>

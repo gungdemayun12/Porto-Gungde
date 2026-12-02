@@ -10,7 +10,7 @@
 
 export const experienceData = [
   {
-    year: '2025 — Sekarang',
+    year: '2025 — Now',
     yearId: '2025 — Sekarang',
     type: 'work',
     role: { en: 'Freelance Web Developer', id: 'Freelance Web Developer' },
@@ -22,15 +22,15 @@ export const experienceData = [
     },
   },
   {
-    year: '2025',
-    yearId: '2025',
+    year: 'July — November 2026',
+    yearId: 'Juli — November 2026',
     type: 'work',
     role: { en: 'Web Developer & Digital Marketing Intern', id: 'Magang Web Developer & Digital Marketing' },
     company: { en: 'Artsyana ID', id: 'Artsyana ID' },
     location: 'Bali, Indonesia',
     description: {
-      en: 'A four-month internship covering development and marketing. I built and maintained client websites, optimised SEO so they ranked better on Google, ran digital marketing campaigns including Meta Ads, and created product listings on travel marketplaces such as Viator and GetYourGuide.',
-      id: 'Magang selama empat bulan yang mencakup pengembangan dan pemasaran. Saya membangun serta merawat website klien, melakukan optimasi SEO agar lebih mudah ditemukan di Google, menjalankan pemasaran digital termasuk Meta Ads, dan membuat produk di marketplace travel seperti Viator dan GetYourGuide.',
+      en: 'An internship covering development and marketing. I built and maintained client websites, optimised SEO so they ranked better on Google, ran digital marketing campaigns including Meta Ads, and created product listings on travel marketplaces such as Viator and GetYourGuide.',
+      id: 'Magang yang mencakup pengembangan dan pemasaran. Saya membangun serta merawat website klien, melakukan optimasi SEO agar lebih mudah ditemukan di Google, menjalankan pemasaran digital termasuk Meta Ads, dan membuat produk di marketplace travel seperti Viator dan GetYourGuide.',
     },
   },
 ];

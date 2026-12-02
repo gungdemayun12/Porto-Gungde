@@ -2,7 +2,6 @@
  * NotFound — halaman 404 bertema emas
  */
 import { useNavigate } from 'react-router-dom';
-import { Home, ArrowLeft } from 'lucide-react';
 import { useLang } from '../hooks/useLang';
 import Button from '../components/ui/Button';
 
@@ -32,12 +31,12 @@ export default function NotFound() {
 
         <div className="flex flex-wrap gap-4 justify-center">
           <Button onClick={() => navigate('/')}>
-            <Home size={18} />
+            <i className="fa-solid fa-house text-sm" aria-hidden="true" />
             {t.notFound.backHome}
           </Button>
 
           <Button variant="outline" onClick={() => navigate(-1)}>
-            <ArrowLeft size={18} />
+            <i className="fa-solid fa-arrow-left text-sm" aria-hidden="true" />
             Go Back
           </Button>
         </div>

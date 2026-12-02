@@ -472,30 +472,13 @@
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.02em;
-  background: linear-gradient(
-    100deg,
-    var(--color-gold-dark) 0%,
-    var(--color-gold) 30%,
-    var(--color-gold-light) 50%,
-    var(--color-gold) 70%,
-    var(--color-gold-dark) 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: hero-shimmer 9s linear infinite;
+  background: transparent;
+  color: var(--color-gold-text);
+  -webkit-text-fill-color: currentColor;
 }
 
 .dark .hero-title__line--accent em {
-  background-image: linear-gradient(
-    100deg,
-    #1e8a5e 0%,
-    #4fd19a 30%,
-    #c9f7dd 50%,
-    #4fd19a 70%,
-    #1e8a5e 100%
-  );
+  color: var(--color-gold-text);
 }
 
 /* ---------- Deskripsi ---------- */
