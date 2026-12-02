@@ -492,8 +492,6 @@ button:disabled {
 #contact {
   background: var(--color-bg) !important;
 }
-    var(--color-bg) !important;
-}
 
 .dark #projects {
   background: var(--color-bg) !important;
