@@ -14,18 +14,19 @@
   user-select: none;
 }
 
-/* Mobile optimization: smaller scale to prevent overlapping badge */
+/* Mobile: no artificial scaling — keep the same card size as desktop.
+   The stage height is controlled by Hero.css instead. */
 @media (max-width: 639px) {
   .lanyard-wrapper {
-    min-height: 320px;
-    transform: scale(0.75);
-    margin-top: -1rem;
+    min-height: 400px;
+    transform: none;
+    margin-top: 0;
   }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
   .lanyard-wrapper {
-    min-height: 350px;
-    transform: scale(0.85);
+    min-height: 420px;
+    transform: none;
   }
 }

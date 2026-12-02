@@ -46,17 +46,13 @@ export default function Lanyard({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Optimize camera settings for mobile
-  const cameraSettings = useMemo(() => ({
-    position: isMobile ? [0, 0, 24] : position,
-    fov: isMobile ? 18 : fov,
-  }), [isMobile, position, fov]);
-
+  // Framing kamera sama dengan desktop agar kartu tetap besar dan terbaca.
+  // Optimasi mobile hanya di DPR, antialias, dan physics — bukan ukuran.
   return (
     <div className="lanyard-wrapper" style={{ touchAction: isMobile ? 'pan-y' : 'none' }}>
       <Canvas
-        camera={cameraSettings}
-        dpr={isMobile ? 0.7 : [1, 1.5]}
+        camera={{ position, fov }}
+        dpr={isMobile ? 0.85 : [1, 1.5]}
         frameloop="always"
         gl={{
           alpha: transparent,
