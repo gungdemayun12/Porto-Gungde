@@ -4,6 +4,13 @@
    Motion handles the fades; this file only owns the look.
    ========================================================= */
 
+.translating.translating { background: var(--color-bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.translating.translating::before { background: none; }
+.translating__panel.translating__panel::before,
+.translating__fill.translating__fill { background: var(--color-gold); }
+.translating__lang--target.translating__lang--target { box-shadow: none; }
+.translating__stage.translating__stage { background: #111815; box-shadow: none; }
+
 .translating {
   position: fixed;
   inset: 0;

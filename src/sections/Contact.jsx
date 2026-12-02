@@ -60,7 +60,7 @@ export default function Contact() {
           >
             <div
               className="absolute -right-16 -top-16 w-48 h-48 rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--color-gold) 7%, transparent), transparent 70%)' }}
+              style={{ background: 'none' }}
             />
             <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="max-w-xl">
@@ -129,7 +129,7 @@ export default function Contact() {
             >
               <div
                 className="absolute -right-10 -top-10 w-32 h-32 rounded-full pointer-events-none"
-                style={{ background: 'var(--color-whatsapp-bg)', filter: 'blur(30px)' }}
+                style={{ background: 'var(--color-whatsapp-bg)', display: 'none' }}
               />
               <div>
                 <div className="flex items-center justify-between mb-5">
@@ -189,7 +189,7 @@ export default function Contact() {
             >
               <div
                 className="absolute -right-10 -top-10 w-32 h-32 rounded-full pointer-events-none"
-                style={{ background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)', filter: 'blur(30px)' }}
+                style={{ background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)', display: 'none' }}
               />
               <div>
                 <div className="flex items-center justify-between mb-5">
@@ -266,7 +266,7 @@ export default function Contact() {
             >
               <div
                 className="absolute -right-10 -top-10 w-32 h-32 rounded-full pointer-events-none"
-                style={{ background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)', filter: 'blur(30px)' }}
+                style={{ background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)', display: 'none' }}
               />
               <div>
                 <div className="flex items-center justify-between mb-5">

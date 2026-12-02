@@ -53,13 +53,13 @@ function ProjectCard({ project, lang, onClick, index }) {
           <span
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-wide shadow-sm"
             style={{
-              background: 'rgba(7,11,9,0.82)',
+              background: '#111815',
               color: isApp ? 'var(--app-accent-text, #C9F7DD)' : '#C9F7DD',
               border: isApp
                 ? '1px solid var(--app-accent-border, rgba(253,82,15,0.55))'
                 : '1px solid rgba(79,209,154,0.38)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
+              backdropFilter: 'none',
+              WebkitBackdropFilter: 'none',
             }}
           >
             {isApp ? (
@@ -84,8 +84,8 @@ function ProjectCard({ project, lang, onClick, index }) {
                 background: 'rgba(var(--app-accent-rgb, 199,67,11), 0.92)',
                 color: '#FFF3EC',
                 border: '1px solid rgba(255,255,255,0.34)',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
+                backdropFilter: 'none',
+                WebkitBackdropFilter: 'none',
               }}
             >
               <i className="fa-brands fa-android text-[9px]" aria-hidden="true" />
@@ -96,11 +96,11 @@ function ProjectCard({ project, lang, onClick, index }) {
             <span
               className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono font-semibold shadow-sm"
               style={{
-                background: 'rgba(7,11,9,0.82)',
+                background: '#111815',
                 color: '#C9F7DD',
                 border: '1px solid rgba(79,209,154,0.28)',
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)',
+                backdropFilter: 'none',
+                WebkitBackdropFilter: 'none',
               }}
             >
               <i className="fa-regular fa-images text-[9px]" aria-hidden="true" />
@@ -231,7 +231,7 @@ export default function Projects() {
                   background: isActive ? 'var(--color-gold)' : 'var(--color-surface)',
                   color: isActive ? 'var(--color-on-accent)' : 'var(--color-text)',
                   border: isActive ? '1.5px solid var(--color-gold)' : '1px solid var(--color-border)',
-                  boxShadow: isActive ? '0 4px 14px -4px color-mix(in srgb, var(--color-gold) 50%, transparent)' : '0 1px 3px rgba(0,0,0,0.06)',
+                  boxShadow: isActive ? '0 2px 6px rgba(0,0,0,0.12)' : '0 1px 3px rgba(0,0,0,0.06)',
                 }}
               >
                 <i

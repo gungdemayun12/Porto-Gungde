@@ -1190,8 +1190,8 @@ function BlockEscape({ lang, onClose }) {
                     width: `calc(${(piece.direction === 'h' ? piece.length : 1) * cellPercent}% - 6px)`,
                     height: `calc(${(piece.direction === 'v' ? piece.length : 1) * cellPercent}% - 6px)`,
                     background: isTarget
-                      ? 'linear-gradient(135deg, #0f9d68, #064e3b)'
-                      : `linear-gradient(135deg, ${colors[index % colors.length]}, ${colors[(index + 2) % colors.length]})`,
+                      ? '#064e3b'
+                      : colors[index % colors.length],
                     borderColor: isSelected ? '#a7f3d0' : isTarget ? '#34d399' : 'rgba(255,255,255,0.3)',
                     boxShadow: isSelected ? '0 0 0 3px rgba(79,209,154,0.42), 0 8px 18px rgba(0,0,0,0.2)' : undefined,
                     zIndex: isSelected ? 2 : 1,

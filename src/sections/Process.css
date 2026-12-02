@@ -1,3 +1,8 @@
+.process-card.process-card.process-card { background: var(--color-surface); }
+.process-card.process-card::before,
+.process-card__footer.process-card__footer > span:first-child { background: var(--process-gold); }
+.dark .process-card.process-card:hover { box-shadow: 0 8px 20px rgb(0 0 0 / 20%); }
+
 .process-grid {
   --process-gold: var(--color-gold);
   position: relative;

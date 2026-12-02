@@ -3,6 +3,13 @@
    Sizes are container-relative (cqw) so the composition scales
    cleanly from a 280px card to a full-width detail hero.
    ========================================================= */
+.app-preview.app-preview { background: #111815; }
+.app-preview__glow, .app-preview__grid { display: none; }
+.app-phone.app-phone { background: #202923; box-shadow: 0 12px 24px rgb(0 0 0 / 35%); }
+.app-preview .app-phone__screen { background: #101914; }
+.app-preview .app-phone__map { background: #17251d; }
+.app-preview .app-phone__gps i { box-shadow: none; }
+
 .app-preview {
   --app-accent: #fd520f;
   --app-accent-soft: rgba(253, 82, 15, 0.16);

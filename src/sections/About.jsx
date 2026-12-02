@@ -92,15 +92,15 @@ export default function About() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-transparent pointer-events-none" />
                   {/* Location badge */}
                   <div
                     className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full px-3.5 py-1.5"
                     style={{
-                      background: 'rgba(7,11,9,0.80)',
+                      background: '#111815',
                       border: '1px solid rgba(255,255,255,0.15)',
-                      backdropFilter: 'blur(10px)',
-                      WebkitBackdropFilter: 'blur(10px)',
+                      backdropFilter: 'none',
+                      WebkitBackdropFilter: 'none',
                       color: '#fff',
                     }}
                   >
@@ -262,7 +262,7 @@ export default function About() {
                   {/* Corner accent */}
                   <span
                     className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: 'linear-gradient(90deg, var(--color-gold), transparent)' }}
+                    style={{ background: 'var(--color-gold)' }}
                   />
                   <div className="flex items-start gap-3.5">
                     <div

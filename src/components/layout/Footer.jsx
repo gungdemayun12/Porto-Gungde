@@ -40,14 +40,14 @@ export default function Footer() {
       {/* Garis aksen gradasi emas */}
       <div
         className="h-[1.5px] w-full"
-        style={{ background: 'linear-gradient(90deg, transparent, var(--color-gold), transparent)' }}
+        style={{ background: 'var(--color-border)' }}
       />
 
       {/* Cahaya lembut di sudut — dekoratif */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[38rem] h-[20rem] blur-[90px] opacity-[0.10]"
-        style={{ background: 'radial-gradient(circle, var(--color-gold), transparent 70%)' }}
+        style={{ background: 'none' }}
       />
 
       <div className="container-main relative pt-14 pb-8">

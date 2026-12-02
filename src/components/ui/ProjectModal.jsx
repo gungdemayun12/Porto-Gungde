@@ -185,7 +185,7 @@ export default function ProjectModal({ project, onClose }) {
                 </div>
               )}
               {!project.mobileApp && (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-transparent pointer-events-none" />
               )}
 
               {gallery.length > 1 && (

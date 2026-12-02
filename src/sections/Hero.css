@@ -4,6 +4,65 @@
    Semua warna memakai token global agar aman di light & dark.
    ========================================================= */
 
+/* Solid surfaces keep the interactive badge as the hero's focal point. */
+.hero-section.hero-section.hero-section { background: var(--color-bg); }
+.hero-grid,
+.hero-aurora,
+.hero-stage__glow,
+.hero-stage__arch-glow,
+.hero-badge__shine,
+.static-badge__shine { display: none; }
+.hero-stage__arch.hero-stage__arch.hero-stage__arch {
+  background: var(--color-surface);
+  box-shadow: none;
+  border-color: var(--color-border);
+}
+.hero-badge.hero-badge.hero-badge,
+.hero-cta--outline.hero-cta--outline {
+  background: var(--color-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.hero-title__line--accent em.hero-accent,
+.hero-title .hero-title__line--accent em {
+  background: none;
+  color: var(--color-gold-text);
+  -webkit-text-fill-color: currentColor;
+}
+.hero-cta--primary.hero-cta--primary.hero-cta--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: none;
+}
+.hero-cta--primary.hero-cta--primary:hover { background: var(--btn-primary-hover); }
+.hero-cta--primary.hero-cta--primary::after { background: none; }
+.hero-topline.hero-topline,
+.hero-kicker__rule.hero-kicker__rule,
+.hero-title__line--accent.hero-title__line--accent::after,
+.hero-stage__caption.hero-stage__caption::before,
+.hero-lanyard-skeleton__strap.hero-lanyard-skeleton__strap,
+.static-badge__strap.static-badge__strap { background: var(--color-gold); }
+.hero-stage__orbit.hero-stage__orbit::before,
+.hero-stage__orbit.hero-stage__orbit::after,
+.hero-stage__meta-dot.hero-stage__meta-dot,
+.static-badge__hook.static-badge__hook { box-shadow: none; }
+.hero-lanyard-skeleton__card.hero-lanyard-skeleton__card {
+  background: var(--color-surface);
+  box-shadow: none;
+}
+.hero-lanyard-skeleton__card.hero-lanyard-skeleton__card::after { background: none; }
+.static-badge__card.static-badge__card.static-badge__card { box-shadow: 0 8px 24px rgb(0 0 0 / 16%); }
+.static-badge__vignette.static-badge__vignette { background: none; }
+.static-badge__meta.static-badge__meta {
+  background: #111815;
+  padding: 8px;
+  right: 0;
+  left: 0;
+  bottom: 0;
+}
+.static-badge__role.static-badge__role { color: #c9f7dd; }
+
 /* ---------- Shell + atmosfer ---------- */
 .hero-section {
   position: relative;

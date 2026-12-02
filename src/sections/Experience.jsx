@@ -84,7 +84,7 @@ function TimelineCard({ children }) {
       {/* Top accent line */}
       <span
         className="absolute top-0 left-0 right-0 h-[1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: 'linear-gradient(90deg, var(--color-gold), transparent)' }}
+        style={{ background: 'var(--color-gold)' }}
         aria-hidden="true"
       />
       {children}
@@ -140,7 +140,7 @@ export default function Experience() {
               {/* Vertical line — gradient from gold to border */}
               <div
                 className="absolute left-3 top-3 bottom-0 w-px"
-                style={{ background: 'linear-gradient(to bottom, var(--color-gold) 0%, var(--color-border) 40%, var(--color-border) 100%)' }}
+                style={{ background: 'var(--color-border)' }}
               />
 
               <div className="space-y-0">
@@ -214,7 +214,7 @@ export default function Experience() {
               {/* Vertical line — gradient from gold to border */}
               <div
                 className="absolute left-3 top-3 bottom-0 w-px"
-                style={{ background: 'linear-gradient(to bottom, var(--color-gold) 0%, var(--color-border) 40%, var(--color-border) 100%)' }}
+                style={{ background: 'var(--color-border)' }}
               />
 
               <div className="space-y-0">

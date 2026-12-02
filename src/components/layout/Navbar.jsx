@@ -139,7 +139,7 @@ export default function Navbar() {
             style={{
               background: 'color-mix(in srgb, var(--color-bg) 85%, transparent)',
               borderColor: 'var(--color-border)',
-              backdropFilter: 'blur(8px)',
+              backdropFilter: 'none',
             }}
           >
             {NAV_SECTIONS.map((id) => (

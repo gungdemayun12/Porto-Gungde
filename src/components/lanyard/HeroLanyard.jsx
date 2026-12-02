@@ -43,7 +43,7 @@ function LanyardSkeleton() {
   return (
     <div className="flex flex-col items-center justify-center h-full w-full min-h-[380px]">
       <div className="w-2.5 h-2.5 rounded-full bg-gold/40 mb-1 animate-pulse" />
-      <div className="w-[2px] h-20 bg-gradient-to-b from-gold/40 to-gold/10" />
+      <div className="w-[2px] h-20 bg-gold" />
       <div className="w-52 h-72 rounded-2xl overflow-hidden border border-gold/20 bg-surface/80 relative">
         <img
           src={gungdePhoto}

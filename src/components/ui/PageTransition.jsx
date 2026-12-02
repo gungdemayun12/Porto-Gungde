@@ -57,7 +57,7 @@ export default function PageTransition() {
         zIndex: 99990,
         pointerEvents: 'none',
         visibility: 'hidden',
-        background: 'linear-gradient(135deg, var(--color-gold-dark) 0%, var(--color-gold) 50%, var(--color-gold-dark) 100%)',
+        background: 'var(--color-gold-dark)',
         willChange: 'transform',
         transform: 'translateY(100%)',
       }}

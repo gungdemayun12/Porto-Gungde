@@ -5,6 +5,11 @@
    Scales with the card via container queries.
    ========================================================= */
 
+.project-poster.project-poster { background: #111815; }
+.project-poster__glow, .project-poster__grid, .project-poster__sheen { display: none; }
+.project-poster__copy.project-poster__copy::before { background: #111815; }
+.project-poster__edge.project-poster__edge { background: var(--poster-accent); }
+
 .project-poster {
   position: relative;
   height: 100%;

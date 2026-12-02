@@ -4,6 +4,40 @@
    scroll progress, and the refined loading screen.
    ========================================================= */
 
+/* Quiet chrome; project media and interactive motion retain their own identity. */
+[class*="backdrop-blur"] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+nav[class], header nav[class] { backdrop-filter: none; }
+[class*="blur-3xl"], [class*="blur-[90px]"] { display: none; }
+
+.btn-square.btn-square {
+  background-image: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.btn-square.btn-square::before { background: none; }
+.btn-square--outline.btn-square--outline { background-color: var(--color-surface); }
+.app-download.app-download { background: #111815; border-color: #35443c; }
+.app-download__halo,
+.app-download__grid,
+.loader-screen__aurora,
+.loader-screen__grid { display: none; }
+.app-download__icon.app-download__icon { box-shadow: none; }
+.project-card--app.project-card--app:hover,
+.project-card--app.project-card--app:focus-within { box-shadow: 0 8px 20px rgb(0 0 0 / 12%); }
+.project-card--app.project-card--app::after { background: var(--color-border); }
+.smart-image__shimmer.smart-image__shimmer { background: var(--color-surface); }
+.scroll-progress.scroll-progress,
+.loader-screen__fill.loader-screen__fill { background: #4fd19a; }
+.loader-screen__word.loader-screen__word { text-shadow: none; }
+.project-video__scrim.project-video__scrim { background: rgb(0 0 0 / 35%); }
+.project-video__meta.project-video__meta {
+  background: #111815;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.project-video__hint.project-video__hint { color: #fff; background: #111815; padding: 4px 8px; }
+
 :root {
   --app-accent-text: #b23a06;
   --app-accent-bg: rgba(253, 82, 15, 0.1);
