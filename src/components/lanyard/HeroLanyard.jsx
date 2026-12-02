@@ -66,10 +66,10 @@ export default function HeroLanyard() {
   const containerRef = useRef(null);
   const [inView, setInView] = useState(false);
 
-  // Muat 3D hanya pada perangkat pointer presisi dengan viewport memadai.
-  // Layar sentuh kecil memakai fallback statis agar unduhan tetap ringan.
+  // Muat 3D untuk semua perangkat yang support WebGL (termasuk mobile).
+  // Optimasi: reduced file size, simplified physics, touch-friendly.
   const allow3D =
-    webglAvailable && !prefersReducedMotion && !shouldUseFallback && !isMobile && !isTablet;
+    webglAvailable && !prefersReducedMotion && !shouldUseFallback;
 
   // Tunda beberapa saat agar paint pertama (Hero + foto) selesai lebih dulu.
   const [ready, setReady] = useState(false);

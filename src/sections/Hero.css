@@ -1112,6 +1112,16 @@
     padding-bottom: 2rem;
   }
 
+  /* Optimize lanyard stage for mobile */
+  .hero-stage {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .hero-stage__lanyard {
+    padding-top: 1rem;
+  }
+
   .static-badge {
     padding-top: 2.4rem;
   }
@@ -1122,6 +1132,17 @@
 
   .static-badge__card {
     width: 9.5rem;
+  }
+  
+  /* Ensure badge is visible below lanyard */
+  .hero-badge-row {
+    position: relative;
+    z-index: 20;
+    margin-top: 1.5rem;
+  }
+  
+  .hero-copy {
+    padding-top: 1rem;
   }
 }
 

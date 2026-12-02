@@ -13,3 +13,19 @@
   touch-action: none;
   user-select: none;
 }
+
+/* Mobile optimization: smaller scale to prevent overlapping badge */
+@media (max-width: 639px) {
+  .lanyard-wrapper {
+    min-height: 320px;
+    transform: scale(0.75);
+    margin-top: -1rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .lanyard-wrapper {
+    min-height: 350px;
+    transform: scale(0.85);
+  }
+}

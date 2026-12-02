@@ -46,11 +46,17 @@ export default function Lanyard({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Optimize camera settings for mobile
+  const cameraSettings = useMemo(() => ({
+    position: isMobile ? [0, 0, 24] : position,
+    fov: isMobile ? 18 : fov,
+  }), [isMobile, position, fov]);
+
   return (
     <div className="lanyard-wrapper" style={{ touchAction: isMobile ? 'pan-y' : 'none' }}>
       <Canvas
-        camera={{ position, fov }}
-        dpr={isMobile ? 0.75 : [1, 1.5]}
+        camera={cameraSettings}
+        dpr={isMobile ? 0.7 : [1, 1.5]}
         frameloop="always"
         gl={{
           alpha: transparent,
@@ -70,7 +76,7 @@ export default function Lanyard({
 
         <Physics
           gravity={gravity}
-          timeStep={isMobile ? 1 / 30 : 1 / 50}
+          timeStep={isMobile ? 1 / 25 : 1 / 50}
           interpolate={!isMobile}
         >
           <Band
