@@ -3,6 +3,9 @@
  * Setiap proyek dilengkapi galeri tangkapan layar, spesifikasi teknis, dan ringkasan fitur.
  */
 
+import { publicProjectCopy } from './publicProjectCopy';
+import { publicProjectImages } from './publicProjectImages';
+
 const resolveCategory = (item) => {
   if (item.mobileApp) return 'Mobile App';
   if (item.privateSystem) return 'Private System';
@@ -53,7 +56,7 @@ const toWebImage = (src) =>
     : src;
 
 const project = (data) => {
-  const item = { ...data };
+  const item = { ...data, ...publicProjectCopy[data.slug], ...publicProjectImages[data.slug] };
   delete item.stack;
   const category = resolveCategory(item);
   const webThumb = toWebImage(item.thumbnail || null);
