@@ -4,7 +4,8 @@ Audit awal: 2 Desember 2026, dengan bukti DOM dan skrip tersimpan di direktori s
 
 ## Hasil integrasi dan pengujian
 
-- Integrasi akhir mencakup 64 JPEG terkurasi pada 11 situs, masing-masing 4–7 gambar, termasuk sembilan tampilan mobile situs bisnis dan empat scene chatbot. Turunan WebP card/detail dibuat dengan pipeline yang ada.
+- Integrasi akhir mencakup 79 JPEG terkurasi pada 11 situs, masing-masing 4–12 gambar, termasuk tampilan mobile situs bisnis dan empat scene chatbot. Turunan WebP card/detail dibuat dengan pipeline yang ada.
+- Alur booking Bali Charming Tours dan Bali Bruce Tours diperiksa hingga layar Booking Details/Payment pada mesin HybridBooking: pilih tanggal, jumlah peserta, keranjang, lalu formulir tamu. Tidak ada data pribadi, reservasi, atau pembayaran yang dikirim.
 - Copy EN/ID seluruh 11 proyek publik diganti melalui override terpisah `src/data/publicProjectCopy.js`. Pemetaan gambar ada di `src/data/publicProjectImages.js`; UI tidak diubah.
 - `npm run build` lulus, dengan peringatan ukuran chunk Three.js yang sudah ada.
 - ESLint untuk ketiga file data yang disentuh lulus.
@@ -17,8 +18,9 @@ Audit awal: 2 Desember 2026, dengan bukti DOM dan skrip tersimpan di direktori s
 - Dua skrip pemeriksaan lokal selesai: seluruh 44 kombinasi detail EN/ID pada 1440 dan 390 piksel tanpa gambar rusak atau overflow horizontal. Galeri dibuka, Next diaktifkan lewat Enter, dan Escape dijalankan pada setiap kombinasi.
 - Percobaan membuka `/projects` ternyata menuju 404, bukan halaman kartu. Pemeriksaan kartu diperbaiki ke `/#projects` pada mobile 390; 18 elemen gambar ditemukan dan screenshot diperiksa. Pemeriksaan ini juga menemukan ID `projects` ganda yang sudah ada; layout/source UI tidak disentuh. Pemeriksaan 44 kombinasi di atas berlaku untuk halaman detail, bukan seluruh kartu.
 - `npm run images`, `npm run build`, serta ESLint ketiga file data lulus. Build masih memperingatkan ukuran chunk Three.js.
-- Galeri terpasang menggunakan 64 gambar. Beberapa capture tambahan disimpan sebagai bukti, bukan ditampilkan. Layout komponen tidak diubah.
-- Tidak ada cart atau checkout aman yang dibuktikan dalam pemeriksaan ini; alur yang teramati berakhir pada formulir permintaan atau tautan WhatsApp. Tidak ada klaim transaksi selesai.
+- Galeri terpasang menggunakan 79 gambar, dengan 5 layar alur booking pada masing-masing situs HybridBooking. Beberapa capture tambahan disimpan sebagai bukti, bukan ditampilkan. Layout komponen tidak diubah.
+- Cart dan layar Booking Details/Payment berhasil diamati pada Bali Charming Tours dan Bali Bruce Tours tanpa submit. Situs lain berakhir pada formulir permintaan, tautan WhatsApp, atau mesin booking pihak ketiga yang tidak diuji sampai transaksi.
+- Mai Kebali Tour tidak memiliki kalender, keranjang, atau formulir pembayaran publik; harga pengalaman tertentu ditampilkan sebagai "Request a Quote" dan tombol Book Now membuka WhatsApp dengan pesan penawaran.
 - Deploy produksi belum diperiksa.
 
 ## Metode dan batas keselamatan
@@ -75,12 +77,21 @@ Situs: https://balibrucetours.com/
 
 - Navigasi dan tujuan tautan diperiksa. Tidak ada formulir transaksi yang dikirim.
 - 15 variasi tautan WhatsApp ditemukan; tujuan dan teks awal dibaca, tanpa pengiriman.
+- Mesin booking: `https://bes.hybridbooking.com/balibrucetours/booking/rsv/detail/RCE9661/Bali-Watersport-Benoa/?470520cc6beb7f3c166d1240ce245f41` (dialihkan ke `besact.hybridbooking.com`). Bilah tahap: Product List → Product Details → Shopping Cart → Booking Details → Payment → Finish.
+- Tanggal 2026-12-04 dipilih. Kalender menampilkan Package A–F dengan tarif harian; Package A IDR 1.200.000/pax. Dua peserta ditambahkan, total keranjang IDR 2.400.000.
+- Keranjang berisi tanggal, paket, jumlah peserta, layanan penjemputan opsional, dan tombol Proceed to Checkout. Layar Booking Details/Payment menampilkan formulir nama, email, negara, telepon, serta pilihan pembayaran. Formulir dibiarkan kosong dan tidak dikirim.
+- Konfirmasi, ketersediaan real-time, pemrosesan pembayaran, dan email tidak diuji.
 
 ### Bukti tampilan
 
 - `public/images/project/web/audit-bali-bruce-tours-bali-activities-tour.jpg`
 - `public/images/project/web/audit-bali-bruce-tours-bali-beach-sunrise-horse-riding-adventure.jpg`
 - `public/images/project/web/audit-bali-bruce-tours-bali-watersport-benoa.jpg`
+- `public/images/project/web/audit-bali-bruce-tours-booking-calendar.jpg`
+- `public/images/project/web/audit-bali-bruce-tours-booking-cart.jpg`
+- `public/images/project/web/audit-bali-bruce-tours-booking-detail.jpg`
+- `public/images/project/web/audit-bali-bruce-tours-booking-details.jpg`
+- `public/images/project/web/audit-bali-bruce-tours-booking-price.jpg`
 - `public/images/project/web/audit-bali-bruce-tours-home.jpg`
 - `public/images/project/web/audit-bali-bruce-tours-tour-packages.jpg`
 
@@ -121,10 +132,19 @@ Situs: https://balicharmingtours.com/
 
 - Navigasi dan tujuan tautan diperiksa. Tidak ada formulir transaksi yang dikirim.
 - 5 variasi tautan WhatsApp ditemukan; tujuan dan teks awal dibaca, tanpa pengiriman.
+- Mesin booking: `https://bes.hybridbooking.com/balicharmingtours/booking/rsv/detail/BCR2314/Nusa-Penida-Mix-Trip-East-and-West/?470520cc6beb7f3c166d1240ce245f41` (dialihkan ke `besact.hybridbooking.com`). Bilah tahap: Product List → Product Details → Shopping Cart → Booking Details → Payment → Finish.
+- Tanggal 2026-12-04 dipilih dari kalender ketersediaan; tarif IDR 1.170.000/pax, minimum 2 orang. Dua peserta dewasa ditambahkan dan total keranjang menjadi IDR 2.340.000.
+- Keranjang menampilkan tanggal, produk, jumlah peserta, layanan penjemputan, total, dan tombol Proceed to Checkout. Layar Booking Details/Payment menampilkan formulir tamu serta pilihan kartu kredit, transfer ATM, Alfa, PayPal, OVO, QRIS, dan ShopeePay. Formulir dibiarkan kosong dan tidak dikirim.
+- Konfirmasi, ketersediaan real-time, pemrosesan pembayaran, dan email tidak diuji.
 
 ### Bukti tampilan
 
 - `public/images/project/web/audit-bali-charming-tours-bali-activities-tour.jpg`
+- `public/images/project/web/audit-bali-charming-tours-booking-calendar.jpg`
+- `public/images/project/web/audit-bali-charming-tours-booking-cart.jpg`
+- `public/images/project/web/audit-bali-charming-tours-booking-detail.jpg`
+- `public/images/project/web/audit-bali-charming-tours-booking-details.jpg`
+- `public/images/project/web/audit-bali-charming-tours-booking-price.jpg`
 - `public/images/project/web/audit-bali-charming-tours-home.jpg`
 - `public/images/project/web/audit-bali-charming-tours-nusa-penida-mix-trip-east-and-west.jpg`
 - `public/images/project/web/audit-bali-charming-tours-nusa-penida-tour.jpg`
@@ -270,14 +290,20 @@ Situs: https://maikebalitour.com/
 
 - Navigasi dan tujuan tautan diperiksa. Tidak ada formulir transaksi yang dikirim.
 - 14 variasi tautan WhatsApp ditemukan; tujuan dan teks awal dibaca, tanpa pengiriman.
+- Katalog `bali-tour-package` memakai kolom pencarian dan delapan tab kategori. Kartu tur menampilkan harga awal atau ajakan penawaran.
+- Halaman pengalaman seperti `balinese-wedding-ceremony` menampilkan "Price: Request a Quote", notes, dan tombol Book Now yang membuka `wa.me` dengan pesan permintaan penawaran berisi nama tur. Tautan dibaca tanpa membuka WhatsApp atau mengirim pesan.
+- Tidak ditemukan kalender, keranjang, formulir pembayaran, atau checkout online. Halaman kontak hanya menyediakan WhatsApp, telepon, email, dan peta. Pemesanan berlangsung melalui percakapan; konfirmasi dan pembayaran tidak diuji.
 
 ### Bukti tampilan
 
 - `public/images/project/web/audit-maikebali-tour-bali-tour-package.jpg`
 - `public/images/project/web/audit-maikebali-tour-balinese-wedding-ceremony.jpg`
+- `public/images/project/web/audit-maikebali-tour-contact.jpg`
 - `public/images/project/web/audit-maikebali-tour-gallery.jpg`
 - `public/images/project/web/audit-maikebali-tour-home.jpg`
+- `public/images/project/web/audit-maikebali-tour-quote-request.jpg`
 - `public/images/project/web/audit-maikebali-tour-sala-sacred-waterfall-blessing-customizable-tour.jpg`
+- `public/images/project/web/audit-maikebali-tour-tour-list.jpg`
 
 ## meru-jewelry-classes
 

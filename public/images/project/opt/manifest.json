@@ -15,9 +15,25 @@
     "card": "/images/project/opt/audit-bali-bruce-tours-bali-watersport-benoa-card.webp",
     "detail": "/images/project/opt/audit-bali-bruce-tours-bali-watersport-benoa-detail.webp"
   },
-  "audit-bali-bruce-tours-booking-form.jpg": {
-    "card": "/images/project/opt/audit-bali-bruce-tours-booking-form-card.webp",
-    "detail": "/images/project/opt/audit-bali-bruce-tours-booking-form-detail.webp"
+  "audit-bali-bruce-tours-booking-calendar.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-booking-calendar-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-booking-calendar-detail.webp"
+  },
+  "audit-bali-bruce-tours-booking-cart.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-booking-cart-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-booking-cart-detail.webp"
+  },
+  "audit-bali-bruce-tours-booking-detail.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-booking-detail-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-booking-detail-detail.webp"
+  },
+  "audit-bali-bruce-tours-booking-details.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-booking-details-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-booking-details-detail.webp"
+  },
+  "audit-bali-bruce-tours-booking-price.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-booking-price-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-booking-price-detail.webp"
   },
   "audit-bali-bruce-tours-home.jpg": {
     "card": "/images/project/opt/audit-bali-bruce-tours-home-card.webp",
@@ -34,6 +50,26 @@
   "audit-bali-charming-tours-bali-activities-tour.jpg": {
     "card": "/images/project/opt/audit-bali-charming-tours-bali-activities-tour-card.webp",
     "detail": "/images/project/opt/audit-bali-charming-tours-bali-activities-tour-detail.webp"
+  },
+  "audit-bali-charming-tours-booking-calendar.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-booking-calendar-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-booking-calendar-detail.webp"
+  },
+  "audit-bali-charming-tours-booking-cart.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-booking-cart-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-booking-cart-detail.webp"
+  },
+  "audit-bali-charming-tours-booking-detail.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-booking-detail-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-booking-detail-detail.webp"
+  },
+  "audit-bali-charming-tours-booking-details.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-booking-details-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-booking-details-detail.webp"
+  },
+  "audit-bali-charming-tours-booking-price.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-booking-price-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-booking-price-detail.webp"
   },
   "audit-bali-charming-tours-home.jpg": {
     "card": "/images/project/opt/audit-bali-charming-tours-home-card.webp",
@@ -143,13 +179,9 @@
     "card": "/images/project/opt/audit-maikebali-tour-balinese-wedding-ceremony-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-balinese-wedding-ceremony-detail.webp"
   },
-  "audit-maikebali-tour-booking-form.jpg": {
-    "card": "/images/project/opt/audit-maikebali-tour-booking-form-card.webp",
-    "detail": "/images/project/opt/audit-maikebali-tour-booking-form-detail.webp"
-  },
-  "audit-maikebali-tour-booking-inquiry.jpg": {
-    "card": "/images/project/opt/audit-maikebali-tour-booking-inquiry-card.webp",
-    "detail": "/images/project/opt/audit-maikebali-tour-booking-inquiry-detail.webp"
+  "audit-maikebali-tour-contact.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-contact-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-contact-detail.webp"
   },
   "audit-maikebali-tour-gallery.jpg": {
     "card": "/images/project/opt/audit-maikebali-tour-gallery-card.webp",
@@ -163,9 +195,17 @@
     "card": "/images/project/opt/audit-maikebali-tour-mobile-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-mobile-detail.webp"
   },
+  "audit-maikebali-tour-quote-request.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-quote-request-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-quote-request-detail.webp"
+  },
   "audit-maikebali-tour-sala-sacred-waterfall-blessing-customizable-tour.jpg": {
     "card": "/images/project/opt/audit-maikebali-tour-sala-sacred-waterfall-blessing-customizable-tour-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-sala-sacred-waterfall-blessing-customizable-tour-detail.webp"
+  },
+  "audit-maikebali-tour-tour-list.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-tour-list-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-tour-list-detail.webp"
   },
   "audit-meru-jewelry-classes-booking-form.jpg": {
     "card": "/images/project/opt/audit-meru-jewelry-classes-booking-form-card.webp",
@@ -570,10 +610,6 @@
   "receipt generator1 (5).jpg": {
     "card": "/images/project/opt/receipt-generator1-5-card.webp",
     "detail": "/images/project/opt/receipt-generator1-5-detail.webp"
-  },
-  "review2-bali-bruce-tours-booking-calendar.jpg": {
-    "card": "/images/project/opt/review2-bali-bruce-tours-booking-calendar-card.webp",
-    "detail": "/images/project/opt/review2-bali-bruce-tours-booking-calendar-detail.webp"
   },
   "runtrack-icon.jpg": {
     "card": "/images/project/opt/runtrack-icon-card.webp",
