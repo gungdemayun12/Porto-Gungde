@@ -5,9 +5,9 @@ Audit awal: 2 Desember 2026, dengan bukti DOM dan skrip tersimpan di direktori s
 ## Hasil integrasi dan pengujian
 
 - Integrasi akhir mencakup 79 JPEG terkurasi pada 11 situs, masing-masing 4–12 gambar, termasuk tampilan mobile situs bisnis dan empat scene chatbot. Turunan WebP card/detail dibuat dengan pipeline yang ada.
-- Alur booking Bali Charming Tours dan Bali Bruce Tours diperiksa hingga layar Booking Details/Payment pada mesin HybridBooking: pilih tanggal, jumlah peserta, keranjang, lalu formulir tamu. Tidak ada data pribadi, reservasi, atau pembayaran yang dikirim.
+- Alur booking Bali Charming Tours, Bali Bruce Tours, dan Mai Kebali Tour diperiksa pada mesin booking online enam tahap: Product List, Product Details, Shopping Cart, Booking Details, Payment, dan Finish. Charming dan Bruce diuji hingga layar Booking Details/Payment; halaman detail Mai diperiksa dengan tanggal reservasi dan harga IDR. Tidak ada data pribadi, reservasi, atau pembayaran yang dikirim.
 - Copy EN/ID seluruh 11 proyek publik diganti melalui override terpisah `src/data/publicProjectCopy.js`. Pemetaan gambar ada di `src/data/publicProjectImages.js`; UI tidak diubah.
-- Pada 3 Desember 2026, seluruh 11 deskripsi ditinjau ulang terhadap teks live dan disamakan panjangnya (detail EN 104–125 kata, ID 93–117 kata). Form reservasi Bali Play Golf dan Meru berada di halaman detail lapangan/kelas, bukan beranda; Kak Luna memakai daftar harga transfer per destinasi, bukan pembagian zona. Charming dan Bruce memakai mesin booking online enam tahap; Mai memakai alur booking WhatsApp per tur, ditambah jalur WhatsApp langsung untuk pertanyaan umum.
+- Pada 3 Desember 2026, seluruh 11 deskripsi ditinjau ulang terhadap teks live dan disamakan panjangnya (detail EN 104–125 kata, ID 93–117 kata). Form reservasi Bali Play Golf dan Meru berada di halaman detail lapangan/kelas, bukan beranda; Kak Luna memakai daftar harga transfer per destinasi, bukan pembagian zona. Charming, Bruce, dan Mai memakai checkout online enam tahap; pada Mai 25 dari 30 halaman tur menautkan checkout, lima tur berbasis penawaran memakai WhatsApp, dan jalur WhatsApp langsung tetap tersedia.
 - `npm run build` lulus, dengan peringatan ukuran chunk Three.js yang sudah ada.
 - ESLint untuk ketiga file data yang disentuh lulus.
 - Audit awal mencatat 44 kombinasi halaman detail (11 proyek × EN/ID × desktop 1440 dan mobile 390). Validasi ulang sesi lanjutan sempat gagal karena alamat localhost tidak sesuai binding IPv4, penantian networkidle, dan timeout klik Next. Retry memakai 127.0.0.1, load, serta aktivasi Next lewat keyboard. Hasil akhir dicatat di bagian validasi lanjutan.
@@ -19,9 +19,9 @@ Audit awal: 2 Desember 2026, dengan bukti DOM dan skrip tersimpan di direktori s
 - Dua skrip pemeriksaan lokal selesai: seluruh 44 kombinasi detail EN/ID pada 1440 dan 390 piksel tanpa gambar rusak atau overflow horizontal. Galeri dibuka, Next diaktifkan lewat Enter, dan Escape dijalankan pada setiap kombinasi.
 - Percobaan membuka `/projects` ternyata menuju 404, bukan halaman kartu. Pemeriksaan kartu diperbaiki ke `/#projects` pada mobile 390; 18 elemen gambar ditemukan dan screenshot diperiksa. Pemeriksaan ini juga menemukan ID `projects` ganda yang sudah ada; layout/source UI tidak disentuh. Pemeriksaan 44 kombinasi di atas berlaku untuk halaman detail, bukan seluruh kartu.
 - `npm run images`, `npm run build`, serta ESLint ketiga file data lulus. Build masih memperingatkan ukuran chunk Three.js.
-- Galeri terpasang menggunakan 79 gambar, dengan 5 layar alur booking pada masing-masing situs HybridBooking. Beberapa capture tambahan disimpan sebagai bukti, bukan ditampilkan. Layout komponen tidak diubah.
-- Cart dan layar Booking Details/Payment berhasil diamati pada Bali Charming Tours dan Bali Bruce Tours tanpa submit. Situs lain berakhir pada formulir permintaan, tautan WhatsApp, atau mesin booking pihak ketiga yang tidak diuji sampai transaksi.
-- Mai Kebali Tour tidak memiliki kalender, keranjang, atau formulir pembayaran publik; alur booking berjalan lewat WhatsApp dengan pesan per tur, sementara header dan halaman kontak menyediakan jalur WhatsApp langsung. Harga pengalaman tertentu ditampilkan sebagai "Request a Quote".
+- Galeri terpasang menggunakan 79 gambar, dengan 5 layar alur booking pada masing-masing situs dengan mesin booking online. Beberapa capture tambahan disimpan sebagai bukti, bukan ditampilkan. Layout komponen tidak diubah.
+- Cart dan layar Booking Details/Payment berhasil diamati pada Bali Charming Tours dan Bali Bruce Tours tanpa submit. Checkout Mai Kebali Tour diperiksa pada halaman detail produk dengan tanggal reservasi dan harga IDR, tanpa menambahkan item ke keranjang. Situs lain berakhir pada formulir permintaan, tautan WhatsApp, atau mesin booking pihak ketiga yang tidak diuji sampai transaksi.
+- Mai Kebali Tour memakai checkout online enam tahap pada 25 dari 30 halaman tur; lima tur berbasis penawaran tetap lewat WhatsApp, dan header serta halaman kontak menyediakan jalur WhatsApp langsung. Harga pengalaman tertentu ditampilkan sebagai "Request a Quote".
 - Deploy produksi belum diperiksa.
 
 ## Metode dan batas keselamatan
@@ -286,14 +286,16 @@ Situs: https://maikebalitour.com/
 - https://maikebalitour.com/denpasar-city-shore-excursion-from-benoa-port/ : konten dibaca
 - https://maikebalitour.com/discover-ubud-private-shore-excursion-from-benoa-port/ : konten dibaca
 - https://maikebalitour.com/cancellation-policy/ : konten dibaca
+- https://besact.hybridbooking.com/maikebalitour/booking/rsv/detail/MKT3420/Kintamani-Morning-Downhill-Cycling-Waterfall : checkout online dibaca
 
 ### Langkah dan batas
 
 - Navigasi dan tujuan tautan diperiksa. Tidak ada formulir transaksi yang dikirim.
 - 14 variasi tautan WhatsApp ditemukan; tujuan dan teks awal dibaca, tanpa pengiriman.
 - Katalog `bali-tour-package` memakai kolom pencarian dan delapan tab kategori. Kartu tur menampilkan harga awal atau ajakan penawaran.
-- Halaman pengalaman seperti `balinese-wedding-ceremony` menampilkan "Price: Request a Quote", notes, dan tombol Book Now yang membuka `wa.me` dengan pesan permintaan penawaran berisi nama tur. Tautan dibaca tanpa membuka WhatsApp atau mengirim pesan.
-- Tidak ditemukan kalender, keranjang, formulir pembayaran, atau checkout online. Halaman kontak hanya menyediakan WhatsApp, telepon, email, dan peta. Pemesanan berlangsung melalui percakapan; konfirmasi dan pembayaran tidak diuji.
+- 25 dari 30 halaman tur menautkan Book Now ke checkout online dengan bilah enam tahap: Product List, Product Details, Shopping Cart, Booking Details, Payment, dan Finish. Halaman Kintamani menampilkan kolom Reserve Date, itinerary, serta harga dewasa IDR 950.000 dan anak IDR 400.000.
+- Lima pengalaman berbasis penawaran, termasuk `balinese-wedding-ceremony`, tetap memakai WhatsApp dengan pesan permintaan penawaran. Header dan halaman kontak menyediakan jalur WhatsApp langsung.
+- Checkout diperiksa pada halaman detail produk tanpa menambahkan item ke keranjang; konfirmasi dan pembayaran tidak diuji.
 
 ### Bukti tampilan
 
