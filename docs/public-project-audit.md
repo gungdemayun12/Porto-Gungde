@@ -7,7 +7,7 @@ Audit awal: 2 Desember 2026, dengan bukti DOM dan skrip tersimpan di direktori s
 - Integrasi akhir mencakup 79 JPEG terkurasi pada 11 situs, masing-masing 4–12 gambar, termasuk tampilan mobile situs bisnis dan empat scene chatbot. Turunan WebP card/detail dibuat dengan pipeline yang ada.
 - Alur booking Bali Charming Tours dan Bali Bruce Tours diperiksa hingga layar Booking Details/Payment pada mesin HybridBooking: pilih tanggal, jumlah peserta, keranjang, lalu formulir tamu. Tidak ada data pribadi, reservasi, atau pembayaran yang dikirim.
 - Copy EN/ID seluruh 11 proyek publik diganti melalui override terpisah `src/data/publicProjectCopy.js`. Pemetaan gambar ada di `src/data/publicProjectImages.js`; UI tidak diubah.
-- Pada 3 Desember 2026, seluruh 11 deskripsi ditinjau ulang terhadap teks live dan disamakan panjangnya (detail EN 104–125 kata, ID 93–117 kata). Form reservasi Bali Play Golf dan Meru berada di halaman detail lapangan/kelas, bukan beranda; Kak Luna memakai daftar harga transfer per destinasi, bukan pembagian zona. Hanya Charming dan Bruce yang memakai mesin booking online; Mai memakai pemesanan WhatsApp berbasis penawaran.
+- Pada 3 Desember 2026, seluruh 11 deskripsi ditinjau ulang terhadap teks live dan disamakan panjangnya (detail EN 104–125 kata, ID 93–117 kata). Form reservasi Bali Play Golf dan Meru berada di halaman detail lapangan/kelas, bukan beranda; Kak Luna memakai daftar harga transfer per destinasi, bukan pembagian zona. Charming dan Bruce memakai mesin booking online enam tahap; Mai memakai alur booking WhatsApp per tur, ditambah jalur WhatsApp langsung untuk pertanyaan umum.
 - `npm run build` lulus, dengan peringatan ukuran chunk Three.js yang sudah ada.
 - ESLint untuk ketiga file data yang disentuh lulus.
 - Audit awal mencatat 44 kombinasi halaman detail (11 proyek × EN/ID × desktop 1440 dan mobile 390). Validasi ulang sesi lanjutan sempat gagal karena alamat localhost tidak sesuai binding IPv4, penantian networkidle, dan timeout klik Next. Retry memakai 127.0.0.1, load, serta aktivasi Next lewat keyboard. Hasil akhir dicatat di bagian validasi lanjutan.
@@ -21,7 +21,7 @@ Audit awal: 2 Desember 2026, dengan bukti DOM dan skrip tersimpan di direktori s
 - `npm run images`, `npm run build`, serta ESLint ketiga file data lulus. Build masih memperingatkan ukuran chunk Three.js.
 - Galeri terpasang menggunakan 79 gambar, dengan 5 layar alur booking pada masing-masing situs HybridBooking. Beberapa capture tambahan disimpan sebagai bukti, bukan ditampilkan. Layout komponen tidak diubah.
 - Cart dan layar Booking Details/Payment berhasil diamati pada Bali Charming Tours dan Bali Bruce Tours tanpa submit. Situs lain berakhir pada formulir permintaan, tautan WhatsApp, atau mesin booking pihak ketiga yang tidak diuji sampai transaksi.
-- Mai Kebali Tour tidak memiliki kalender, keranjang, atau formulir pembayaran publik; harga pengalaman tertentu ditampilkan sebagai "Request a Quote" dan tombol Book Now membuka WhatsApp dengan pesan penawaran.
+- Mai Kebali Tour tidak memiliki kalender, keranjang, atau formulir pembayaran publik; alur booking berjalan lewat WhatsApp dengan pesan per tur, sementara header dan halaman kontak menyediakan jalur WhatsApp langsung. Harga pengalaman tertentu ditampilkan sebagai "Request a Quote".
 - Deploy produksi belum diperiksa.
 
 ## Metode dan batas keselamatan
