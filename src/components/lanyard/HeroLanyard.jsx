@@ -142,7 +142,7 @@ export default function HeroLanyard() {
         <WebGLErrorBoundary fallback={<StaticBadge />}>
           <Suspense fallback={<LanyardSkeleton />}>
             <Lanyard3D
-              position={[0, 0, 17.5]}
+              position={[0, 0, isMobile ? 16.2 : 17.5]}
               gravity={[0, -40, 0]}
               fov={19}
               transparent

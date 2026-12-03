@@ -52,7 +52,7 @@ export default function Lanyard({
     <div className="lanyard-wrapper" style={{ touchAction: isMobile ? 'pan-y' : 'none' }}>
       <Canvas
         camera={{ position, fov }}
-        dpr={isMobile ? 0.85 : [1, 1.5]}
+        dpr={isMobile ? [1, 2] : [1, 1.5]}
         frameloop="always"
         gl={{
           alpha: transparent,
@@ -147,7 +147,7 @@ function Band({
     const baseImg = baseMap.image;
     if (!baseImg) return baseMap;
 
-    const maxSide = isMobile ? 384 : 1024;
+    const maxSide = 1024;
     const srcW = baseImg.width || 1024;
     const srcH = baseImg.height || 1024;
     const scale = Math.min(1, maxSide / Math.max(srcW, srcH));
@@ -186,9 +186,9 @@ function Band({
     const composite = new THREE.CanvasTexture(canvas);
     composite.colorSpace = THREE.SRGBColorSpace;
     composite.flipY = baseMap.flipY;
-    composite.anisotropy = isMobile ? 1 : 8;
-    composite.generateMipmaps = !isMobile;
-    composite.minFilter = isMobile ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
+    composite.anisotropy = isMobile ? 4 : 8;
+    composite.generateMipmaps = true;
+    composite.minFilter = THREE.LinearMipmapLinearFilter;
     composite.magFilter = THREE.LinearFilter;
     composite.needsUpdate = true;
     return composite;

@@ -176,6 +176,7 @@ export default function ProjectModal({ project, onClose }) {
                   src={gallery[activeImageIndex]}
                   project={project}
                   alt={`${title} Preview ${activeImageIndex + 1}`}
+                  objectFit={project.privateSystem || project.mobileApp ? 'cover' : 'contain'}
                   loading="eager"
                   fallbackChar={title.charAt(0)}
                 />
@@ -220,6 +221,8 @@ export default function ProjectModal({ project, onClose }) {
               )}
             </div>
 
+            {project.galleryCaptions?.[activeImageIndex] && <p className="text-sm text-muted" aria-live="polite">{project.galleryCaptions[activeImageIndex][lang]}</p>}
+
             {/* Thumbnail carousel strip */}
             {gallery.length > 1 && (
               <div className="flex items-center gap-2.5 overflow-x-auto pb-1 pt-1">
@@ -227,6 +230,7 @@ export default function ProjectModal({ project, onClose }) {
                   <button
                     key={idx}
                     type="button"
+                    aria-label={project.galleryCaptions?.[idx]?.[lang] || `${title} ${idx + 1}`}
                     onClick={() => setActiveImageIndex(idx)}
                     className="relative w-20 sm:w-24 aspect-[16/10] rounded-[2px] overflow-hidden border transition-all shrink-0 cursor-pointer"
                     style={{
