@@ -3,6 +3,10 @@
     "card": "/images/project/opt/absensi-card.webp",
     "detail": "/images/project/opt/absensi-detail.webp"
   },
+  "audit-bali-bruce-tours-about.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-about-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-about-detail.webp"
+  },
   "audit-bali-bruce-tours-bali-activities-tour.jpg": {
     "card": "/images/project/opt/audit-bali-bruce-tours-bali-activities-tour-card.webp",
     "detail": "/images/project/opt/audit-bali-bruce-tours-bali-activities-tour-detail.webp"
@@ -35,21 +39,45 @@
     "card": "/images/project/opt/audit-bali-bruce-tours-booking-price-card.webp",
     "detail": "/images/project/opt/audit-bali-bruce-tours-booking-price-detail.webp"
   },
+  "audit-bali-bruce-tours-contact.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-contact-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-contact-detail.webp"
+  },
+  "audit-bali-bruce-tours-gallery.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-gallery-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-gallery-detail.webp"
+  },
   "audit-bali-bruce-tours-home.jpg": {
     "card": "/images/project/opt/audit-bali-bruce-tours-home-card.webp",
     "detail": "/images/project/opt/audit-bali-bruce-tours-home-detail.webp"
+  },
+  "audit-bali-bruce-tours-komodo.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-komodo-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-komodo-detail.webp"
   },
   "audit-bali-bruce-tours-mobile.jpg": {
     "card": "/images/project/opt/audit-bali-bruce-tours-mobile-card.webp",
     "detail": "/images/project/opt/audit-bali-bruce-tours-mobile-detail.webp"
   },
+  "audit-bali-bruce-tours-mount-batur.jpg": {
+    "card": "/images/project/opt/audit-bali-bruce-tours-mount-batur-card.webp",
+    "detail": "/images/project/opt/audit-bali-bruce-tours-mount-batur-detail.webp"
+  },
   "audit-bali-bruce-tours-tour-packages.jpg": {
     "card": "/images/project/opt/audit-bali-bruce-tours-tour-packages-card.webp",
     "detail": "/images/project/opt/audit-bali-bruce-tours-tour-packages-detail.webp"
   },
+  "audit-bali-charming-tours-about.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-about-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-about-detail.webp"
+  },
   "audit-bali-charming-tours-bali-activities-tour.jpg": {
     "card": "/images/project/opt/audit-bali-charming-tours-bali-activities-tour-card.webp",
     "detail": "/images/project/opt/audit-bali-charming-tours-bali-activities-tour-detail.webp"
+  },
+  "audit-bali-charming-tours-best-sellers.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-best-sellers-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-best-sellers-detail.webp"
   },
   "audit-bali-charming-tours-booking-calendar.jpg": {
     "card": "/images/project/opt/audit-bali-charming-tours-booking-calendar-card.webp",
@@ -70,6 +98,14 @@
   "audit-bali-charming-tours-booking-price.jpg": {
     "card": "/images/project/opt/audit-bali-charming-tours-booking-price-card.webp",
     "detail": "/images/project/opt/audit-bali-charming-tours-booking-price-detail.webp"
+  },
+  "audit-bali-charming-tours-contact.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-contact-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-contact-detail.webp"
+  },
+  "audit-bali-charming-tours-full-day-tour.jpg": {
+    "card": "/images/project/opt/audit-bali-charming-tours-full-day-tour-card.webp",
+    "detail": "/images/project/opt/audit-bali-charming-tours-full-day-tour-detail.webp"
   },
   "audit-bali-charming-tours-home.jpg": {
     "card": "/images/project/opt/audit-bali-charming-tours-home-card.webp",
@@ -95,6 +131,10 @@
     "card": "/images/project/opt/audit-bali-charming-tours-west-nusa-penida-manta-snorkeling-tour-card.webp",
     "detail": "/images/project/opt/audit-bali-charming-tours-west-nusa-penida-manta-snorkeling-tour-detail.webp"
   },
+  "audit-bali-play-golf-about.jpg": {
+    "card": "/images/project/opt/audit-bali-play-golf-about-card.webp",
+    "detail": "/images/project/opt/audit-bali-play-golf-about-detail.webp"
+  },
   "audit-bali-play-golf-bali-handara-golf.jpg": {
     "card": "/images/project/opt/audit-bali-play-golf-bali-handara-golf-card.webp",
     "detail": "/images/project/opt/audit-bali-play-golf-bali-handara-golf-detail.webp"
@@ -106,6 +146,14 @@
   "audit-bali-play-golf-bukit-pandawa-golf.jpg": {
     "card": "/images/project/opt/audit-bali-play-golf-bukit-pandawa-golf-card.webp",
     "detail": "/images/project/opt/audit-bali-play-golf-bukit-pandawa-golf-detail.webp"
+  },
+  "audit-bali-play-golf-course-inclusions.jpg": {
+    "card": "/images/project/opt/audit-bali-play-golf-course-inclusions-card.webp",
+    "detail": "/images/project/opt/audit-bali-play-golf-course-inclusions-detail.webp"
+  },
+  "audit-bali-play-golf-golf-packages.jpg": {
+    "card": "/images/project/opt/audit-bali-play-golf-golf-packages-card.webp",
+    "detail": "/images/project/opt/audit-bali-play-golf-golf-packages-detail.webp"
   },
   "audit-bali-play-golf-home.jpg": {
     "card": "/images/project/opt/audit-bali-play-golf-home-card.webp",
@@ -119,6 +167,14 @@
     "card": "/images/project/opt/audit-bali-play-golf-new-kuta-golf-bali-card.webp",
     "detail": "/images/project/opt/audit-bali-play-golf-new-kuta-golf-bali-detail.webp"
   },
+  "audit-gungdev-ai-chatbot-chat.jpg": {
+    "card": "/images/project/opt/audit-gungdev-ai-chatbot-chat-card.webp",
+    "detail": "/images/project/opt/audit-gungdev-ai-chatbot-chat-detail.webp"
+  },
+  "audit-gungdev-ai-chatbot-image-mode.jpg": {
+    "card": "/images/project/opt/audit-gungdev-ai-chatbot-image-mode-card.webp",
+    "detail": "/images/project/opt/audit-gungdev-ai-chatbot-image-mode-detail.webp"
+  },
   "audit-gungdev-ai-chatbot-mobile.jpg": {
     "card": "/images/project/opt/audit-gungdev-ai-chatbot-mobile-card.webp",
     "detail": "/images/project/opt/audit-gungdev-ai-chatbot-mobile-detail.webp"
@@ -126,6 +182,10 @@
   "audit-gungdev-ai-chatbot-models.jpg": {
     "card": "/images/project/opt/audit-gungdev-ai-chatbot-models-card.webp",
     "detail": "/images/project/opt/audit-gungdev-ai-chatbot-models-detail.webp"
+  },
+  "audit-gungdev-ai-chatbot-settings.jpg": {
+    "card": "/images/project/opt/audit-gungdev-ai-chatbot-settings-card.webp",
+    "detail": "/images/project/opt/audit-gungdev-ai-chatbot-settings-detail.webp"
   },
   "audit-gungdev-ai-chatbot-usage.jpg": {
     "card": "/images/project/opt/audit-gungdev-ai-chatbot-usage-card.webp",
@@ -155,6 +215,14 @@
     "card": "/images/project/opt/audit-kakluna-bali-trans-booking-inquiry-card.webp",
     "detail": "/images/project/opt/audit-kakluna-bali-trans-booking-inquiry-detail.webp"
   },
+  "audit-kakluna-bali-trans-contact.jpg": {
+    "card": "/images/project/opt/audit-kakluna-bali-trans-contact-card.webp",
+    "detail": "/images/project/opt/audit-kakluna-bali-trans-contact-detail.webp"
+  },
+  "audit-kakluna-bali-trans-full-day-tour.jpg": {
+    "card": "/images/project/opt/audit-kakluna-bali-trans-full-day-tour-card.webp",
+    "detail": "/images/project/opt/audit-kakluna-bali-trans-full-day-tour-detail.webp"
+  },
   "audit-kakluna-bali-trans-gallery.jpg": {
     "card": "/images/project/opt/audit-kakluna-bali-trans-gallery-card.webp",
     "detail": "/images/project/opt/audit-kakluna-bali-trans-gallery-detail.webp"
@@ -162,6 +230,10 @@
   "audit-kakluna-bali-trans-home.jpg": {
     "card": "/images/project/opt/audit-kakluna-bali-trans-home-card.webp",
     "detail": "/images/project/opt/audit-kakluna-bali-trans-home-detail.webp"
+  },
+  "audit-kakluna-bali-trans-manta.jpg": {
+    "card": "/images/project/opt/audit-kakluna-bali-trans-manta-card.webp",
+    "detail": "/images/project/opt/audit-kakluna-bali-trans-manta-detail.webp"
   },
   "audit-kakluna-bali-trans-mobile.jpg": {
     "card": "/images/project/opt/audit-kakluna-bali-trans-mobile-card.webp",
@@ -171,6 +243,10 @@
     "card": "/images/project/opt/audit-kakluna-bali-trans-nusa-penida-tour-card.webp",
     "detail": "/images/project/opt/audit-kakluna-bali-trans-nusa-penida-tour-detail.webp"
   },
+  "audit-maikebali-tour-about.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-about-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-about-detail.webp"
+  },
   "audit-maikebali-tour-bali-tour-package.jpg": {
     "card": "/images/project/opt/audit-maikebali-tour-bali-tour-package-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-bali-tour-package-detail.webp"
@@ -178,6 +254,26 @@
   "audit-maikebali-tour-balinese-wedding-ceremony.jpg": {
     "card": "/images/project/opt/audit-maikebali-tour-balinese-wedding-ceremony-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-balinese-wedding-ceremony-detail.webp"
+  },
+  "audit-maikebali-tour-booking-calendar.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-booking-calendar-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-booking-calendar-detail.webp"
+  },
+  "audit-maikebali-tour-booking-cart.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-booking-cart-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-booking-cart-detail.webp"
+  },
+  "audit-maikebali-tour-booking-detail.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-booking-detail-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-booking-detail-detail.webp"
+  },
+  "audit-maikebali-tour-booking-details.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-booking-details-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-booking-details-detail.webp"
+  },
+  "audit-maikebali-tour-booking-price.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-booking-price-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-booking-price-detail.webp"
   },
   "audit-maikebali-tour-contact.jpg": {
     "card": "/images/project/opt/audit-maikebali-tour-contact-card.webp",
@@ -195,6 +291,14 @@
     "card": "/images/project/opt/audit-maikebali-tour-mobile-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-mobile-detail.webp"
   },
+  "audit-maikebali-tour-nusa-penida.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-nusa-penida-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-nusa-penida-detail.webp"
+  },
+  "audit-maikebali-tour-product-list.jpg": {
+    "card": "/images/project/opt/audit-maikebali-tour-product-list-card.webp",
+    "detail": "/images/project/opt/audit-maikebali-tour-product-list-detail.webp"
+  },
   "audit-maikebali-tour-quote-request.jpg": {
     "card": "/images/project/opt/audit-maikebali-tour-quote-request-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-quote-request-detail.webp"
@@ -207,6 +311,10 @@
     "card": "/images/project/opt/audit-maikebali-tour-tour-list-card.webp",
     "detail": "/images/project/opt/audit-maikebali-tour-tour-list-detail.webp"
   },
+  "audit-meru-jewelry-classes-articles.jpg": {
+    "card": "/images/project/opt/audit-meru-jewelry-classes-articles-card.webp",
+    "detail": "/images/project/opt/audit-meru-jewelry-classes-articles-detail.webp"
+  },
   "audit-meru-jewelry-classes-booking-form.jpg": {
     "card": "/images/project/opt/audit-meru-jewelry-classes-booking-form-card.webp",
     "detail": "/images/project/opt/audit-meru-jewelry-classes-booking-form-detail.webp"
@@ -214,6 +322,10 @@
   "audit-meru-jewelry-classes-brass-with-gold-plating.jpg": {
     "card": "/images/project/opt/audit-meru-jewelry-classes-brass-with-gold-plating-card.webp",
     "detail": "/images/project/opt/audit-meru-jewelry-classes-brass-with-gold-plating-detail.webp"
+  },
+  "audit-meru-jewelry-classes-contact.jpg": {
+    "card": "/images/project/opt/audit-meru-jewelry-classes-contact-card.webp",
+    "detail": "/images/project/opt/audit-meru-jewelry-classes-contact-detail.webp"
   },
   "audit-meru-jewelry-classes-couples-silversmithing-class-2-people.jpg": {
     "card": "/images/project/opt/audit-meru-jewelry-classes-couples-silversmithing-class-2-people-card.webp",
@@ -223,6 +335,14 @@
     "card": "/images/project/opt/audit-meru-jewelry-classes-family-package-4-people-card.webp",
     "detail": "/images/project/opt/audit-meru-jewelry-classes-family-package-4-people-detail.webp"
   },
+  "audit-meru-jewelry-classes-faq.jpg": {
+    "card": "/images/project/opt/audit-meru-jewelry-classes-faq-card.webp",
+    "detail": "/images/project/opt/audit-meru-jewelry-classes-faq-detail.webp"
+  },
+  "audit-meru-jewelry-classes-gallery.jpg": {
+    "card": "/images/project/opt/audit-meru-jewelry-classes-gallery-card.webp",
+    "detail": "/images/project/opt/audit-meru-jewelry-classes-gallery-detail.webp"
+  },
   "audit-meru-jewelry-classes-home.jpg": {
     "card": "/images/project/opt/audit-meru-jewelry-classes-home-card.webp",
     "detail": "/images/project/opt/audit-meru-jewelry-classes-home-detail.webp"
@@ -230,6 +350,10 @@
   "audit-meru-jewelry-classes-intro-to-silversmithing-1-pax-jewelry-making-class.jpg": {
     "card": "/images/project/opt/audit-meru-jewelry-classes-intro-to-silversmithing-1-pax-jewelry-making-class-card.webp",
     "detail": "/images/project/opt/audit-meru-jewelry-classes-intro-to-silversmithing-1-pax-jewelry-making-class-detail.webp"
+  },
+  "audit-meru-jewelry-classes-jewelry-packages.jpg": {
+    "card": "/images/project/opt/audit-meru-jewelry-classes-jewelry-packages-card.webp",
+    "detail": "/images/project/opt/audit-meru-jewelry-classes-jewelry-packages-detail.webp"
   },
   "audit-meru-jewelry-classes-mobile.jpg": {
     "card": "/images/project/opt/audit-meru-jewelry-classes-mobile-card.webp",
@@ -239,6 +363,10 @@
     "card": "/images/project/opt/audit-receipt-generator-branding-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-branding-detail.webp"
   },
+  "audit-receipt-generator-editor.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-editor-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-editor-detail.webp"
+  },
   "audit-receipt-generator-items.jpg": {
     "card": "/images/project/opt/audit-receipt-generator-items-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-items-detail.webp"
@@ -247,13 +375,33 @@
     "card": "/images/project/opt/audit-receipt-generator-mobile-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-mobile-detail.webp"
   },
+  "audit-receipt-generator-payment.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-payment-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-payment-detail.webp"
+  },
   "audit-receipt-generator-preview.jpg": {
     "card": "/images/project/opt/audit-receipt-generator-preview-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-preview-detail.webp"
   },
+  "audit-receipt-generator-print-settings.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-print-settings-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-print-settings-detail.webp"
+  },
   "audit-receipt-generator-transaction.jpg": {
     "card": "/images/project/opt/audit-receipt-generator-transaction-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-transaction-detail.webp"
+  },
+  "audit-ubud-digital-creative-about.jpg": {
+    "card": "/images/project/opt/audit-ubud-digital-creative-about-card.webp",
+    "detail": "/images/project/opt/audit-ubud-digital-creative-about-detail.webp"
+  },
+  "audit-ubud-digital-creative-clients.jpg": {
+    "card": "/images/project/opt/audit-ubud-digital-creative-clients-card.webp",
+    "detail": "/images/project/opt/audit-ubud-digital-creative-clients-detail.webp"
+  },
+  "audit-ubud-digital-creative-contact.jpg": {
+    "card": "/images/project/opt/audit-ubud-digital-creative-contact-card.webp",
+    "detail": "/images/project/opt/audit-ubud-digital-creative-contact-detail.webp"
   },
   "audit-ubud-digital-creative-founder.jpg": {
     "card": "/images/project/opt/audit-ubud-digital-creative-founder-card.webp",
@@ -267,6 +415,10 @@
     "card": "/images/project/opt/audit-ubud-digital-creative-mobile-card.webp",
     "detail": "/images/project/opt/audit-ubud-digital-creative-mobile-detail.webp"
   },
+  "audit-ubud-digital-creative-portfolio-page.jpg": {
+    "card": "/images/project/opt/audit-ubud-digital-creative-portfolio-page-card.webp",
+    "detail": "/images/project/opt/audit-ubud-digital-creative-portfolio-page-detail.webp"
+  },
   "audit-ubud-digital-creative-portfolio.jpg": {
     "card": "/images/project/opt/audit-ubud-digital-creative-portfolio-card.webp",
     "detail": "/images/project/opt/audit-ubud-digital-creative-portfolio-detail.webp"
@@ -274,6 +426,10 @@
   "audit-ubud-digital-creative-selected-work.jpg": {
     "card": "/images/project/opt/audit-ubud-digital-creative-selected-work-card.webp",
     "detail": "/images/project/opt/audit-ubud-digital-creative-selected-work-detail.webp"
+  },
+  "audit-ubud-digital-creative-service-list.jpg": {
+    "card": "/images/project/opt/audit-ubud-digital-creative-service-list-card.webp",
+    "detail": "/images/project/opt/audit-ubud-digital-creative-service-list-detail.webp"
   },
   "audit-ubud-digital-creative-services.jpg": {
     "card": "/images/project/opt/audit-ubud-digital-creative-services-card.webp",
@@ -307,6 +463,14 @@
     "card": "/images/project/opt/audit-undangan-digital-sony-dan-dewi-opened-card.webp",
     "detail": "/images/project/opt/audit-undangan-digital-sony-dan-dewi-opened-detail.webp"
   },
+  "audit-undangan-digital-sony-dan-dewi-rsvp.jpg": {
+    "card": "/images/project/opt/audit-undangan-digital-sony-dan-dewi-rsvp-card.webp",
+    "detail": "/images/project/opt/audit-undangan-digital-sony-dan-dewi-rsvp-detail.webp"
+  },
+  "audit-zeisa-spa-seminyak-bali-about.jpg": {
+    "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-about-card.webp",
+    "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-about-detail.webp"
+  },
   "audit-zeisa-spa-seminyak-bali-booking-form.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-form-card.webp",
     "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-form-detail.webp"
@@ -314,6 +478,10 @@
   "audit-zeisa-spa-seminyak-bali-booking-inquiry.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-inquiry-card.webp",
     "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-inquiry-detail.webp"
+  },
+  "audit-zeisa-spa-seminyak-bali-contact.jpg": {
+    "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-contact-card.webp",
+    "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-contact-detail.webp"
   },
   "audit-zeisa-spa-seminyak-bali-gallery.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-gallery-card.webp",
@@ -334,6 +502,10 @@
   "audit-zeisa-spa-seminyak-bali-packages.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-packages-card.webp",
     "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-packages-detail.webp"
+  },
+  "audit-zeisa-spa-seminyak-bali-treatment-menu.jpg": {
+    "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-treatment-menu-card.webp",
+    "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-treatment-menu-detail.webp"
   },
   "audit-zeisa-spa-seminyak-bali-treatments.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-treatments-card.webp",
