@@ -211,7 +211,7 @@ export default function ProjectDetail() {
               <User size={18} />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">{t.projects.role}</span>
+              <span className="text-xs font-mono text-muted block">{t.projects.role}</span>
               <span className="text-sm font-semibold text-text block leading-snug">
                 {project.role?.[lang] || project.role || 'Full-Stack Developer'}
               </span>
@@ -223,7 +223,7 @@ export default function ProjectDetail() {
               {project.mobileApp ? <Smartphone size={18} /> : <Layers size={18} />}
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">{isId ? 'Kategori' : 'Category'}</span>
+              <span className="text-xs font-mono text-muted block">{isId ? 'Kategori' : 'Category'}</span>
               <span className="text-sm font-semibold text-text block leading-snug">
                 {categoryLabel(project.category, lang)}
               </span>
@@ -235,7 +235,7 @@ export default function ProjectDetail() {
               {project.mobileApp ? <Smartphone size={18} /> : project.privateSystem ? <Lock size={18} /> : <Globe size={18} />}
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">{isId ? 'Status Akses' : 'Access'}</span>
+              <span className="text-xs font-mono text-muted block">{isId ? 'Status Akses' : 'Access'}</span>
               <span className="text-sm font-semibold text-text block leading-snug">
                 {project.mobileApp
                   ? (isId ? 'APK Android' : 'Android APK')
@@ -249,7 +249,7 @@ export default function ProjectDetail() {
 
         {/* Overview Box */}
         <Reveal className="p-6 lg:p-8 rounded-2xl bg-surface border border-border mb-8 shadow-2xs">
-          <div className="flex items-center gap-2 mb-4 text-xs font-mono uppercase tracking-[0.18em] font-semibold text-gold-text">
+          <div className="flex items-center gap-2 mb-4 text-xs font-mono font-semibold text-gold-text">
             <Icon className="fa-solid fa-circle-info text-xs" aria-hidden="true" />
             <span>{t.projects.overview}</span>
           </div>
@@ -261,7 +261,7 @@ export default function ProjectDetail() {
         {/* Results & Key Features Box */}
         {results?.length > 0 && (
           <Reveal className="p-6 lg:p-8 rounded-2xl bg-surface border border-border mb-12 shadow-2xs">
-            <div className="flex items-center gap-2 mb-6 text-xs font-mono uppercase tracking-[0.18em] font-semibold text-gold-text">
+            <div className="flex items-center gap-2 mb-6 text-xs font-mono font-semibold text-gold-text">
               <CheckCircle2 size={16} />
               <span>{t.projects.keyFeatures || t.projects.results}</span>
             </div>
@@ -374,7 +374,7 @@ export default function ProjectDetail() {
                 <ArrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" />
               </div>
               <div>
-                <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">{t.projects.prevProject}</span>
+                <span className="text-xs font-mono text-muted block">{t.projects.prevProject}</span>
                 <span className="text-sm font-medium text-text group-hover:text-gold-text transition-colors">
                   {prevProject.title[lang] || prevProject.title.en}
                 </span>
@@ -388,7 +388,7 @@ export default function ProjectDetail() {
               className="flex items-center gap-3 text-muted hover:text-gold-text transition-colors group text-right ml-auto"
             >
               <div>
-                <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">{t.projects.nextProject}</span>
+                <span className="text-xs font-mono text-muted block">{t.projects.nextProject}</span>
                 <span className="text-sm font-medium text-text group-hover:text-gold-text transition-colors">
                   {nextProject.title[lang] || nextProject.title.en}
                 </span>
