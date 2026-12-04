@@ -137,7 +137,9 @@ export default function MobileMenu({
               border-b border-border">
               <div className="flex items-center gap-3">
                 <img
-                  src="/images/logo/gungdev-logo-gd-emerald.png"
+                  src="/favicon.svg"
+                  width="40"
+                  height="40"
                   alt="Gungde"
                   className="brand-logo h-10 w-10 shrink-0 object-contain"
                 />

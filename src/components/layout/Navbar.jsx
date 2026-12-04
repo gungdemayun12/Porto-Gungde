@@ -115,9 +115,11 @@ export default function Navbar() {
             }}
             className="brand-link flex items-center gap-2 sm:gap-3 group min-h-11"
           >
-            <div className="brand-mark relative h-8 w-8 sm:h-10 sm:w-10 shrink-0">
+            <div className="brand-mark relative h-10 w-10 shrink-0">
               <img
-                src="/images/logo/gungdev-logo-gd-emerald.png"
+                src="/favicon.svg"
+                width="40"
+                height="40"
                 alt="Gungdev logo"
                 className="brand-logo h-full w-full object-contain"
               />

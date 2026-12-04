@@ -30,8 +30,11 @@ export function LangProvider({ children }) {
   const translatingRef = useRef(false);
   const [lang, setLangState] = useState(() => {
     if (typeof window === 'undefined') return 'en';
-    const saved = localStorage.getItem('lang');
-    return saved === 'id' ? 'id' : 'en';
+    try {
+      return localStorage.getItem('lang') === 'id' ? 'id' : 'en';
+    } catch {
+      return 'en';
+    }
   });
   const langRef = useRef(lang);
 
@@ -49,7 +52,11 @@ export function LangProvider({ children }) {
   // Pasang bahasa baru + sinkronkan atribut dokumen dan localStorage.
   const commitLang = useCallback((newLang) => {
     setLangState(newLang);
-    localStorage.setItem('lang', newLang);
+    try {
+      localStorage.setItem('lang', newLang);
+    } catch {
+      // Language switching still works when browser storage is unavailable.
+    }
     document.documentElement.setAttribute('lang', newLang);
     document.documentElement.setAttribute('data-language', newLang);
   }, []);
