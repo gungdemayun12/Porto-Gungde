@@ -64,7 +64,7 @@
   text-overflow: ellipsis;
 }
 
-.browser-frame__url i {
+.browser-frame__url .ui-icon {
   flex: 0 0 auto;
   font-size: 0.7em;
   color: var(--color-gold);

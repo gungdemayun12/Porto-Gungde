@@ -4,6 +4,7 @@
  * dan stat strip. Lanyard React (Three.js) tetap dipertahankan apa adanya.
  */
 import { lazy, Suspense } from 'react';
+import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
 import { useLang } from '../hooks/useLang';
 import './Hero.css';
@@ -115,9 +116,9 @@ export default function Hero() {
                     ?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <i className="fa-solid fa-layer-group text-sm" aria-hidden="true" />
+                <Icon className="fa-solid fa-layer-group text-sm" aria-hidden="true" />
                 <span>{t.hero.cta}</span>
-                <i className="fa-solid fa-arrow-up-right hero-cta__arrow text-xs" aria-hidden="true" />
+                <Icon className="fa-solid fa-arrow-up-right hero-cta__arrow text-xs" aria-hidden="true" />
               </Button>
 
               <Button
@@ -131,7 +132,7 @@ export default function Hero() {
                     ?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <i className="fa-solid fa-paper-plane text-sm" aria-hidden="true" />
+                <Icon className="fa-solid fa-paper-plane text-sm" aria-hidden="true" />
                 <span>{t.hero.ctaSecondary}</span>
               </Button>
             </div>
@@ -191,7 +192,7 @@ export default function Hero() {
             <span className="hero-scroll__thumb" />
           </span>
           <span className="hero-scroll__label">{t.hero.scrollDown}</span>
-          <i className="fa-solid fa-chevron-down hero-scroll__chevron text-xs" aria-hidden="true" />
+          <Icon className="fa-solid fa-chevron-down hero-scroll__chevron text-xs" aria-hidden="true" />
         </div>
       </div>
     </section>

@@ -143,7 +143,7 @@
   color: rgba(232, 245, 238, 0.82);
 }
 
-.project-poster__list li i {
+.project-poster__list li .ui-icon {
   flex: 0 0 auto;
   font-size: 0.78em;
   color: var(--poster-accent);
@@ -202,7 +202,7 @@
   color: rgba(232, 245, 238, 0.62);
 }
 
-.project-poster__tag i {
+.project-poster__tag .ui-icon {
   color: var(--poster-accent);
 }
 

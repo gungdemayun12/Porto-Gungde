@@ -1,6 +1,7 @@
 /**
  * Process — tahapan kerja dalam kartu ringan yang responsif.
  */
+import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
@@ -51,7 +52,7 @@ export default function Process() {
                     <span>{String(index + 1).padStart(2, '0')}</span>
                   </span>
                   <span className="process-card__icon" aria-hidden="true">
-                    <i className={`${iconClass} text-lg`} />
+                    <Icon className={`${iconClass} text-lg`} />
                   </span>
                 </div>
 

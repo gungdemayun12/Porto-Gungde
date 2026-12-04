@@ -7,6 +7,7 @@
  */
 import { useLang } from '../../hooks/useLang';
 import { categoryLabel } from '../../data/projectMeta';
+import Icon from './Icon';
 import './ProjectPoster.css';
 
 /* One accent per project, so the grid reads as a set but each card is distinct. */
@@ -91,7 +92,7 @@ export default function ProjectPoster({ project }) {
 
       <div className="project-poster__copy">
         <span className="project-poster__eyebrow">
-          <i className={`${CATEGORY_ICON[project.category] || CATEGORY_ICON.Web} text-[0.55em]`} />
+          <Icon className={`${CATEGORY_ICON[project.category] || CATEGORY_ICON.Web} text-[0.55em]`} />
           {category}
         </span>
 
@@ -104,7 +105,7 @@ export default function ProjectPoster({ project }) {
           <ul className="project-poster__list">
             {featureList.map((feature) => (
               <li key={feature}>
-                <i className="fa-solid fa-check" aria-hidden="true" />
+                <Icon className="fa-solid fa-check" aria-hidden="true" />
                 <span>{feature}</span>
               </li>
             ))}
@@ -123,7 +124,7 @@ export default function ProjectPoster({ project }) {
         </div>
 
         <span className="project-poster__tag">
-          <i className={isPrivate ? 'fa-solid fa-shield-halved' : 'fa-solid fa-bolt'} />
+          <Icon className={isPrivate ? 'fa-solid fa-shield-halved' : 'fa-solid fa-bolt'} />
           {isPrivate
             ? (lang === 'id' ? 'Internal · Terlindungi' : 'Internal · Protected')
             : (lang === 'id' ? 'Web · Responsif' : 'Web · Responsive')}
@@ -134,7 +135,7 @@ export default function ProjectPoster({ project }) {
         <div className="project-poster__chrome">
           <span className="project-poster__dots"><i /><i /><i /></span>
           <span className="project-poster__url">
-            <i className={`fa-solid ${isPrivate ? 'fa-lock' : 'fa-globe'} text-[0.55em]`} />
+            <Icon className={`fa-solid ${isPrivate ? 'fa-lock' : 'fa-globe'} text-[0.55em]`} />
             {hostLabel(project)}
           </span>
         </div>

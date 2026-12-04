@@ -3,6 +3,7 @@
  * Dengan auto-play, pause on hover, swipe di mobile, dan dots navigasi.
  */
 import { useState, useEffect, useCallback, useRef } from 'react';
+import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
@@ -74,7 +75,7 @@ export default function Testimonials() {
           <div className="relative p-8 lg:p-12 rounded-[var(--radius-card)] bg-surface border border-border card-shadow text-center">
             {/* Ikon kutipan */}
             <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-6">
-              <i className="fa-solid fa-quote-left text-base text-gold" aria-hidden="true" />
+              <Icon className="fa-solid fa-quote-left text-base text-gold" aria-hidden="true" />
             </div>
 
             {/* Kutipan */}
@@ -85,7 +86,7 @@ export default function Testimonials() {
             {/* Rating bintang */}
             <div className="flex justify-center gap-1 mb-4">
               {[...Array(current.rating)].map((_, i) => (
-                <i key={i} className="fa-solid fa-star text-sm text-gold" aria-hidden="true" />
+                <Icon key={i} className="fa-solid fa-star text-sm text-gold" aria-hidden="true" />
               ))}
             </div>
 
@@ -112,7 +113,7 @@ export default function Testimonials() {
               className="p-2 rounded-[2px] border border-border text-muted hover:text-gold hover:border-gold
                 transition-all duration-300 cursor-pointer"
             >
-              <i className="fa-solid fa-chevron-left text-sm" aria-hidden="true" />
+              <Icon className="fa-solid fa-chevron-left text-sm" aria-hidden="true" />
             </button>
 
             {/* Dots */}
@@ -135,7 +136,7 @@ export default function Testimonials() {
               className="p-2 rounded-[2px] border border-border text-muted hover:text-gold hover:border-gold
                 transition-all duration-300 cursor-pointer"
             >
-              <i className="fa-solid fa-chevron-right text-sm" aria-hidden="true" />
+              <Icon className="fa-solid fa-chevron-right text-sm" aria-hidden="true" />
             </button>
           </div>
         </div>

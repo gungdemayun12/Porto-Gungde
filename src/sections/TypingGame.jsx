@@ -5,6 +5,7 @@
  */
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
@@ -338,7 +339,7 @@ function GameResult({ title, stats, onPlayAgain, onClose, lang }) {
   return (
     <div className="game-result" role="status" aria-live="polite">
       <div className="game-result__card">
-        <div className="game-result__icon"><i className="fa-solid fa-trophy" aria-hidden="true" /></div>
+        <div className="game-result__icon"><Icon className="fa-solid fa-trophy" aria-hidden="true" /></div>
         <p className="game-result__eyebrow">{isId ? 'PERMAINAN SELESAI' : 'GAME COMPLETE'}</p>
         <h3 className="game-result__title">{isId ? 'Hebat! Kamu berhasil.' : 'Well done! You did it.'}</h3>
         <p className="game-result__subtitle">{title}</p>
@@ -352,7 +353,7 @@ function GameResult({ title, stats, onPlayAgain, onClose, lang }) {
         </div>
         <div className="game-result__actions">
           <button type="button" className="game-result__play" onClick={onPlayAgain}>
-            <i className="fa-solid fa-rotate-right" aria-hidden="true" />
+            <Icon className="fa-solid fa-rotate-right" aria-hidden="true" />
             {isId ? 'Main Lagi' : 'Play Again'}
           </button>
           <button type="button" className="game-result__close" onClick={onClose}>
@@ -713,7 +714,7 @@ function TypingTest({ lang, onClose }) {
           <span><kbd>Esc</kbd> {isId ? 'tutup' : 'close'}</span>
         </div>
         <button type="button" onClick={() => reset()} className="typing-restart">
-          <i className="fa-solid fa-rotate-right" aria-hidden="true" />
+          <Icon className="fa-solid fa-rotate-right" aria-hidden="true" />
           {isId ? 'MULAI ULANG' : 'RESTART'}
         </button>
       </div>
@@ -843,7 +844,7 @@ function MemoryMatch({ lang, onClose }) {
           </div>
         </div>
         <button type="button" onClick={() => initGame()} className="typing-restart">
-          <i className="fa-solid fa-shuffle" aria-hidden="true" />
+          <Icon className="fa-solid fa-shuffle" aria-hidden="true" />
           {isId ? 'ACAK ULANG' : 'SHUFFLE'}
         </button>
       </div>
@@ -857,7 +858,7 @@ function MemoryMatch({ lang, onClose }) {
         ].map(({ icon, label, value, color }) => (
           <div key={label} className="flex flex-col items-center gap-1 rounded-xl border px-2 py-3 shadow-2xs"
             style={{ background: 'var(--color-bg)', borderColor: 'var(--color-border)' }}>
-            <i className={`${icon} text-xs mb-0.5`} style={{ color }} aria-hidden="true" />
+            <Icon className={`${icon} text-xs mb-0.5`} style={{ color }} aria-hidden="true" />
             <span className="text-lg font-mono font-bold" style={{ color }}>{value}</span>
             <span className="text-[10px] font-mono uppercase tracking-wider font-semibold" style={{ color: 'var(--color-muted)' }}>{label}</span>
           </div>
@@ -891,7 +892,7 @@ function MemoryMatch({ lang, onClose }) {
               {isOpen ? (
                 card.emoji
               ) : (
-                <i className="fa-solid fa-gamepad text-base sm:text-lg text-gold/70" aria-hidden="true" />
+                <Icon className="fa-solid fa-gamepad text-base sm:text-lg text-gold/70" aria-hidden="true" />
               )}
             </button>
           );
@@ -1127,11 +1128,11 @@ function BlockEscape({ lang, onClose }) {
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={undoMove} disabled={!history.length} className="typing-restart disabled:cursor-not-allowed disabled:opacity-40">
-            <i className="fa-solid fa-rotate-left" aria-hidden="true" />
+            <Icon className="fa-solid fa-rotate-left" aria-hidden="true" />
             {isId ? 'URUNGKAN' : 'UNDO'}
           </button>
           <button type="button" onClick={() => resetGame()} className="typing-restart">
-            <i className="fa-solid fa-arrow-rotate-right" aria-hidden="true" />
+            <Icon className="fa-solid fa-arrow-rotate-right" aria-hidden="true" />
             {isId ? 'ULANGI' : 'RESET'}
           </button>
         </div>
@@ -1205,12 +1206,12 @@ function BlockEscape({ lang, onClose }) {
                       : 'left 160ms cubic-bezier(0.22, 1, 0.36, 1), top 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
                 >
-                  {isTarget ? <i className="fa-solid fa-key text-sm sm:text-base" aria-hidden="true" /> : <span className="h-1 w-1/2 rounded-full bg-white/40" />}
+                  {isTarget ? <Icon className="fa-solid fa-key text-sm sm:text-base" aria-hidden="true" /> : <span className="h-1 w-1/2 rounded-full bg-white/40" />}
                 </button>
               );
             })}
             <div className="pointer-events-none absolute right-1 top-[35%] text-gold" aria-hidden="true">
-              <i className="fa-solid fa-arrow-right-long text-xl drop-shadow" />
+              <Icon className="fa-solid fa-arrow-right-long text-xl drop-shadow" />
             </div>
           </div>
           <p className="mt-2 text-center text-xs text-muted">
@@ -1286,13 +1287,13 @@ function GameModal({ game, onClose, lang }) {
               aria-label={isId ? 'Kembali ke arcade' : 'Back to arcade'}
               className="grid h-8 w-8 place-items-center rounded-full text-muted hover:bg-surface hover:text-text"
             >
-              <i className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
+              <Icon className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
             </button>
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
               {isId ? 'ARCADE' : 'ARCADE'} <span className="mx-1 opacity-50">/</span>
               {game === 'typing' ? 'TYPING.EXE' : game === 'memory' ? 'MEMORY.EXE' : 'BLOCKS.EXE'}
             </span>
-            <i className={`${icons[game]} ml-2 text-sm text-gold`} aria-hidden="true" />
+            <Icon className={`${icons[game]} ml-2 text-sm text-gold`} aria-hidden="true" />
             <span
               className="hidden text-sm font-semibold sm:inline"
               style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
@@ -1314,7 +1315,7 @@ function GameModal({ game, onClose, lang }) {
               e.currentTarget.style.color = 'var(--color-text)';
             }}
           >
-            <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
+            <Icon className="fa-solid fa-xmark text-sm" aria-hidden="true" />
           </button>
         </div>
         {/* Content */}
@@ -1431,7 +1432,7 @@ export default function Arcade() {
                   color: 'var(--color-gold)',
                 }}
               >
-                <i className={`${game.iconClass} text-xl`} aria-hidden="true" />
+                <Icon className={`${game.iconClass} text-xl`} aria-hidden="true" />
               </div>
 
               {/* Title */}
@@ -1455,7 +1456,7 @@ export default function Arcade() {
                 <span className="text-xs font-mono font-medium" style={{ color: 'var(--color-gold-text)' }}>
                   {isId ? 'Mulai bermain' : 'Launch game'}
                 </span>
-                <i className="fa-solid fa-arrow-right text-xs text-gold transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                <Icon className="fa-solid fa-arrow-right text-xs text-gold transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </div>
             </button>
           ))}

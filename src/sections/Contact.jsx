@@ -4,6 +4,7 @@
  */
 import { useState } from 'react';
 import SectionTitle from '../components/ui/SectionTitle';
+import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
 import { useLang } from '../hooks/useLang';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -92,7 +93,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="shadow-sm"
                 >
-                  <i className="fa-brands fa-whatsapp text-base" aria-hidden="true" />
+                  <Icon className="fa-brands fa-whatsapp text-base" aria-hidden="true" />
                   <span>{isId ? 'Chat WhatsApp' : 'Chat WhatsApp'}</span>
                 </Button>
 
@@ -100,7 +101,7 @@ export default function Contact() {
                   variant="outline"
                   href={`mailto:${CONTACT.email}`}
                 >
-                  <i className="fa-solid fa-envelope text-sm" aria-hidden="true" />
+                  <Icon className="fa-solid fa-envelope text-sm" aria-hidden="true" />
                   <span>{isId ? 'Kirim Email' : 'Send Email'}</span>
                 </Button>
               </div>
@@ -140,7 +141,7 @@ export default function Contact() {
                       color: 'var(--color-whatsapp)',
                     }}
                   >
-                    <i className="fa-brands fa-whatsapp text-xl" aria-hidden="true" />
+                    <Icon className="fa-brands fa-whatsapp text-xl" aria-hidden="true" />
                   </div>
                   <span
                     className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono uppercase tracking-wider font-semibold"
@@ -150,7 +151,7 @@ export default function Contact() {
                       color: 'var(--color-whatsapp)',
                     }}
                   >
-                    <i className="fa-solid fa-comment-dots text-[10px]" aria-hidden="true" />
+                    <Icon className="fa-solid fa-comment-dots text-[10px]" aria-hidden="true" />
                     {isId ? 'Respon Cepat' : 'Fast Response'}
                   </span>
                 </div>
@@ -169,7 +170,7 @@ export default function Contact() {
                 style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-whatsapp)' }}
               >
                 <span>{isId ? 'Buka WhatsApp' : 'Open WhatsApp'}</span>
-                <i className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
+                <Icon className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
               </div>
             </a>
 
@@ -200,7 +201,7 @@ export default function Contact() {
                       color: 'var(--color-gold)',
                     }}
                   >
-                    <i className="fa-solid fa-envelope-open-text text-base" aria-hidden="true" />
+                    <Icon className="fa-solid fa-envelope-open-text text-base" aria-hidden="true" />
                   </div>
                   <button
                     type="button"
@@ -215,12 +216,12 @@ export default function Contact() {
                   >
                     {copied ? (
                       <>
-                        <i className="fa-solid fa-check text-xs text-green-500" aria-hidden="true" />
+                        <Icon className="fa-solid fa-check text-xs text-green-500" aria-hidden="true" />
                         <span>{isId ? 'Tersalin!' : 'Copied!'}</span>
                       </>
                     ) : (
                       <>
-                        <i className="fa-solid fa-copy text-xs text-gold" aria-hidden="true" />
+                        <Icon className="fa-solid fa-copy text-xs text-gold" aria-hidden="true" />
                         <span>{isId ? 'Salin' : 'Copy'}</span>
                       </>
                     )}
@@ -246,7 +247,7 @@ export default function Contact() {
                 style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-gold-text)' }}
               >
                 <span>{isId ? 'Kirim Pesan Email' : 'Send An Email'}</span>
-                <i className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
+                <Icon className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
               </a>
             </div>
 
@@ -277,10 +278,10 @@ export default function Contact() {
                       color: 'var(--color-gold)',
                     }}
                   >
-                    <i className="fa-solid fa-location-dot text-lg" aria-hidden="true" />
+                    <Icon className="fa-solid fa-location-dot text-lg" aria-hidden="true" />
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold" style={{ color: 'var(--color-gold-text)' }}>
-                    <i className="fa-regular fa-clock text-xs text-gold" aria-hidden="true" />
+                    <Icon className="fa-regular fa-clock text-xs text-gold" aria-hidden="true" />
                     <span>UTC+8</span>
                   </div>
                 </div>
@@ -298,7 +299,7 @@ export default function Contact() {
                 className="flex items-center gap-2 pt-4 mt-4 text-xs sm:text-sm font-semibold"
                 style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-text)' }}
               >
-                <i className="fa-solid fa-globe text-xs text-gold" aria-hidden="true" />
+                <Icon className="fa-solid fa-globe text-xs text-gold" aria-hidden="true" />
                 <span>Bali, Indonesia</span>
               </div>
             </div>
@@ -350,7 +351,7 @@ export default function Contact() {
                     e.currentTarget.style.color = 'var(--color-text)';
                   }}
                 >
-                  <i className={`${icon} text-base`} aria-hidden="true" />
+                  <Icon className={`${icon} text-base`} aria-hidden="true" />
                 </a>
               ))}
             </div>

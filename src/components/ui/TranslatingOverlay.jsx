@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import Icon from './Icon';
 import CubeLoader from './CubeLoader';
 import './TranslatingOverlay.css';
 
@@ -47,7 +48,7 @@ function OverlayPanel({ from, to, reduceMotion }) {
           animate={reduceMotion ? undefined : { x: [0, 4, 0] }}
           transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <i className="fa-solid fa-arrow-right-long" />
+          <Icon className="fa-solid fa-arrow-right-long" />
         </motion.span>
         <span className="translating__lang translating__lang--target">{to.toUpperCase()}</span>
       </div>

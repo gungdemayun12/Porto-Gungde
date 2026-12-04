@@ -359,7 +359,7 @@ nav[class], header nav[class] { backdrop-filter: none; }
   color: #c9dccf;
 }
 
-.app-download__chips i {
+.app-download__chips .ui-icon {
   color: #ff8a5b;
   font-size: 0.72rem;
 }
@@ -425,7 +425,7 @@ nav[class], header nav[class] { backdrop-filter: none; }
   color: rgba(201, 220, 207, 0.62);
 }
 
-.app-download__note i {
+.app-download__note .ui-icon {
   color: #ff8a5b;
   margin-top: 0.15rem;
 }
@@ -703,7 +703,7 @@ nav[class], header nav[class] { backdrop-filter: none; }
   transition: transform 260ms var(--ease-luxury, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
-.project-video__play i {
+.project-video__play .ui-icon {
   margin-left: 3px;
 }
 

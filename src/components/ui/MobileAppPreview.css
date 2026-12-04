@@ -411,7 +411,7 @@
   white-space: nowrap;
 }
 
-.app-preview__eyebrow i {
+.app-preview__eyebrow .ui-icon {
   color: var(--app-accent);
   font-size: 0.95em;
 }

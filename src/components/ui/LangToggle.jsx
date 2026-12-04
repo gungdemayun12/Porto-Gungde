@@ -2,6 +2,7 @@
  * LangToggle — tombol toggle bahasa EN/ID
  * Font Awesome icon, border rapi, terlihat jelas di dark dan light mode.
  */
+import Icon from './Icon';
 import { useLang } from '../../hooks/useLang';
 
 export default function LangToggle({ compact = false }) {
@@ -16,7 +17,7 @@ export default function LangToggle({ compact = false }) {
         compact ? 'p-0.5' : 'p-1'
       }`}
     >
-      <i className={`fa-solid fa-globe text-xs text-gold ${compact ? 'hidden' : 'px-2'}`} aria-hidden="true" />
+      <Icon className={`fa-solid fa-globe text-xs text-gold ${compact ? 'hidden' : 'px-2'}`} aria-hidden="true" />
       {[
         { code: 'id', label: 'ID', name: 'Bahasa Indonesia' },
         { code: 'en', label: 'EN', name: 'English' },

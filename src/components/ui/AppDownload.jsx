@@ -7,6 +7,7 @@
  * the defaults by supplying `installSteps` and `downloadNote`.
  */
 import { useLang } from '../../hooks/useLang';
+import Icon from './Icon';
 import Reveal from './Reveal';
 
 /** Fallback install steps when a project doesn't define its own. */
@@ -50,12 +51,12 @@ export function DownloadButton({ project, compact = false, showMeta = true, clas
       aria-label={ariaLabel}
       onClick={onClick}
     >
-      <i className="fa-brands fa-android btn-square__icon" aria-hidden="true" />
+      <Icon className="fa-brands fa-android btn-square__icon" aria-hidden="true" />
       <span>{label}</span>
       {showMeta && project.downloadSize && (
         <span className="btn-square__meta">{project.downloadSize}</span>
       )}
-      <i className="fa-solid fa-download btn-square__arrow" aria-hidden="true" />
+      <Icon className="fa-solid fa-download btn-square__arrow" aria-hidden="true" />
     </a>
   );
 }
@@ -96,7 +97,7 @@ export default function AppDownloadPanel({ project }) {
           )}
           <div className="app-download__copy">
             <span className="app-download__eyebrow">
-              <i className="fa-brands fa-android" aria-hidden="true" />
+              <Icon className="fa-brands fa-android" aria-hidden="true" />
               ANDROID · APK
             </span>
             <h2 className="app-download__title" id="app-download-title">
@@ -112,7 +113,7 @@ export default function AppDownloadPanel({ project }) {
       <div className="app-download__chips">
         {chips.map((chip) => (
           <span key={chip.label}>
-            <i className={chip.icon} aria-hidden="true" />
+            <Icon className={chip.icon} aria-hidden="true" />
             {chip.label}
           </span>
         ))}
@@ -120,7 +121,7 @@ export default function AppDownloadPanel({ project }) {
 
       <div className="app-download__install">
         <span className="app-download__install-title">
-          <i className="fa-solid fa-screwdriver-wrench" aria-hidden="true" />
+          <Icon className="fa-solid fa-screwdriver-wrench" aria-hidden="true" />
           {isId ? 'Cara memasang' : 'How to install'}
         </span>
         <ol className="app-download__steps">
@@ -134,7 +135,7 @@ export default function AppDownloadPanel({ project }) {
       </div>
 
       <p className="app-download__note">
-        <i className="fa-solid fa-circle-info" aria-hidden="true" />
+        <Icon className="fa-solid fa-circle-info" aria-hidden="true" />
         {note}
       </p>
     </Reveal>

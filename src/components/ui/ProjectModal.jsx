@@ -8,6 +8,7 @@ import { motion } from 'motion/react';
 import { useLang } from '../../hooks/useLang';
 import { categoryLabel } from '../../data/projectMeta';
 import MobileAppPreview from './MobileAppPreview';
+import Icon from './Icon';
 import BrowserFrame from './BrowserFrame';
 import ProjectVideo from './ProjectVideo';
 import { DownloadButton } from './AppDownload';
@@ -107,7 +108,7 @@ export default function ProjectModal({ project, onClose }) {
                   : '1px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
               }}
             >
-              <i
+              <Icon
                 className={
                   project.mobileApp
                     ? 'fa-solid fa-mobile-screen-button text-[10px] mr-1.5'
@@ -139,7 +140,7 @@ export default function ProjectModal({ project, onClose }) {
               e.currentTarget.style.color = 'var(--color-text)';
             }}
           >
-            <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
+            <Icon className="fa-solid fa-xmark text-sm" aria-hidden="true" />
           </button>
         </div>
 
@@ -199,7 +200,7 @@ export default function ProjectModal({ project, onClose }) {
                       bg-black/60 border border-white/20 text-white flex items-center justify-center
                       hover:bg-gold hover:text-[var(--color-on-accent)] hover:border-gold transition-colors duration-200 cursor-pointer shadow-md"
                   >
-                    <i className="fa-solid fa-chevron-left text-sm" aria-hidden="true" />
+                    <Icon className="fa-solid fa-chevron-left text-sm" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -209,7 +210,7 @@ export default function ProjectModal({ project, onClose }) {
                       bg-black/60 border border-white/20 text-white flex items-center justify-center
                       hover:bg-gold hover:text-[var(--color-on-accent)] hover:border-gold transition-colors duration-200 cursor-pointer shadow-md"
                   >
-                    <i className="fa-solid fa-chevron-right text-sm" aria-hidden="true" />
+                    <Icon className="fa-solid fa-chevron-right text-sm" aria-hidden="true" />
                   </button>
                 </>
               )}
@@ -255,7 +256,7 @@ export default function ProjectModal({ project, onClose }) {
             }}
           >
             <div className="mb-3 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] font-semibold" style={{ color: 'var(--color-gold-text)' }}>
-              <i className="fa-solid fa-circle-info text-xs" aria-hidden="true" />
+              <Icon className="fa-solid fa-circle-info text-xs" aria-hidden="true" />
               <span>{isId ? 'Detail Proyek' : 'Project Detail'}</span>
             </div>
             <p className="text-sm sm:text-base leading-relaxed whitespace-pre-line" style={{ color: 'var(--color-text)' }}>
@@ -273,13 +274,13 @@ export default function ProjectModal({ project, onClose }) {
               }}
             >
               <div className="mb-3.5 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] font-semibold" style={{ color: 'var(--color-gold-text)' }}>
-                <i className="fa-solid fa-list-check text-xs" aria-hidden="true" />
+                <Icon className="fa-solid fa-list-check text-xs" aria-hidden="true" />
                 <span>{t.projects.keyFeatures || (isId ? 'Fitur Utama & Lingkup Kerja' : 'Key Highlights & Scope')}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.results[lang].map((res, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm" style={{ color: 'var(--color-muted)' }}>
-                    <i className="fa-solid fa-circle-check text-xs mt-1 shrink-0" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+                    <Icon className="fa-solid fa-circle-check text-xs mt-1 shrink-0" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
                     <span>{res}</span>
                   </div>
                 ))}
@@ -301,7 +302,7 @@ export default function ProjectModal({ project, onClose }) {
               className="btn-square btn-square--neutral btn-square--sm w-full sm:w-auto"
               aria-label={isId ? 'Tutup detail proyek' : 'Close project details'}
             >
-              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <Icon className="fa-solid fa-xmark" aria-hidden="true" />
               <span>{isId ? 'Tutup' : 'Close'}</span>
             </button>
 
@@ -313,7 +314,7 @@ export default function ProjectModal({ project, onClose }) {
               }}
               className="btn-square btn-square--outline btn-square--sm w-full sm:w-auto"
             >
-              <i className="fa-solid fa-file-lines" aria-hidden="true" />
+              <Icon className="fa-solid fa-file-lines" aria-hidden="true" />
               <span>{t.projects.viewFullPage || (isId ? 'Halaman Lengkap' : 'Full Page')}</span>
             </button>
           </div>
@@ -326,7 +327,7 @@ export default function ProjectModal({ project, onClose }) {
                 className="w-full sm:w-auto text-xs font-mono font-medium px-3 py-2 rounded-sm border flex items-center justify-center gap-1.5"
                 style={{ color: 'var(--color-muted)', borderColor: 'var(--color-border)' }}
               >
-                <i className="fa-solid fa-lock text-xs" aria-hidden="true" />
+                <Icon className="fa-solid fa-lock text-xs" aria-hidden="true" />
                 <span>{isId ? 'Sistem privat' : 'Private system'}</span>
               </span>
             ) : project.liveUrl && project.liveUrl !== '#' ? (
@@ -337,14 +338,14 @@ export default function ProjectModal({ project, onClose }) {
                 className="btn-square w-full sm:w-auto"
               >
                 <span>{isId ? 'Kunjungi Situs' : 'Visit Live Site'}</span>
-                <i className="fa-solid fa-arrow-up-right-from-square btn-square__arrow" aria-hidden="true" />
+                <Icon className="fa-solid fa-arrow-up-right-from-square btn-square__arrow" aria-hidden="true" />
               </a>
             ) : (
               <span
                 className="w-full sm:w-auto text-xs font-mono font-medium px-3 py-2 rounded-sm border flex items-center justify-center gap-1.5"
                 style={{ color: 'var(--color-muted)', borderColor: 'var(--color-border)' }}
               >
-                <i className="fa-solid fa-lock text-xs" aria-hidden="true" />
+                <Icon className="fa-solid fa-lock text-xs" aria-hidden="true" />
                 <span>{isId ? 'Sistem privat' : 'Private system'}</span>
               </span>
             )}

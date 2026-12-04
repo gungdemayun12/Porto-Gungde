@@ -3,6 +3,7 @@
  * (traffic dots + URL bar) agar terlihat seperti cover poster, bukan screenshot polos.
  * Dipakai untuk hero preview & galeri di halaman detail / modal.
  */
+import Icon from './Icon';
 import './BrowserFrame.css';
 
 function hostLabel(project) {
@@ -37,7 +38,7 @@ export default function BrowserFrame({
           <i /><i /><i />
         </span>
         <span className="browser-frame__url">
-          <i className={`fa-solid ${isPrivate ? 'fa-lock' : 'fa-globe'}`} aria-hidden="true" />
+          <Icon className={`fa-solid ${isPrivate ? 'fa-lock' : 'fa-globe'}`} aria-hidden="true" />
           <span>{host}</span>
         </span>
       </div>

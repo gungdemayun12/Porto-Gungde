@@ -7,6 +7,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../ui/ThemeToggle';
 import LangToggle from '../ui/LangToggle';
+import Icon from '../ui/Icon';
 import Button from '../ui/Button';
 import { useLang } from '../../hooks/useLang';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
@@ -124,16 +125,6 @@ export default function Navbar() {
                 className="brand-logo h-full w-full object-contain"
               />
             </div>
-            {/* Nama Brand — hanya tampil bila ruang navbar cukup lega (>=430px),
-                agar tidak pernah bertabrakan dengan tombol kontrol di kanan. */}
-            <div className="hidden min-[430px]:flex flex-col">
-              <span className="brand-name font-heading font-semibold text-text text-sm tracking-wide transition-colors duration-300 group-hover:text-gold-text sm:text-base">
-                GUNGDEV<span className="text-gold font-serif">.</span>
-              </span>
-              <span className="text-[10px] font-mono text-muted tracking-widest uppercase -mt-0.5 hidden xl:block font-medium">
-                {t.hero.role}
-              </span>
-            </div>
           </a>
 
           {/* Desktop Navigation Links */}
@@ -164,7 +155,7 @@ export default function Navbar() {
               onClick={() => scrollTo('contact')}
               className="nav-cta text-xs py-2 px-4.5 cursor-pointer flex items-center gap-2 shadow-xs"
             >
-              <i className="nav-cta__icon fa-solid fa-paper-plane text-xs" aria-hidden="true" />
+              <Icon className="nav-cta__icon fa-solid fa-paper-plane text-xs" aria-hidden="true" />
               <span>{t.nav.hireMe}</span>
             </Button>
           </div>

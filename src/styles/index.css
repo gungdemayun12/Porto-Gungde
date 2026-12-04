@@ -8,6 +8,20 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Shared SVG rhythm: readable controls, compact inline metadata. */
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  min-width: 14px;
+  min-height: 14px;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+.lucide {
+  stroke-width: 1.5;
+}
+
 /* =========================================================
    COLOR TOKENS — Explicit pairs for BOTH modes
    ========================================================= */

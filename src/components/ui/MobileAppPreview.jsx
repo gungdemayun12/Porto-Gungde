@@ -9,6 +9,7 @@
  *
  * Theme data lives in THEMES; the layout is shared so both stay consistent.
  */
+import Icon from './Icon';
 import './MobileAppPreview.css';
 
 const PANEL_ROUTE =
@@ -141,7 +142,7 @@ export default function MobileAppPreview({
         {/* Editorial stats panel */}
         <div className="app-preview__panel">
           <span className="app-preview__eyebrow">
-            <i className={data.eyebrowIcon} />
+            <Icon className={data.eyebrowIcon} />
             {data.eyebrow}
           </span>
           <span className="app-preview__title">{name}</span>
@@ -164,7 +165,7 @@ export default function MobileAppPreview({
           </div>
 
           <span className="app-preview__tag">
-            <i className="fa-brands fa-android" />
+            <Icon className="fa-brands fa-android" />
             {data.tag}
           </span>
         </div>

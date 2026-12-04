@@ -1,6 +1,7 @@
 /**
  * Services — ringkasan layanan web dan pemasaran digital
  */
+import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
@@ -44,7 +45,7 @@ export default function Services() {
                 {/* Ikon */}
                 <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-4
                   group-hover:bg-gold/20 transition-colors duration-300">
-                  <i className={`${iconClass} text-lg text-gold`} aria-hidden="true" />
+                  <Icon className={`${iconClass} text-lg text-gold`} aria-hidden="true" />
                 </div>
 
                 {/* Judul */}

@@ -2,6 +2,7 @@
  * ThemeToggle — tombol toggle tema light/dark
  * Ikon Font Awesome keren, border rapi, terlihat jelas di kedua mode.
  */
+import Icon from './Icon';
 import { useTheme } from '../../hooks/useTheme';
 import { useLang } from '../../hooks/useLang';
 
@@ -23,7 +24,7 @@ export default function ThemeToggle({ showLabel = false }) {
           text-gold-text shadow-xs transition-all duration-300 hover:border-gold hover:bg-gold/10
           hover:text-gold active:scale-95"
       >
-        <i className={`fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} text-sm`} aria-hidden="true" />
+        <Icon className={`fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} text-sm`} aria-hidden="true" />
       </button>
     );
   }
@@ -53,7 +54,7 @@ export default function ThemeToggle({ showLabel = false }) {
                   : 'text-muted hover:bg-gold/10 hover:text-gold-text'
               }`}
           >
-            <i className={`fa-solid ${icon} text-xs`} aria-hidden="true" />
+            <Icon className={`fa-solid ${icon} text-xs`} aria-hidden="true" />
             <span>{label}</span>
           </button>
         );

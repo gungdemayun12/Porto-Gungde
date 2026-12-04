@@ -3,6 +3,7 @@
  */
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '../hooks/useLang';
+import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
 
 export default function NotFound() {
@@ -31,12 +32,12 @@ export default function NotFound() {
 
         <div className="flex flex-wrap gap-4 justify-center">
           <Button onClick={() => navigate('/')}>
-            <i className="fa-solid fa-house text-sm" aria-hidden="true" />
+            <Icon className="fa-solid fa-house text-sm" aria-hidden="true" />
             {t.notFound.backHome}
           </Button>
 
           <Button variant="outline" onClick={() => navigate(-1)}>
-            <i className="fa-solid fa-arrow-left text-sm" aria-hidden="true" />
+            <Icon className="fa-solid fa-arrow-left text-sm" aria-hidden="true" />
             Go Back
           </Button>
         </div>

@@ -13,6 +13,7 @@
 import { lazy, Suspense, useState, useEffect, useRef, Component } from 'react';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { useDeviceCapability } from '../../hooks/useDeviceCapability';
+import Icon from '../ui/Icon';
 import StaticBadge from './StaticBadge';
 import gungdePhoto from '../../assets/gungde.webp';
 
@@ -120,7 +121,7 @@ export default function HeroLanyard() {
       style={{ height: containerHeight, minHeight: containerHeight }}
     >
       <div className="lanyard-hint absolute top-2 z-20 pointer-events-none flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-gold/35 backdrop-blur-md shadow-xs text-text">
-        <i className="fa-solid fa-hand-pointer text-xs text-gold" aria-hidden="true" />
+        <Icon className="fa-solid fa-hand-pointer text-xs text-gold" aria-hidden="true" />
         <span className="text-[11px] font-mono uppercase tracking-wider text-gold-text font-bold">
           Drag the card
         </span>

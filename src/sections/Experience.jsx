@@ -2,6 +2,7 @@
  * Experience — clean 2-column timeline, fully dual-mode safe.
  * Font Awesome icons, high contrast text, matched dual button CTA.
  */
+import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -101,7 +102,7 @@ export default function Experience() {
                 className="w-8 h-8 rounded-lg flex items-center justify-center border shadow-2xs"
                 style={{ background: 'var(--color-surface)', borderColor: 'var(--color-gold)' }}
               >
-                <i className="fa-solid fa-briefcase text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+                <Icon className="fa-solid fa-briefcase text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
               </div>
               <span
                 className="text-xs font-mono uppercase tracking-[0.2em] font-bold"
@@ -151,7 +152,7 @@ export default function Experience() {
                       {/* Location */}
                       {item.location && (
                         <div className="flex items-center gap-1.5 mt-3">
-                          <i className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+                          <Icon className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
                           <span
                             className="text-xs font-mono font-medium"
                             style={{ color: 'var(--color-muted)' }}
@@ -175,7 +176,7 @@ export default function Experience() {
                 className="w-8 h-8 rounded-lg flex items-center justify-center border shadow-2xs"
                 style={{ background: 'var(--color-surface)', borderColor: 'var(--color-gold)' }}
               >
-                <i className="fa-solid fa-graduation-cap text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+                <Icon className="fa-solid fa-graduation-cap text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
               </div>
               <span
                 className="text-xs font-mono uppercase tracking-[0.2em] font-bold"
@@ -219,7 +220,7 @@ export default function Experience() {
                         {item.description[lang] || item.description.en}
                       </p>
                       <div className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+                        <Icon className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
                         <span
                           className="text-xs font-mono font-medium"
                           style={{ color: 'var(--color-muted)' }}

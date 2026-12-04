@@ -5,6 +5,7 @@
  */
 import { useState } from 'react';
 import { AnimatePresence } from 'motion/react';
+import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import ProjectModal from '../components/ui/ProjectModal';
 import MobileAppPreview from '../components/ui/MobileAppPreview';
@@ -64,13 +65,13 @@ function ProjectCard({ project, lang, onClick, index }) {
           >
             {isApp ? (
               <>
-                <i className="fa-solid fa-mobile-screen-button text-[8px]" style={{ color: 'var(--app-accent, #FF8A5B)' }} aria-hidden="true" />
+                <Icon className="fa-solid fa-mobile-screen-button text-[8px]" style={{ color: 'var(--app-accent, #FF8A5B)' }} aria-hidden="true" />
                 {categoryLabel('Mobile App', lang)}
               </>
             ) : project.privateSystem ? (
-              <><i className="fa-solid fa-lock text-[8px]" aria-hidden="true" />{lang === 'id' ? 'Privat' : 'Private'}</>
+              <><Icon className="fa-solid fa-lock text-[8px]" aria-hidden="true" />{lang === 'id' ? 'Privat' : 'Private'}</>
             ) : (
-              <><i className="fa-solid fa-globe text-[8px]" aria-hidden="true" />Web</>
+              <><Icon className="fa-solid fa-globe text-[8px]" aria-hidden="true" />Web</>
             )}
           </span>
         </div>
@@ -88,7 +89,7 @@ function ProjectCard({ project, lang, onClick, index }) {
                 WebkitBackdropFilter: 'none',
               }}
             >
-              <i className="fa-brands fa-android text-[9px]" aria-hidden="true" />
+              <Icon className="fa-brands fa-android text-[9px]" aria-hidden="true" />
               APK
             </span>
           )}
@@ -103,7 +104,7 @@ function ProjectCard({ project, lang, onClick, index }) {
                 WebkitBackdropFilter: 'none',
               }}
             >
-              <i className="fa-regular fa-images text-[9px]" aria-hidden="true" />
+              <Icon className="fa-regular fa-images text-[9px]" aria-hidden="true" />
               <span>{project.gallery.length}</span>
             </span>
           )}
@@ -130,7 +131,7 @@ function ProjectCard({ project, lang, onClick, index }) {
               color: isApp ? 'var(--app-accent-text)' : 'var(--color-gold)',
             }}
           >
-            <i className={`${isApp ? 'fa-solid fa-mobile-screen-button' : 'fa-solid fa-arrow-up-right-from-square'} text-[10px]`} aria-hidden="true" />
+            <Icon className={`${isApp ? 'fa-solid fa-mobile-screen-button' : 'fa-solid fa-arrow-up-right-from-square'} text-[10px]`} aria-hidden="true" />
           </div>
         </div>
 
@@ -159,7 +160,7 @@ function ProjectCard({ project, lang, onClick, index }) {
               className="flex items-center gap-2 text-[10px] font-mono font-semibold min-w-0"
               style={{ color: 'var(--color-gold-text)' }}
             >
-              <i className="fa-solid fa-list-check text-[9px] shrink-0" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+              <Icon className="fa-solid fa-list-check text-[9px] shrink-0" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
               <span className="truncate">
                 {project.results?.[lang]?.length || 0} {lang === 'id' ? 'fitur utama' : 'key highlights'}
               </span>
@@ -177,7 +178,7 @@ function ProjectCard({ project, lang, onClick, index }) {
             aria-label={`${lang === 'id' ? 'Lihat detail' : 'View details'}: ${title}`}
           >
             {lang === 'id' ? 'Lihat detail' : 'View details'}
-            <i className="fa-solid fa-chevron-right text-[8px]" aria-hidden="true" />
+            <Icon className="fa-solid fa-chevron-right text-[8px]" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -234,7 +235,7 @@ export default function Projects() {
                   boxShadow: isActive ? '0 2px 6px rgba(0,0,0,0.12)' : '0 1px 3px rgba(0,0,0,0.06)',
                 }}
               >
-                <i
+                <Icon
                   className={`${iconClass} text-xs`}
                   style={{ color: !isActive && isAppTab ? 'var(--app-accent-text)' : undefined }}
                   aria-hidden="true"
@@ -273,7 +274,7 @@ export default function Projects() {
             className="text-center text-xs font-mono font-medium tracking-wider flex items-center justify-center gap-2"
             style={{ color: 'var(--color-muted)' }}
           >
-            <i className="fa-solid fa-hand-pointer text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+            <Icon className="fa-solid fa-hand-pointer text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
             <span>{lang === 'id' ? 'Klik kartu mana saja untuk melihat detail proyek lengkap' : 'Click any card to explore full project details'}</span>
           </p>
           <span
@@ -284,7 +285,7 @@ export default function Projects() {
             className="text-center text-xs font-mono font-medium flex items-center justify-center gap-1.5"
             style={{ color: 'var(--color-gold-text)' }}
           >
-            <i className="fa-solid fa-layer-group text-[10px]" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+            <Icon className="fa-solid fa-layer-group text-[10px]" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
             <span>{filteredProjects.length} {lang === 'id' ? 'proyek ditampilkan' : 'projects shown'}</span>
           </p>
         </div>

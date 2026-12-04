@@ -6,6 +6,7 @@
  * baru diambil setelah pengunjung menekan tombol. `preload="none"` menjaga
  * agar browser tidak memulai unduhan sendiri.
  */
+import Icon from './Icon';
 import { useState } from 'react';
 
 export default function ProjectVideo({ src, poster, title = 'Project demo' }) {
@@ -36,10 +37,10 @@ export default function ProjectVideo({ src, poster, title = 'Project demo' }) {
     >
       <span className="project-video__scrim" aria-hidden="true" />
       <span className="project-video__play" aria-hidden="true">
-        <i className="fa-solid fa-play" />
+        <Icon className="fa-solid fa-play" />
       </span>
       <span className="project-video__meta">
-        <i className="fa-solid fa-video" aria-hidden="true" />
+        <Icon className="fa-solid fa-video" aria-hidden="true" />
         <span>Lihat demo</span>
       </span>
       <span className="project-video__hint">

@@ -24,6 +24,7 @@ import { FaGithub } from 'react-icons/fa6';
 import { useLang } from '../hooks/useLang';
 import { projectsData } from '../data/projects';
 import { categoryLabel } from '../data/projectMeta';
+import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
 import MobileAppPreview from '../components/ui/MobileAppPreview';
 import AppDownloadPanel, { DownloadButton } from '../components/ui/AppDownload';
@@ -145,7 +146,7 @@ export default function ProjectDetail() {
                   borderColor: 'var(--color-border)',
                 }}
               >
-                <i className="fa-brands fa-android text-[11px]" aria-hidden="true" />
+                <Icon className="fa-brands fa-android text-[11px]" aria-hidden="true" />
                 <span>APK · {project.downloadSize}</span>
               </span>
             )}
@@ -249,7 +250,7 @@ export default function ProjectDetail() {
         {/* Overview Box */}
         <Reveal className="p-6 lg:p-8 rounded-2xl bg-surface border border-border mb-8 shadow-2xs">
           <div className="flex items-center gap-2 mb-4 text-xs font-mono uppercase tracking-[0.18em] font-semibold text-gold-text">
-            <i className="fa-solid fa-circle-info text-xs" aria-hidden="true" />
+            <Icon className="fa-solid fa-circle-info text-xs" aria-hidden="true" />
             <span>{t.projects.overview}</span>
           </div>
           <div className="text-muted text-base leading-relaxed space-y-4 whitespace-pre-line">
@@ -336,7 +337,7 @@ export default function ProjectDetail() {
             >
               <ExternalLink size={16} className="btn-square__icon" />
               <span>{t.projects.visitSite}</span>
-              <i className="fa-solid fa-arrow-up-right-from-square btn-square__arrow" aria-hidden="true" />
+              <Icon className="fa-solid fa-arrow-up-right-from-square btn-square__arrow" aria-hidden="true" />
             </a>
           ) : null}
 

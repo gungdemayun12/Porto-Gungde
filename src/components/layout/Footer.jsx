@@ -1,3 +1,4 @@
+import Icon from '../ui/Icon';
 import { useLang } from '../../hooks/useLang';
 
 const NAV_LINKS = [
@@ -36,7 +37,7 @@ export default function Footer() {
           <p className="text-xs text-muted">© {new Date().getFullYear()} Gungde Mayun. {t.footer.rights}</p>
           <a href="/#hero" className="inline-flex items-center gap-2 min-h-11 text-xs text-muted hover:text-text transition-colors self-start">
             {t.footer.backToTop}
-            <i className="fa-solid fa-arrow-up" aria-hidden="true" />
+            <Icon className="fa-solid fa-arrow-up" aria-hidden="true" />
           </a>
         </div>
       </div>

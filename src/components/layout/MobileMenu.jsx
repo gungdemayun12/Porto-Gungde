@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useLang } from '../../hooks/useLang';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CONTACT, whatsappLink } from '../../data/contact';
+import Icon from '../ui/Icon';
 import Button from '../ui/Button';
 import LangToggle from '../ui/LangToggle';
 import ThemeToggle from '../ui/ThemeToggle';
@@ -140,17 +141,9 @@ export default function MobileMenu({
                   src="/favicon.svg"
                   width="40"
                   height="40"
-                  alt="Gungde"
+                  alt="Gungdev logo"
                   className="brand-logo h-10 w-10 shrink-0 object-contain"
                 />
-                <div>
-                  <span className="font-heading font-semibold text-[15px] text-text tracking-wide">
-                    GUNGDEV<span className="text-gold font-serif">.</span>
-                  </span>
-                  <span className="block text-[10px] text-muted tracking-wide -mt-0.5 font-medium">
-                    {t.hero.role}
-                  </span>
-                </div>
               </div>
 
               <button
@@ -163,7 +156,7 @@ export default function MobileMenu({
                   transition-all duration-300 ease-out
                   cursor-pointer active:scale-95 shadow-xs"
               >
-                <i className="fa-solid fa-xmark text-base" aria-hidden="true" />
+                <Icon className="fa-solid fa-xmark text-base" aria-hidden="true" />
               </button>
             </div>
 
@@ -217,7 +210,7 @@ export default function MobileMenu({
                         {navLabels[id]}
                       </span>
                     </div>
-                    <i
+                    <Icon
                       className={`fa-solid fa-arrow-up-right text-xs text-gold transition-all duration-300 ease-out ${
                         isActive
                           ? 'opacity-100 translate-x-0'
@@ -242,7 +235,7 @@ export default function MobileMenu({
                 onClick={() => handleNavClick('contact')}
                 className="w-full py-3 text-xs flex items-center justify-center gap-2"
               >
-                <i className="fa-solid fa-paper-plane text-xs" aria-hidden="true" />
+                <Icon className="fa-solid fa-paper-plane text-xs" aria-hidden="true" />
                 <span>{t.nav.hireMe}</span>
               </Button>
 
@@ -263,7 +256,7 @@ export default function MobileMenu({
                   className="flex items-center gap-2 text-xs font-mono font-medium text-muted
                     hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors duration-300"
                 >
-                  <i className="fa-brands fa-whatsapp text-sm text-emerald-500" aria-hidden="true" />
+                  <Icon className="fa-brands fa-whatsapp text-sm text-emerald-500" aria-hidden="true" />
                   <span>{CONTACT.whatsappDisplay}</span>
                 </a>
 
@@ -283,14 +276,14 @@ export default function MobileMenu({
                         flex items-center justify-center text-text
                         hover:text-gold-text hover:border-gold hover:bg-gold/10 transition-all duration-300"
                     >
-                      <i className={`${icon} text-xs`} aria-hidden="true" />
+                      <Icon className={`${icon} text-xs`} aria-hidden="true" />
                     </a>
                   ))}
                 </div>
               </div>
 
               <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted">
-                <i className="fa-solid fa-location-dot text-xs text-gold" aria-hidden="true" />
+                <Icon className="fa-solid fa-location-dot text-xs text-gold" aria-hidden="true" />
                 <span>{CONTACT.location}</span>
               </div>
             </motion.div>

@@ -6,6 +6,7 @@ import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { projectCounts } from '../data/stats';
+import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
 
 // Angka di kartu About dihitung dari data proyek & pengalaman yang sebenarnya.
@@ -116,7 +117,7 @@ export default function About() {
                         style={{ background: 'var(--color-gold)', opacity: 0.6 }}
                       />
                     )}
-                    <i className={`${icon} text-xs mb-1`} style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+                    <Icon className={`${icon} text-xs mb-1`} style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
                     <span
                       className="text-lg sm:text-xl font-bold leading-tight"
                       style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
@@ -147,7 +148,7 @@ export default function About() {
                       color: 'var(--color-muted)',
                     }}
                   >
-                    <i className={`${icon} text-[9px]`} style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
+                    <Icon className={`${icon} text-[9px]`} style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
                     {label}
                   </span>
                 ))}
@@ -255,7 +256,7 @@ export default function About() {
                         color: 'var(--color-gold)',
                       }}
                     >
-                      <i className={`${iconClass} text-base`} aria-hidden="true" />
+                      <Icon className={`${iconClass} text-base`} aria-hidden="true" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h4
@@ -299,7 +300,7 @@ export default function About() {
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <i className="fa-solid fa-paper-plane text-sm" aria-hidden="true" />
+                <Icon className="fa-solid fa-paper-plane text-sm" aria-hidden="true" />
                 <span>{isId ? 'Hubungi Saya' : 'Get in Touch'}</span>
               </Button>
 
@@ -312,14 +313,14 @@ export default function About() {
                   document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <i className="fa-solid fa-layer-group text-sm" aria-hidden="true" />
+                <Icon className="fa-solid fa-layer-group text-sm" aria-hidden="true" />
                 <span>{isId ? 'Lihat Proyek' : 'View Projects'}</span>
               </Button>
             </div>
 
             {/* Disclaimer / reassurance note */}
             <div className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--color-muted)' }}>
-              <i className="fa-solid fa-circle-check text-sm" style={{ color: 'var(--color-gold)', flexShrink: 0 }} aria-hidden="true" />
+              <Icon className="fa-solid fa-circle-check text-sm" style={{ color: 'var(--color-gold)', flexShrink: 0 }} aria-hidden="true" />
               <span>
                 {isId
                   ? 'Fokus pada hasil nyata, kepuasan klien, dan komunikasi yang transparan.'
