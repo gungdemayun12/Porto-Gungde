@@ -27,7 +27,6 @@ export default function StaticBadge() {
             <span className="static-badge__role">Web Developer</span>
           </div>
 
-          <span className="static-badge__shine" aria-hidden="true" />
         </div>
       </div>
     </div>

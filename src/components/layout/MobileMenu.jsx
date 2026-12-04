@@ -150,7 +150,7 @@ export default function MobileMenu({
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="w-11 h-11 rounded-[2px] border border-border bg-surface
+                className="w-11 h-11 rounded-lg border border-border bg-surface
                   flex items-center justify-center text-text
                   hover:text-gold-text hover:border-gold hover:bg-gold/10
                   transition-all duration-300 ease-out
@@ -169,7 +169,7 @@ export default function MobileMenu({
               aria-label="Sections"
             >
               <div className="px-3.5 mb-4">
-                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-gold-text font-semibold">
+                <span className="text-xs font-mono tracking-normal text-gold-text font-medium">
                   {isId ? 'Navigasi' : 'Navigation'}
                 </span>
               </div>
@@ -184,7 +184,7 @@ export default function MobileMenu({
                     type="button"
                     variants={prefersReduced ? undefined : itemVariants}
                     onClick={() => handleNavClick(id)}
-                    className={`group flex items-center justify-between w-full py-3.5 px-3.5 rounded-[2px]
+                    className={`group flex items-center justify-between w-full py-3.5 px-3.5 rounded-lg
                       text-left cursor-pointer
                       transition-all duration-300 ease-out
                       ${
@@ -272,7 +272,7 @@ export default function MobileMenu({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="w-11 h-11 rounded-[2px] border border-border bg-surface
+                      className="w-11 h-11 rounded-lg border border-border bg-surface
                         flex items-center justify-center text-text
                         hover:text-gold-text hover:border-gold hover:bg-gold/10 transition-all duration-300"
                     >

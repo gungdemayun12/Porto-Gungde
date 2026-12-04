@@ -56,7 +56,6 @@ export default function Hero() {
               <span className="hero-badge">
                 <span className="hero-badge__dot" aria-hidden="true" />
                 <span className="hero-badge__main">{t.hero.badge}</span>
-                <span className="hero-badge__shine" aria-hidden="true" />
               </span>
             </div>
 
@@ -156,21 +155,6 @@ export default function Hero() {
           {/* ── KANAN: Stage 3D Lanyard ── */}
           <div className="hero-visual">
             <div className="hero-stage">
-              {/* Dekorasi panggung */}
-              <div className="hero-stage__decor" aria-hidden="true">
-                <span className="hero-stage__glow" />
-                <span className="hero-stage__orbit hero-stage__orbit--outer" />
-                <span className="hero-stage__orbit hero-stage__orbit--inner" />
-                <span className="hero-stage__arch">
-                  <span className="hero-stage__arch-glow" />
-                  <span className="hero-stage__apex" />
-                </span>
-                <span className="hero-stage__corner hero-stage__corner--tl" />
-                <span className="hero-stage__corner hero-stage__corner--tr" />
-                <span className="hero-stage__corner hero-stage__corner--bl" />
-                <span className="hero-stage__corner hero-stage__corner--br" />
-              </div>
-
               {/* Lanyard asli — jangan diubah */}
               <div className="hero-stage__lanyard">
                 <Suspense fallback={<LanyardFallback />}>

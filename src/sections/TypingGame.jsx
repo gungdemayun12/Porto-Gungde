@@ -340,7 +340,7 @@ function GameResult({ title, stats, onPlayAgain, onClose, lang }) {
     <div className="game-result" role="status" aria-live="polite">
       <div className="game-result__card">
         <div className="game-result__icon"><Icon className="fa-solid fa-trophy" aria-hidden="true" /></div>
-        <p className="game-result__eyebrow">{isId ? 'PERMAINAN SELESAI' : 'GAME COMPLETE'}</p>
+        <p className="game-result__eyebrow">{isId ? 'Permainan selesai' : 'Game complete'}</p>
         <h3 className="game-result__title">{isId ? 'Hebat! Kamu berhasil.' : 'Well done! You did it.'}</h3>
         <p className="game-result__subtitle">{title}</p>
         <div className="game-result__stats">
@@ -638,14 +638,14 @@ function TypingTest({ lang, onClose }) {
       <div className="grid grid-cols-2 border-b border-border sm:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="border-b border-border px-4 py-3 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
-            <div className="font-mono text-[10px] tracking-[0.18em] text-muted">{stat.label}</div>
+            <div className="font-mono text-xs text-muted">{stat.label}</div>
             <div className="mt-1 font-heading text-xl font-bold tabular-nums text-text">{stat.value}</div>
           </div>
         ))}
       </div>
 
       <div className="typing-test-copy" onClick={() => mobileInputRef.current?.focus()}>
-        <div className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+        <div className="mb-5 font-mono text-xs text-muted">
           {testLang === 'id' ? 'BAHASA INDONESIA' : 'ENGLISH'}
           <span className="ml-3 opacity-60">{mode.toUpperCase()}</span>
         </div>
@@ -826,7 +826,7 @@ function MemoryMatch({ lang, onClose }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+          <p className="font-mono text-xs text-muted">
             {isId ? 'Pilih tingkat kesulitan' : 'Choose difficulty'}
           </p>
           <div className="mt-2 flex flex-wrap gap-1">
@@ -860,7 +860,7 @@ function MemoryMatch({ lang, onClose }) {
             style={{ background: 'var(--color-bg)', borderColor: 'var(--color-border)' }}>
             <Icon className={`${icon} text-xs mb-0.5`} style={{ color }} aria-hidden="true" />
             <span className="text-lg font-mono font-bold" style={{ color }}>{value}</span>
-            <span className="text-[10px] font-mono uppercase tracking-wider font-semibold" style={{ color: 'var(--color-muted)' }}>{label}</span>
+            <span className="text-xs font-mono font-medium" style={{ color: 'var(--color-muted)' }}>{label}</span>
           </div>
         ))}
       </div>
@@ -1109,7 +1109,7 @@ function BlockEscape({ lang, onClose }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+          <p className="font-mono text-xs text-muted">
             {isId ? 'Pilih level puzzle' : 'Choose puzzle level'}
           </p>
           <div className="mt-2 flex flex-wrap gap-1">
@@ -1145,7 +1145,7 @@ function BlockEscape({ lang, onClose }) {
           { label: isId ? 'Terbaik' : 'Best', value: best ? `${best}` : '—' },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl border px-3 py-2 text-center" style={{ background: 'var(--color-bg)', borderColor: 'var(--color-border)' }}>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-muted">{stat.label}</div>
+            <div className="font-mono text-xs text-muted">{stat.label}</div>
             <div className="mt-1 font-mono text-lg font-bold tabular-nums text-text">{stat.value}</div>
           </div>
         ))}
@@ -1289,7 +1289,7 @@ function GameModal({ game, onClose, lang }) {
             >
               <Icon className="fa-solid fa-arrow-left text-xs" aria-hidden="true" />
             </button>
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+            <span className="font-mono text-xs text-muted">
               {isId ? 'ARCADE' : 'ARCADE'} <span className="mx-1 opacity-50">/</span>
               {game === 'typing' ? 'TYPING.EXE' : game === 'memory' ? 'MEMORY.EXE' : 'BLOCKS.EXE'}
             </span>
@@ -1374,46 +1374,37 @@ export default function Arcade() {
   return (
     <section
       id="arcade"
-      className="section-padding relative overflow-hidden"
+      className="py-12 lg:py-16 relative overflow-hidden"
       aria-label="Arcade"
       ref={ref}
       style={{ background: 'var(--color-surface)' }}
     >
       <div className="container-main">
         <SectionTitle
+          size="sm"
           label="ARCADE"
           title={isId ? 'Istirahat sejenak, mainkan game.' : 'Take a break, play a game.'}
           subtitle={isId ? 'Klik salah satu kartu untuk memulai permainan interaktif.' : 'Click a card to launch an interactive mini-game.'}
         />
 
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto transition-all duration-700 ${
-            isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto transition-[opacity,transform] duration-500 ${
+            isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          {games.map((game, i) => (
+          {games.map((game) => (
             <button
               key={game.id}
               type="button"
               onClick={() => setActiveGame(game.id)}
-              className="group relative rounded-2xl border p-6 sm:p-7 text-left cursor-pointer transition-all duration-300 flex flex-col shadow-2xs hover:shadow-md"
+              className="game-card group relative rounded-xl border p-5 text-left cursor-pointer flex flex-col"
               style={{
                 background: 'var(--color-bg)',
-                borderColor: 'var(--color-border)',
-                transitionDelay: `${i * 80}ms`,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-gold)';
-                e.currentTarget.style.transform = 'translateY(-3px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-border)';
-                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
               {/* Tag */}
               <span
-                className="absolute top-4 right-4 text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border font-semibold"
+                className="absolute top-4 right-4 text-xs font-mono px-2.5 py-1 rounded-full border font-medium"
                 style={{
                   background: 'var(--color-surface)',
                   borderColor: 'color-mix(in srgb, var(--color-gold) 30%, transparent)',
@@ -1425,7 +1416,7 @@ export default function Arcade() {
 
               {/* Icon */}
               <div
-                className="w-12 h-12 rounded-xl border flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-105 shadow-2xs"
+                className="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
                 style={{
                   background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)',
                   borderColor: 'color-mix(in srgb, var(--color-gold) 30%, transparent)',

@@ -77,7 +77,7 @@ export default function About() {
 
                 {/* Photo */}
                 <div
-                  className="relative rounded-2xl overflow-hidden border shadow-xl aspect-[4/5]"
+                  className="relative rounded-2xl overflow-hidden border aspect-[4/5]"
                   style={{ borderColor: 'var(--color-border)', background: 'var(--color-surface)' }}
                 >
                   <img
@@ -125,7 +125,7 @@ export default function About() {
                       {value}
                     </span>
                     <span
-                      className="text-[10px] font-mono uppercase tracking-wider mt-0.5 font-semibold"
+                      className="text-xs font-mono mt-1 font-medium"
                       style={{ color: 'var(--color-muted)' }}
                     >
                       {label[lang] || label.en}
@@ -141,7 +141,7 @@ export default function About() {
                 {SKILLS.map(({ icon, label }) => (
                   <span
                     key={label}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium"
                     style={{
                       background: 'color-mix(in srgb, var(--color-gold) 8%, var(--color-surface))',
                       border: '1px solid color-mix(in srgb, var(--color-gold) 20%, var(--color-border))',
@@ -162,10 +162,10 @@ export default function About() {
             <div className="flex items-center gap-3 mb-4">
               <span className="h-px w-8" style={{ background: 'var(--color-gold)' }} />
               <span
-                className="font-mono text-[11px] tracking-[0.28em] uppercase font-semibold"
+                className="font-mono text-xs tracking-wide font-medium"
                 style={{ color: 'var(--color-gold-text)' }}
               >
-                {isId ? 'TENTANG SAYA' : 'ABOUT ME'}
+                {isId ? 'Tentang saya' : 'About me'}
               </span>
             </div>
 
@@ -192,7 +192,7 @@ export default function About() {
 
             {/* Body copy */}
             <div
-              className="space-y-4 text-[0.9375rem] leading-relaxed max-w-xl mb-7"
+              className="space-y-4 text-base leading-relaxed max-w-[60ch] mb-8"
               style={{ color: 'var(--color-muted)' }}
             >
               <p>
@@ -200,7 +200,7 @@ export default function About() {
                   ? 'Saya adalah web developer dari Bali yang berfokus membangun website modern, cepat, dan responsif, serta membantu kebutuhan pemasaran digital agar bisnis Anda berkembang.'
                   : 'I am a web developer based in Bali specializing in building modern, fast, and responsive websites, combined with digital marketing strategies that drive real results.'}
               </p>
-              <p className="text-sm">
+              <p>
                 {isId
                   ? 'Setiap proyek dikerjakan secara transparan — mulai dari penentuan ruang lingkup, struktur desain, hingga optimasi performa dan SEO.'
                   : 'Every project is handled with transparency — from scoping and architectural design to performance optimization and SEO.'}
@@ -229,27 +229,12 @@ export default function About() {
               ].map(({ iconClass, title, body, tags }) => (
                 <div
                   key={title}
-                  className="relative p-5 rounded-xl border transition-all duration-300 group overflow-hidden"
+                  className="relative p-5 rounded-xl border overflow-hidden"
                   style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--color-gold) 50%, var(--color-border))';
-                    e.currentTarget.style.boxShadow = '0 8px 24px -8px color-mix(in srgb, var(--color-gold) 25%, transparent)';
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--color-border)';
-                    e.currentTarget.style.boxShadow = '';
-                    e.currentTarget.style.transform = '';
-                  }}
                 >
-                  {/* Corner accent */}
-                  <span
-                    className="absolute top-0 left-0 right-0 h-[1.5px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: 'var(--color-gold)' }}
-                  />
                   <div className="flex items-start gap-3.5">
                     <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
+                      className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
                       style={{
                         background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)',
                         border: '1px solid color-mix(in srgb, var(--color-gold) 28%, transparent)',
@@ -265,7 +250,7 @@ export default function About() {
                       >
                         {title}
                       </h4>
-                      <p className="text-xs leading-relaxed mb-2.5" style={{ color: 'var(--color-muted)' }}>
+                      <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--color-muted)' }}>
                         {body}
                       </p>
                       <div className="flex flex-wrap gap-1">

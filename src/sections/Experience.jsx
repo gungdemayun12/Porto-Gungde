@@ -28,42 +28,23 @@ const EDUCATION = [
 function TimelineDot() {
   return (
     <div
-      className="timeline-dot absolute left-0 top-1 w-6 h-6 rounded-full border-2 flex items-center justify-center"
+      className="timeline-dot absolute left-0 top-1 w-6 h-6 rounded-full border-2"
       style={{
         borderColor: 'var(--color-border)',
         background: 'var(--color-bg)',
-        boxShadow: '0 0 0 3px color-mix(in srgb, var(--color-gold) 0%, transparent)',
-        transition: 'border-color 260ms ease, box-shadow 260ms ease',
         zIndex: 2,
       }}
-    >
-      <div className="w-2 h-2 rounded-full" style={{ background: 'var(--color-gold)' }} />
-    </div>
+      aria-hidden="true"
+    />
   );
 }
 
 function TimelineCard({ children }) {
   return (
     <div
-      className="rounded-xl border p-4 sm:p-5 transition-all duration-300 relative overflow-hidden group"
-      style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--color-gold) 45%, var(--color-border))';
-        e.currentTarget.style.boxShadow = '0 8px 24px -8px color-mix(in srgb, var(--color-gold) 22%, transparent)';
-        e.currentTarget.style.transform = 'translateY(-2px)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = 'var(--color-border)';
-        e.currentTarget.style.boxShadow = '';
-        e.currentTarget.style.transform = '';
-      }}
+      className="pb-6 border-b relative"
+      style={{ borderColor: 'var(--color-border)' }}
     >
-      {/* Top accent line */}
-      <span
-        className="absolute top-0 left-0 right-0 h-[1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: 'var(--color-gold)' }}
-        aria-hidden="true"
-      />
       {children}
     </div>
   );
@@ -105,7 +86,7 @@ export default function Experience() {
                 <Icon className="fa-solid fa-briefcase text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
               </div>
               <span
-                className="text-xs font-mono uppercase tracking-[0.2em] font-bold"
+                className="text-sm font-mono font-medium"
                 style={{ color: 'var(--color-text)' }}
               >
                 {isId ? 'Pengalaman Kerja' : 'Work Experience'}
@@ -146,7 +127,7 @@ export default function Experience() {
                       >
                         {item.company[lang] || item.company.en}
                       </p>
-                      <p className="text-xs sm:text-sm leading-relaxed mb-3" style={{ color: 'var(--color-muted)' }}>
+                      <p className="text-base leading-relaxed max-w-[60ch] mb-3" style={{ color: 'var(--color-muted)' }}>
                         {item.description[lang] || item.description.en}
                       </p>
                       {/* Location */}
@@ -179,7 +160,7 @@ export default function Experience() {
                 <Icon className="fa-solid fa-graduation-cap text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
               </div>
               <span
-                className="text-xs font-mono uppercase tracking-[0.2em] font-bold"
+                className="text-sm font-mono font-medium"
                 style={{ color: 'var(--color-text)' }}
               >
                 {isId ? 'Pendidikan' : 'Education'}
@@ -216,7 +197,7 @@ export default function Experience() {
                       >
                         {item.field[lang] || item.field.en}
                       </p>
-                      <p className="text-xs sm:text-sm leading-relaxed mb-3" style={{ color: 'var(--color-muted)' }}>
+                      <p className="text-base leading-relaxed max-w-[60ch] mb-3" style={{ color: 'var(--color-muted)' }}>
                         {item.description[lang] || item.description.en}
                       </p>
                       <div className="flex items-center gap-1.5">

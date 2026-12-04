@@ -29,11 +29,11 @@
   color-scheme: light;
 
   /* Backgrounds */
-  --color-bg:       #FFFFFF;
+  --color-bg:       #F7F9F7;
   --color-surface:  #FFFFFF;
 
   /* Borders */
-  --color-border:   #E5E7EB;
+  --color-border:   #DCE3DE;
 
   /* Text — deep green-black text and high-contrast muted text (WCAG AA+) */
   --color-text:     #0F1A14;
@@ -145,7 +145,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.65;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -196,6 +196,7 @@ code, pre, .font-mono { font-family: var(--font-mono); letter-spacing: 0.01em; }
 }
 
 button, a { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), a[href] { cursor: pointer; }
 
 /* =========================================================
    THEME SWITCH — View Transition layers
@@ -247,7 +248,7 @@ button:not(:disabled):not(.nav-link):not(.chrome-button):active,
 @media (hover: hover) {
   button:not(.btn-primary):not(.btn-outline):not(.btn-square):not(.nav-link):not(.chrome-button):not(:disabled):hover,
   [role="button"]:hover {
-    transform: translateY(-2px) scale(1.015);
+    transform: translateY(-1px);
   }
 }
 
@@ -272,12 +273,12 @@ button:disabled {
   min-height: 3.05rem;
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border-radius: 2px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  text-transform: none;
+  border-radius: 8px;
   border: 1px solid var(--btn-primary-bg);
   cursor: pointer;
   text-decoration: none;
@@ -314,12 +315,12 @@ button:disabled {
   min-height: 3.05rem;
   background-color: transparent;
   color: var(--btn-outline-text);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  border-radius: 2px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  text-transform: none;
+  border-radius: 8px;
   border: 1px solid var(--btn-outline-border);
   cursor: pointer;
   text-decoration: none;
@@ -637,8 +638,8 @@ button:disabled {
   overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 20px;
-  transition: border-color 300ms ease, transform 300ms var(--ease-luxury), box-shadow 300ms ease;
+  border-radius: var(--radius-card);
+  transition: border-color 180ms ease;
 }
 
 .contact-card::before {
@@ -646,9 +647,32 @@ button:disabled {
 }
 
 .contact-card:hover {
-  transform: translateY(-4px);
   border-color: var(--color-gold);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.contact-card--whatsapp:hover {
+  border-color: var(--color-whatsapp);
+}
+
+/* Social icon buttons — one shared hover/focus treatment. */
+.social-link {
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.social-link:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+/* Arcade game cards — quiet surface, one shared hover/focus state. */
+.game-card {
+  border-color: var(--color-border);
+}
+
+.game-card:hover {
+  border-color: var(--color-gold);
 }
 
 /* =========================================================
@@ -812,18 +836,17 @@ button:disabled {
 }
 
 .typing-setting {
-  min-height: 2rem;
-  padding: 0.4rem 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem;
   border: 1px solid transparent;
-  border-radius: 0.25rem;
+  border-radius: 8px;
   background: transparent;
   color: var(--color-muted);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .typing-setting:hover {
@@ -903,19 +926,19 @@ button:disabled {
 
 .typing-restart {
   display: inline-flex;
-  min-height: 2rem;
+  min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.3rem;
+  border-radius: 8px;
   background: var(--color-bg);
   color: var(--color-text);
   cursor: pointer;
-  padding: 0.4rem 0.75rem;
+  padding: 0.4rem 0.9rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
 }
 
 .typing-restart:hover {
@@ -929,23 +952,21 @@ button:disabled {
   margin-top: 1.5rem;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: normal;
 }
 
 .typing-mobile-input input {
   width: 100%;
   min-height: 2.8rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.65rem;
+  border-radius: 8px;
   background: var(--color-surface);
   color: var(--color-text);
   padding: 0.7rem 0.85rem;
   font-family: var(--font-mono);
   font-size: 1rem;
   letter-spacing: normal;
-  text-transform: none;
 }
 
 .typing-mobile-input input:focus {
@@ -975,7 +996,7 @@ button:disabled {
   margin: 0 auto 1.1rem;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--color-gold) 45%, var(--color-border));
-  border-radius: 1.35rem;
+  border-radius: 16px;
   background: color-mix(in srgb, var(--color-gold) 14%, var(--color-surface));
   color: var(--color-gold);
   font-size: 1.6rem;
@@ -985,9 +1006,9 @@ button:disabled {
 .game-result__eyebrow {
   color: var(--color-gold-text);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .game-result__title {
@@ -1017,7 +1038,7 @@ button:disabled {
   align-content: center;
   gap: 0.3rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.8rem;
+  border-radius: 12px;
   background: var(--color-surface);
   padding: 0.65rem;
 }
@@ -1025,9 +1046,8 @@ button:disabled {
 .game-result__stat span {
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: normal;
 }
 
 .game-result__stat strong {
@@ -1052,10 +1072,10 @@ button:disabled {
   justify-content: center;
   gap: 0.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.65rem;
+  border-radius: 8px;
   padding: 0.7rem 1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
   transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
 }
 
@@ -1095,9 +1115,9 @@ button:disabled {
   }
 
   .typing-setting {
-    min-height: 2.25rem;
-    padding: 0.4rem 0.55rem;
-    font-size: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.75rem;
   }
 
   .game-result {

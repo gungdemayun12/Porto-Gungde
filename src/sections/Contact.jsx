@@ -52,20 +52,16 @@ export default function Contact() {
           {/* Hero CTA card with matched dual button pair */}
           <div
             ref={heroCardRef}
-            className="sr-fade-up rounded-[24px] p-6 sm:p-8 mb-6 relative overflow-hidden shadow-2xs"
+            className="sr-fade-up rounded-2xl p-6 sm:p-8 mb-6 relative overflow-hidden shadow-2xs"
             style={{
               background: 'var(--color-surface)',
               border: '1.5px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
             }}
           >
-            <div
-              className="absolute -right-16 -top-16 w-48 h-48 rounded-full pointer-events-none"
-              style={{ background: 'none' }}
-            />
             <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="max-w-xl">
                 <span
-                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] font-bold mb-2"
+                  className="inline-flex items-center gap-2 text-xs font-mono font-medium mb-2"
                   style={{ color: 'var(--color-gold-text)' }}
                 >
                   <span className="h-px w-5" style={{ background: 'var(--color-gold)' }} />
@@ -97,13 +93,13 @@ export default function Contact() {
                   <span>{isId ? 'Chat WhatsApp' : 'Chat WhatsApp'}</span>
                 </Button>
 
-                <Button
-                  variant="outline"
+                <a
+                  className="inline-flex min-h-11 items-center justify-center gap-2 text-sm text-gold-text underline underline-offset-4"
                   href={`mailto:${CONTACT.email}`}
                 >
                   <Icon className="fa-solid fa-envelope text-sm" aria-hidden="true" />
                   <span>{isId ? 'Kirim Email' : 'Send Email'}</span>
-                </Button>
+                </a>
               </div>
             </div>
           </div>
@@ -116,25 +112,13 @@ export default function Contact() {
               href={waLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-card group relative p-6 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+              className="contact-card contact-card--whatsapp group relative p-5 flex flex-col justify-between overflow-hidden"
               style={{ minHeight: '230px' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-whatsapp)';
-                e.currentTarget.style.boxShadow = '0 16px 40px -12px color-mix(in srgb, var(--color-whatsapp) 30%, transparent)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-border)';
-                e.currentTarget.style.boxShadow = '';
-              }}
             >
-              <div
-                className="absolute -right-10 -top-10 w-32 h-32 rounded-full pointer-events-none"
-                style={{ background: 'var(--color-whatsapp-bg)', display: 'none' }}
-              />
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shadow-2xs"
+                    className="w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
                     style={{
                       background: 'var(--color-whatsapp-bg)',
                       border: '1px solid var(--color-whatsapp-border)',
@@ -144,7 +128,7 @@ export default function Contact() {
                     <Icon className="fa-brands fa-whatsapp text-xl" aria-hidden="true" />
                   </div>
                   <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono uppercase tracking-wider font-semibold"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono font-medium"
                     style={{
                       background: 'var(--color-whatsapp-bg)',
                       border: '1px solid var(--color-whatsapp-border)',
@@ -176,25 +160,13 @@ export default function Contact() {
 
             {/* Email Card */}
             <div
-              className="contact-card group relative p-6 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
-              style={{ minHeight: '230px', cursor: 'default' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--color-gold) 55%, var(--color-border))';
-                e.currentTarget.style.boxShadow = '0 16px 40px -12px color-mix(in srgb, var(--color-gold) 28%, transparent)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-border)';
-                e.currentTarget.style.boxShadow = '';
-              }}
+              className="contact-card group relative p-5 flex flex-col justify-between overflow-hidden"
+              style={{ minHeight: '230px' }}
             >
-              <div
-                className="absolute -right-10 -top-10 w-32 h-32 rounded-full pointer-events-none"
-                style={{ background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)', display: 'none' }}
-              />
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shadow-2xs"
+                    className="w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
                     style={{
                       background: 'color-mix(in srgb, var(--color-gold) 12%, transparent)',
                       border: '1px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
@@ -207,7 +179,7 @@ export default function Contact() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email"
-                    className="flex items-center gap-1.5 px-3.5 min-h-11 rounded-[2px] text-[11px] font-mono font-semibold cursor-pointer transition-colors shadow-2xs"
+                    className="flex items-center gap-1.5 px-3.5 min-h-11 rounded-lg text-xs font-mono font-medium cursor-pointer transition-colors shadow-2xs"
                     style={{
                       background: 'var(--color-bg)',
                       border: '1px solid var(--color-border)',
@@ -253,25 +225,13 @@ export default function Contact() {
 
             {/* Location Card */}
             <div
-              className="contact-card group relative p-6 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+              className="contact-card group relative p-5 flex flex-col justify-between overflow-hidden"
               style={{ minHeight: '230px' }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--color-gold) 55%, var(--color-border))';
-                e.currentTarget.style.boxShadow = '0 16px 40px -12px color-mix(in srgb, var(--color-gold) 28%, transparent)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--color-border)';
-                e.currentTarget.style.boxShadow = '';
-              }}
             >
-              <div
-                className="absolute -right-10 -top-10 w-32 h-32 rounded-full pointer-events-none"
-                style={{ background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)', display: 'none' }}
-              />
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shadow-2xs"
+                    className="w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
                     style={{
                       background: 'color-mix(in srgb, var(--color-gold) 12%, transparent)',
                       border: '1px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
@@ -308,12 +268,12 @@ export default function Contact() {
           {/* Social strip */}
           <div
             ref={socialRef}
-            className="sr-fade-up p-5 sm:p-6 rounded-[20px] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs"
+            className="sr-fade-up p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs"
             style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
           >
             <div className="text-center sm:text-left">
               <span
-                className="font-mono text-xs uppercase tracking-widest font-bold"
+                className="font-mono text-xs font-medium"
                 style={{ color: 'var(--color-gold-text)' }}
               >
                 {isId ? 'Jejaring Sosial' : 'Social Profiles'}
@@ -336,19 +296,11 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-105 shadow-2xs"
+                  className="social-link w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
                   style={{
                     background: 'var(--color-bg)',
                     border: '1px solid var(--color-border)',
                     color: 'var(--color-text)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--color-gold)';
-                    e.currentTarget.style.color = 'var(--color-gold)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--color-border)';
-                    e.currentTarget.style.color = 'var(--color-text)';
                   }}
                 >
                   <Icon className={`${icon} text-base`} aria-hidden="true" />

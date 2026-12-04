@@ -103,7 +103,7 @@ export default function Navbar() {
     <>
       <header className={`site-header fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-4 sm:px-6 ${isScrolled ? 'is-scrolled' : ''}`}>
         <nav
-          className={`site-nav container-main max-w-6xl mx-auto rounded-[2px] px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between ${isScrolled ? 'is-scrolled' : ''}`}
+          className={`site-nav container-main max-w-6xl mx-auto rounded-xl px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between ${isScrolled ? 'is-scrolled' : ''}`}
           role="navigation"
           aria-label="Main navigation"
         >
@@ -128,7 +128,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation Links */}
-          <div className="nav-links hidden min-[1120px]:flex items-center gap-0.5 px-2.5 py-1.5 rounded-[2px] border">
+          <div className="nav-links hidden min-[1120px]:flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg border">
             {NAV_SECTIONS.map((id) => {
               const isActive = activeSection === id;
               return (
@@ -171,7 +171,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="chrome-button relative w-11 h-11 rounded-[2px] border border-border bg-surface/90
+              className="chrome-button relative w-11 h-11 rounded-lg border border-border bg-surface/90
                 flex items-center justify-center text-text
                 hover:border-gold hover:bg-gold/10
                 transition-[border-color,background-color,transform] duration-400
