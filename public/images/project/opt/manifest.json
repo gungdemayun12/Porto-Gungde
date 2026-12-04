@@ -207,10 +207,6 @@
     "card": "/images/project/opt/audit-kakluna-bali-trans-bali-bedugul-tanah-lot-sunset-tour-card.webp",
     "detail": "/images/project/opt/audit-kakluna-bali-trans-bali-bedugul-tanah-lot-sunset-tour-detail.webp"
   },
-  "audit-kakluna-bali-trans-booking-form.jpg": {
-    "card": "/images/project/opt/audit-kakluna-bali-trans-booking-form-card.webp",
-    "detail": "/images/project/opt/audit-kakluna-bali-trans-booking-form-detail.webp"
-  },
   "audit-kakluna-bali-trans-booking-inquiry.jpg": {
     "card": "/images/project/opt/audit-kakluna-bali-trans-booking-inquiry-card.webp",
     "detail": "/images/project/opt/audit-kakluna-bali-trans-booking-inquiry-detail.webp"
@@ -218,6 +214,10 @@
   "audit-kakluna-bali-trans-contact.jpg": {
     "card": "/images/project/opt/audit-kakluna-bali-trans-contact-card.webp",
     "detail": "/images/project/opt/audit-kakluna-bali-trans-contact-detail.webp"
+  },
+  "audit-kakluna-bali-trans-fleet.jpg": {
+    "card": "/images/project/opt/audit-kakluna-bali-trans-fleet-card.webp",
+    "detail": "/images/project/opt/audit-kakluna-bali-trans-fleet-detail.webp"
   },
   "audit-kakluna-bali-trans-full-day-tour.jpg": {
     "card": "/images/project/opt/audit-kakluna-bali-trans-full-day-tour-card.webp",
@@ -471,10 +471,6 @@
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-about-card.webp",
     "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-about-detail.webp"
   },
-  "audit-zeisa-spa-seminyak-bali-booking-form.jpg": {
-    "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-form-card.webp",
-    "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-form-detail.webp"
-  },
   "audit-zeisa-spa-seminyak-bali-booking-inquiry.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-inquiry-card.webp",
     "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-booking-inquiry-detail.webp"
@@ -494,6 +490,10 @@
   "audit-zeisa-spa-seminyak-bali-massage-menu.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-massage-menu-card.webp",
     "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-massage-menu-detail.webp"
+  },
+  "audit-zeisa-spa-seminyak-bali-mobile-spa.jpg": {
+    "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-mobile-spa-card.webp",
+    "detail": "/images/project/opt/audit-zeisa-spa-seminyak-bali-mobile-spa-detail.webp"
   },
   "audit-zeisa-spa-seminyak-bali-mobile.jpg": {
     "card": "/images/project/opt/audit-zeisa-spa-seminyak-bali-mobile-card.webp",
