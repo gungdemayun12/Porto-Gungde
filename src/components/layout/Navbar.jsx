@@ -11,6 +11,7 @@ import Button from '../ui/Button';
 import { useLang } from '../../hooks/useLang';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import MobileMenu from './MobileMenu';
+import './Navbar.css';
 
 // ID section untuk navigasi dan highlight aktif
 const NAV_SECTIONS = ['about', 'projects', 'arcade', 'experience', 'contact'];
@@ -99,13 +100,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 pt-3 sm:pt-4 px-4 sm:px-6">
+      <header className={`site-header fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-4 sm:px-6 ${isScrolled ? 'is-scrolled' : ''}`}>
         <nav
-          className={`container-main max-w-6xl mx-auto rounded-[2px] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-out px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between
-            ${isScrolled
-              ? 'bg-surface/92 dark:bg-[#0A120D]/92 backdrop-blur-xl border border-gold/30 shadow-[0_8px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]'
-              : 'bg-surface/85 dark:bg-[#0A120D]/85 backdrop-blur-md border border-border shadow-xs'
-            }`}
+          className={`site-nav container-main max-w-6xl mx-auto rounded-[2px] px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between ${isScrolled ? 'is-scrolled' : ''}`}
           role="navigation"
           aria-label="Main navigation"
         >
@@ -116,19 +113,19 @@ export default function Navbar() {
               e.preventDefault();
               goToTop();
             }}
-            className="flex items-center gap-2 sm:gap-3 group min-h-11"
+            className="brand-link flex items-center gap-2 sm:gap-3 group min-h-11"
           >
-            <div className="relative h-8 w-8 sm:h-10 sm:w-10 shrink-0">
+            <div className="brand-mark relative h-8 w-8 sm:h-10 sm:w-10 shrink-0">
               <img
                 src="/images/logo/gungdev-logo-gd-emerald.png"
                 alt="Gungdev logo"
-                className="brand-logo h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                className="brand-logo h-full w-full object-contain"
               />
             </div>
             {/* Nama Brand — hanya tampil bila ruang navbar cukup lega (>=430px),
                 agar tidak pernah bertabrakan dengan tombol kontrol di kanan. */}
             <div className="hidden min-[430px]:flex flex-col">
-              <span className="font-heading font-semibold text-text text-sm tracking-wide group-hover:text-gold-text transition-colors sm:text-base">
+              <span className="brand-name font-heading font-semibold text-text text-sm tracking-wide transition-colors duration-300 group-hover:text-gold-text sm:text-base">
                 GUNGDEV<span className="text-gold font-serif">.</span>
               </span>
               <span className="text-[10px] font-mono text-muted tracking-widest uppercase -mt-0.5 hidden xl:block font-medium">
@@ -138,36 +135,20 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden min-[1120px]:flex items-center gap-0.5 px-2.5 py-1.5 rounded-[2px] border"
-            style={{
-              background: 'color-mix(in srgb, var(--color-bg) 85%, transparent)',
-              borderColor: 'var(--color-border)',
-              backdropFilter: 'none',
-            }}
-          >
-            {NAV_SECTIONS.map((id) => (
-              <button
-                key={id}
-                onClick={() => scrollTo(id)}
-                className={`relative px-4 py-1.5 rounded-[2px] text-xs font-mono font-medium tracking-wide transition-all duration-300 cursor-pointer
-                  ${activeSection === id
-                    ? 'font-bold shadow-xs'
-                    : 'hover:bg-gold/10'
-                  }`}
-                style={{
-                  background: activeSection === id ? 'var(--color-gold)' : 'transparent',
-                  color: activeSection === id ? 'var(--color-on-accent)' : 'var(--color-muted)',
-                }}
-                onMouseEnter={(e) => {
-                  if (activeSection !== id) e.currentTarget.style.color = 'var(--color-text)';
-                }}
-                onMouseLeave={(e) => {
-                  if (activeSection !== id) e.currentTarget.style.color = 'var(--color-muted)';
-                }}
-              >
-                {navLabels[id]}
-              </button>
-            ))}
+          <div className="nav-links hidden min-[1120px]:flex items-center gap-0.5 px-2.5 py-1.5 rounded-[2px] border">
+            {NAV_SECTIONS.map((id) => {
+              const isActive = activeSection === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => scrollTo(id)}
+                  className={`nav-link ${isActive ? 'is-active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  <span className="nav-link__label">{navLabels[id]}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Action Hub Desktop */}
@@ -179,9 +160,9 @@ export default function Navbar() {
             <Button
               variant="primary"
               onClick={() => scrollTo('contact')}
-              className="text-xs py-2 px-4.5 cursor-pointer flex items-center gap-2 shadow-xs"
+              className="nav-cta text-xs py-2 px-4.5 cursor-pointer flex items-center gap-2 shadow-xs"
             >
-              <i className="fa-solid fa-paper-plane text-xs" aria-hidden="true" />
+              <i className="nav-cta__icon fa-solid fa-paper-plane text-xs" aria-hidden="true" />
               <span>{t.nav.hireMe}</span>
             </Button>
           </div>
@@ -197,7 +178,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="relative w-11 h-11 rounded-[2px] border border-border bg-surface/90
+              className="chrome-button relative w-11 h-11 rounded-[2px] border border-border bg-surface/90
                 flex items-center justify-center text-text
                 hover:border-gold hover:bg-gold/10
                 transition-[border-color,background-color,transform] duration-400

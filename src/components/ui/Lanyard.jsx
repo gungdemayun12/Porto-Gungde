@@ -235,9 +235,10 @@ function Band({
           0.1,
           Math.min(1, ref.current.lerped.distanceTo(ref.current.translation()))
         );
+        // Exponential smoothing cannot overshoot after a slow frame or tab resume.
         ref.current.lerped.lerp(
           ref.current.translation(),
-          delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed))
+          1 - Math.exp(-Math.min(delta, 0.1) * (minSpeed + clampedDistance * (maxSpeed - minSpeed)))
         );
       });
       curve.current.points[0].copy(j3.current.translation());
@@ -247,7 +248,14 @@ function Band({
       band.current.geometry.setPoints(curve.current.getPoints(isMobile ? 12 : 24));
       ang.copy(card.current.angvel());
       rot.copy(card.current.rotation());
-      card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z });
+      // Keep the badge facing the viewer: a lanyard swings, it should not
+      // keep spinning around its vertical axis. Strong yaw damping also
+      // stops the card from showing its untextured back after a while.
+      card.current.setAngvel({
+        x: ang.x,
+        y: ang.y - rot.y * 3,
+        z: ang.z,
+      });
     }
   });
 
@@ -257,7 +265,7 @@ function Band({
 
   return (
     <>
-      <group position={[0, 4, 0]}>
+      <group position={[0, 4.35, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
         <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}>
           <BallCollider args={[0.1]} />
@@ -294,6 +302,7 @@ function Band({
                 map={cardMap}
                 roughness={0.85}
                 metalness={0.35}
+                side={THREE.DoubleSide}
               />
             </mesh>
             <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />

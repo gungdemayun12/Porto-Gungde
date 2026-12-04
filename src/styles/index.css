@@ -209,7 +209,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-button:not(:disabled),
+button:not(:disabled):not(.nav-link):not(.chrome-button),
 .btn-primary,
 .btn-outline,
 .btn-square,
@@ -222,7 +222,7 @@ button:not(:disabled),
     transform 200ms var(--ease-luxury);
 }
 
-button:not(:disabled):active,
+button:not(:disabled):not(.nav-link):not(.chrome-button):active,
 .btn-primary:active,
 .btn-outline:active,
 .btn-square:active,
@@ -231,7 +231,7 @@ button:not(:disabled):active,
 }
 
 @media (hover: hover) {
-  button:not(.btn-primary):not(.btn-outline):not(.btn-square):not(:disabled):hover,
+  button:not(.btn-primary):not(.btn-outline):not(.btn-square):not(.nav-link):not(.chrome-button):not(:disabled):hover,
   [role="button"]:hover {
     transform: translateY(-2px) scale(1.015);
   }

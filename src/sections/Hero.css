@@ -1036,7 +1036,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 380px;
+  min-height: 400px;
   height: 100%;
 }
 
@@ -1060,7 +1060,7 @@
 
 .hero-lanyard-skeleton__card {
   position: relative;
-  width: 12.5rem;
+  width: clamp(14rem, 46%, 17rem);
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-gold) 32%, transparent);
@@ -1104,6 +1104,12 @@
   }
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .static-badge__card {
+    width: 15rem;
+  }
+}
+
 @media (max-width: 639px) {
   /* Hero ponsel: rapatkan jarak vertikal agar judul, deskripsi, dan CTA
      terlihat tanpa perlu menggulir terlalu jauh. */
@@ -1127,11 +1133,11 @@
   }
 
   .static-badge__strap {
-    height: 3rem;
+    height: 3.25rem;
   }
 
   .static-badge__card {
-    width: 9.5rem;
+    width: 13.5rem;
   }
   
   /* Ensure badge is visible below lanyard */
@@ -1193,7 +1199,7 @@
 
 .static-badge__card {
   position: relative;
-  width: 12.5rem;
+  width: clamp(14rem, 46%, 17rem);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-gold) 48%, transparent);
   border-radius: 1.1rem;
