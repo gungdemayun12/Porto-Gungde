@@ -17,7 +17,7 @@ import Footer from './components/layout/Footer';
 import Home from './pages/Home';
 import RouteTransition from './components/ui/RouteTransition';
 import ThemeTransition from './components/ui/ThemeTransition';
-import ScrollProgress from './components/ui/ScrollProgress';
+import RulerScrollbar from './components/ui/RulerScrollbar';
 import LuxuryLoader from './components/ui/LuxuryLoader';
 import { useDeviceCapability } from './hooks/useDeviceCapability';
 
@@ -101,8 +101,8 @@ export default function App() {
         <BrowserRouter>
           {/* Theme switch flash overlay */}
           <ThemeTransition />
-          {/* Reading progress line */}
-          <ScrollProgress />
+          {/* Ruler-style scroll depth indicator */}
+          <RulerScrollbar />
           {/* Noise overlay untuk tekstur halus */}
           <div className="noise-overlay">
             {/* Navbar sticky */}

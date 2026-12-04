@@ -115,6 +115,15 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  /* The custom ruler replaces the native page scrollbar. Inner scroll areas
+     (menus, dialogs) keep their own slim scrollbar. */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 
 body {

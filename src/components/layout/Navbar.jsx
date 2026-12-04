@@ -4,18 +4,30 @@
  * logo monogram eksklusif, navigasi aktif, dan tombol hamburger animasi.
  */
 import { useState, useEffect, useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../ui/ThemeToggle';
 import LangToggle from '../ui/LangToggle';
 import Button from '../ui/Button';
 import { useLang } from '../../hooks/useLang';
+import { useScrollSpy } from '../../hooks/useScrollSpy';
 import MobileMenu from './MobileMenu';
 
 // ID section untuk navigasi dan highlight aktif
 const NAV_SECTIONS = ['about', 'projects', 'arcade', 'experience', 'contact'];
 
+// Tinggi header tetap + sedikit ruang napas saat melompat ke section.
+const HEADER_OFFSET = 96;
+
 export default function Navbar() {
   const { t } = useLang();
-  const [activeSection, setActiveSection] = useState('');
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  // Halaman detail proyek tidak punya section beranda; "Proyek" tetap
+  // disorot karena pengunjung sedang berada di dalam daftar proyek.
+  const fallbackSection = pathname.startsWith('/projects/') ? 'projects' : '';
+  const activeSection = useScrollSpy(NAV_SECTIONS, { fallback: fallbackSection });
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -28,40 +40,31 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // IntersectionObserver untuk link aktif
-  useEffect(() => {
-    const observers = [];
+  // Lompat ke section. Bila section ada di beranda lain (misalnya pengunjung
+  // sedang membuka detail proyek), kembali ke beranda lewat hash.
+  const scrollTo = useCallback(
+    (sectionId) => {
+      setMobileMenuOpen(false);
 
-    NAV_SECTIONS.forEach((sectionId) => {
       const el = document.getElementById(sectionId);
-      if (!el) return;
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        return;
+      }
 
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(sectionId);
-          }
-        },
-        { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
-      );
+      navigate(`/#${sectionId}`);
+    },
+    [navigate]
+  );
 
-      observer.observe(el);
-      observers.push({ observer, el });
-    });
-
-    return () => {
-      observers.forEach(({ observer, el }) => observer.unobserve(el));
-    };
-  }, []);
-
-  // Smooth scroll
-  const scrollTo = useCallback((sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const goToTop = useCallback(() => {
+    if (pathname !== '/') {
+      navigate('/');
+      return;
     }
-    setMobileMenuOpen(false);
-  }, []);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [navigate, pathname]);
 
   // Lock body scroll saat mobile menu aktif tanpa layout jump
   useEffect(() => {
@@ -111,7 +114,7 @@ export default function Navbar() {
             href="#"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              goToTop();
             }}
             className="flex items-center gap-2 sm:gap-3 group min-h-11"
           >

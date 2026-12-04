@@ -58,15 +58,55 @@ export default function Home() {
     };
   }, [shouldLoadRest]);
 
+  // Hash bisa berubah saat pengunjung menekan menu dari halaman detail
+  // (mis. /#about). Pastikan section beranda ikut dimuat untuk tujuan itu.
+  useEffect(() => {
+    if (!hashNeedsSections) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setShouldLoadRest(true);
+  }, [hashNeedsSections]);
+
   // Land on the requested section (e.g. /#projects after leaving a detail page)
   // before the browser paints, so the route transition never shows a flash.
+  // Lazy sections may arrive a moment later, so retry briefly until the target
+  // actually exists instead of giving up on the first frame.
   useLayoutEffect(() => {
-    if (!hash) return;
+    if (!hash) return undefined;
+
     const id = decodeURIComponent(hash.slice(1));
-    const target = document.getElementById(id);
-    if (!target) return;
-    const top = target.getBoundingClientRect().top + window.scrollY - 96;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+    const deadline = performance.now() + 2500;
+    let timer;
+
+    const land = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        // The route transition lifts the incoming page by 14px while it
+        // animates in. Measure that offset so the landing point is exact
+        // once the transform settles back to zero.
+        let routeOffset = 0;
+        const routePage = target.closest('.route-transition__page');
+        if (routePage) {
+          const transform = getComputedStyle(routePage).transform;
+          if (transform && transform !== 'none') {
+            try {
+              routeOffset = new DOMMatrixReadOnly(transform).m42 || 0;
+            } catch {
+              routeOffset = 0;
+            }
+          }
+        }
+
+        const top = target.getBoundingClientRect().top + window.scrollY - 96 - routeOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        return;
+      }
+      if (performance.now() < deadline) {
+        timer = window.setTimeout(land, 60);
+      }
+    };
+
+    land();
+    return () => window.clearTimeout(timer);
   }, [hash, shouldLoadRest]);
 
   return (
