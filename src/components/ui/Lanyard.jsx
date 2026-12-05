@@ -300,10 +300,9 @@ function Band({
             }}
           >
             <mesh geometry={nodes.card.geometry}>
-              <meshStandardMaterial
+              <meshBasicMaterial
                 map={cardMap}
-                roughness={0.85}
-                metalness={0.35}
+                toneMapped={false}
                 side={THREE.DoubleSide}
               />
             </mesh>
