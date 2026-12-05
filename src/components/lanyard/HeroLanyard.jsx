@@ -15,7 +15,7 @@ import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { useDeviceCapability } from '../../hooks/useDeviceCapability';
 import Icon from '../ui/Icon';
 import StaticBadge from './StaticBadge';
-import gungdePhoto from '../../assets/gungde.webp';
+import gungdePhoto from '../../assets/gung-profil.webp';
 
 const Lanyard3D = lazy(() => import('../ui/Lanyard'));
 

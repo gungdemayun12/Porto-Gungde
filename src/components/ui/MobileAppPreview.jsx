@@ -47,22 +47,22 @@ const THEMES = {
     appMark: 'C',
     appName: 'CatatKu',
     chip: 'SYNC',
-    heroValue: 'Rp 2,4jt',
-    heroUnit: 'SALDO',
+    heroValue: 'Rp 2.4M',
+    heroUnit: 'BALANCE',
     metrics: [
-      ['TUGAS', '12'],
-      ['SELESAI', '8'],
-      ['DOMPET', '3'],
+      ['TASKS', '12'],
+      ['DONE', '8'],
+      ['WALLETS', '3'],
     ],
-    cta: 'CATAT',
+    cta: 'ADD ENTRY',
     eyebrow: 'TASKS & FINANCE',
     eyebrowIcon: 'fa-solid fa-clipboard-check',
     primary: '12',
-    primaryUnit: 'TUGAS',
+    primaryUnit: 'TASKS',
     stats: [
-      ['SALDO', 'Rp 2,4jt', ''],
-      ['ANGGARAN', '78%', ''],
-      ['TABUNGAN', '5jt', ''],
+      ['BALANCE', 'Rp 2.4M', ''],
+      ['BUDGET', '78%', ''],
+      ['SAVINGS', 'Rp 5M', ''],
     ],
     tag: 'Android \u00b7 APK',
   },
@@ -116,8 +116,8 @@ export default function MobileAppPreview({
             {theme === 'notes' ? (
               <div className="app-phone__notes">
                 <div className="app-phone__tasks">
-                  <span className="app-phone__section-label">Tugas hari ini</span>
-                  {['Catat belanja', 'Tinjau anggaran', 'Rencana besok'].map((task, index) => (
+                  <span className="app-phone__section-label">Today's tasks</span>
+                  {['Log spending', 'Review budget', 'Plan tomorrow'].map((task, index) => (
                     <div className="app-phone__task" key={task}>
                       <span className={`app-phone__checkbox${index === 0 ? ' is-done' : ''}`}>{index === 0 ? '✓' : ''}</span>
                       <span>{task}</span>
@@ -125,14 +125,14 @@ export default function MobileAppPreview({
                   ))}
                 </div>
                 <div className="app-phone__finance">
-                  <span className="app-phone__section-label">Pengeluaran</span>
+                  <span className="app-phone__section-label">Spending</span>
                   <div className="app-phone__finance-summary">
                     <svg viewBox="0 0 64 64" className="app-phone__donut" fill="none">
                       <circle cx="32" cy="32" r="24" stroke="#304c47" strokeWidth="10" />
                       <circle cx="32" cy="32" r="24" stroke="#2dd4bf" strokeWidth="10" strokeDasharray="83 151" transform="rotate(-90 32 32)" />
                       <circle cx="32" cy="32" r="24" stroke="#a0d6cc" strokeWidth="10" strokeDasharray="37 151" strokeDashoffset="-87" transform="rotate(-90 32 32)" />
                     </svg>
-                    <div className="app-phone__legend"><span>Belanja</span><span>Tagihan</span><span>Lainnya</span></div>
+                    <div className="app-phone__legend"><span>Shopping</span><span>Bills</span><span>Other</span></div>
                   </div>
                 </div>
               </div>
@@ -181,7 +181,7 @@ export default function MobileAppPreview({
             {data.eyebrow}
           </span>
           <span className="app-preview__title">{name}</span>
-          <span className="app-preview__sample">Ilustrasi UI · Data contoh</span>
+          <span className="app-preview__sample">UI illustration · Sample data</span>
 
           <div className="app-preview__primary">
             <strong>{data.primary}</strong>

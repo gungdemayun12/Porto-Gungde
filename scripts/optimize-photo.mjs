@@ -1,39 +1,31 @@
-/**
- * optimize-photo.mjs
- * ---------------------------------------------------------------------------
- * Membuat turunan WebP untuk foto profil yang dipakai kartu Hero.
- *
- * Foto asli (560x996 JPEG, ±149 KB) dipertahankan sebagai sumber, tetapi
- * browser memakai versi WebP yang jauh lebih kecil di semua titik pakai
- * (kartu 3D, kartu statis, skeleton).
- *
- * Jalankan `npm run photos`.
- */
+// Generate a web portrait without cropping or modifying the original photo.
+// Lanczos interpolation increases resolution, not recovered facial detail.
 import { writeFile, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE = join(ROOT, 'src/assets/gungde.jpeg');
-const OUT = join(ROOT, 'src/assets/gungde.webp');
+const SOURCE = join(ROOT, 'src/assets/Gung Profil.jpeg');
+const OUT = join(ROOT, 'src/assets/gung-profil.webp');
 
 async function main() {
-  // Kartu Hero ditampilkan maksimal ±288 px lebar di layar retina 2x,
-  // jadi 480 px sudah cukup tajam dan memotong ±50% ukuran berkas.
+  const metadata = await sharp(SOURCE).metadata();
+  const longestEdge = Math.min(2000, Math.max(metadata.width, metadata.height) * 2);
   const buffer = await sharp(SOURCE)
-    .resize({ width: 480, withoutEnlargement: true, fit: 'inside' })
-    .webp({ quality: 74, effort: 6 })
+    .autoOrient()
+    .resize({ width: longestEdge, height: longestEdge, fit: 'inside', kernel: 'lanczos3' })
+    .sharpen({ sigma: 0.5, m1: 0.3, m2: 0.8 })
+    .webp({ quality: 88, effort: 6 })
     .toBuffer();
 
   await writeFile(OUT, buffer);
 
   const before = (await stat(SOURCE)).size;
   const after = buffer.length;
-  console.log(
-    `Foto profil: ${(before / 1024).toFixed(0)} KB → ${(after / 1024).toFixed(0)} KB ` +
-      `(${Math.round((1 - after / before) * 100)}% lebih kecil)`
-  );
+  const result = await sharp(buffer).metadata();
+  console.log(`Source: ${metadata.width}x${metadata.height}, ${before} bytes`);
+  console.log(`WebP: ${result.width}x${result.height}, ${after} bytes`);
 }
 
 main().catch((error) => {

@@ -1,7 +1,7 @@
 /**
  * About — dual-mode safe, Font Awesome icons, matched dual button pair.
  */
-import gungdePhoto from '../assets/gungde.webp';
+import gungdePhoto from '../assets/gung-profil.webp';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
 import { useScrollReveal } from '../hooks/useScrollReveal';
