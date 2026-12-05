@@ -15,7 +15,7 @@ import { useBreakpoint } from '../../hooks/useBreakpoint';
 import { useDeviceCapability } from '../../hooks/useDeviceCapability';
 import Icon from '../ui/Icon';
 import StaticBadge from './StaticBadge';
-import gungdePhoto from '../../assets/gung-profil.webp';
+import gungdePhoto from '../../assets/gung.webp';
 
 const Lanyard3D = lazy(() => import('../ui/Lanyard'));
 
@@ -141,7 +141,7 @@ export default function HeroLanyard() {
               transparent
               frontImage={gungdePhoto}
               backImage={gungdePhoto}
-              imageFit="cover"
+              imageFit="contain"
               lanyardWidth={0.82}
             />
           </Suspense>

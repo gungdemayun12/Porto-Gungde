@@ -55,6 +55,7 @@
 .static-badge__card.static-badge__card.static-badge__card { box-shadow: 0 8px 24px rgb(0 0 0 / 16%); }
 .static-badge__vignette.static-badge__vignette { background: none; }
 .static-badge__meta.static-badge__meta {
+  position: relative;
   background: #111815;
   padding: 8px;
   right: 0;
@@ -1102,9 +1103,11 @@
 .static-badge__photo {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
 }
 
 .static-badge__vignette {

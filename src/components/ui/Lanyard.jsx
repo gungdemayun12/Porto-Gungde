@@ -14,7 +14,7 @@ import * as THREE from 'three';
 
 import cardGLB from '../../assets/lanyard/card.glb';
 import lanyard from '../../assets/lanyard/lanyard.png';
-import gungdePhoto from '../../assets/gung-profil.webp';
+import gungdePhoto from '../../assets/gung.webp';
 import './Lanyard.css';
 
 extend({ MeshLineGeometry, MeshLineMaterial });
@@ -32,7 +32,7 @@ export default function Lanyard({
   transparent = true,
   frontImage = gungdePhoto,
   backImage = gungdePhoto,
-  imageFit = 'cover',
+  imageFit = 'contain',
   lanyardImage = null,
   lanyardWidth = 1,
 }) {
@@ -95,7 +95,7 @@ function Band({
   isMobile = false,
   frontImage = null,
   backImage = null,
-  imageFit = 'cover',
+  imageFit = 'contain',
   lanyardImage = null,
   lanyardWidth = 1,
 }) {
@@ -176,6 +176,8 @@ function Band({
       ctx.beginPath();
       ctx.rect(rx, ry, rw, rh);
       ctx.clip();
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(rx, ry, rw, rh);
       ctx.drawImage(img, dx, dy, dw, dh);
       ctx.restore();
     };

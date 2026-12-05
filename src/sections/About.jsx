@@ -1,7 +1,7 @@
 /**
  * About — dual-mode safe, Font Awesome icons, matched dual button pair.
  */
-import gungdePhoto from '../assets/gung-profil.webp';
+import gungdePhoto from '../assets/gung.webp';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -77,15 +77,15 @@ export default function About() {
 
                 {/* Photo */}
                 <div
-                  className="relative rounded-2xl overflow-hidden border aspect-[4/5]"
+                  className="relative rounded-2xl overflow-hidden border aspect-[11/18]"
                   style={{ borderColor: 'var(--color-border)', background: 'var(--color-surface)' }}
                 >
                   <img
                     src={gungdePhoto}
                     alt="Gungde Mayun, web developer dan digital marketing"
-                    width="480"
-                    height="600"
-                    className="w-full h-full object-cover object-top"
+                    width="550"
+                    height="900"
+                    className="w-full h-full object-contain object-center"
                     loading="lazy"
                     decoding="async"
                   />

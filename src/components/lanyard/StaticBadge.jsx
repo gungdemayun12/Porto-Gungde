@@ -2,7 +2,7 @@
  * StaticBadge — fallback ringan untuk Lanyard (tanpa Three.js)
  * Kartu ID ala galeri: tali emas, frame tipis, dan nameplate.
  */
-import gungdePhoto from '../../assets/gung-profil.webp';
+import gungdePhoto from '../../assets/gung.webp';
 
 export default function StaticBadge() {
   return (
@@ -16,6 +16,8 @@ export default function StaticBadge() {
             src={gungdePhoto}
             alt="Gungde — Web Developer & Digital Marketing"
             className="static-badge__photo"
+            width="550"
+            height="900"
             loading="eager"
             decoding="async"
           />
