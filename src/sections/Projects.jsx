@@ -42,7 +42,7 @@ function ProjectCard({ project, lang, onClick, index }) {
       onClick={onClick}
     >
       {/* Thumbnail / app preview / editorial poster */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: '16/9' }}>
+      <div className="relative overflow-hidden" style={{ aspectRatio: '16/9', minHeight: isApp ? undefined : '248px' }}>
         {isApp ? (
           <MobileAppPreview variant="card" theme={project.appTheme} appName={project.name} icon={project.icon} />
         ) : (
