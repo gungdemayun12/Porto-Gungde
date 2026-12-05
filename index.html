@@ -48,10 +48,10 @@
     <!-- Script anti-FOUC: terapkan tema SEBELUM render -->
     <script>
       (function () {
-        // Cek localStorage dulu, jika belum ada cek prefers-color-scheme
-        var stored = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = stored || (prefersDark ? 'dark' : 'light');
+        // Gunakan tema gelap secara default, pertahankan pilihan manual pengguna.
+        var stored;
+        try { stored = localStorage.getItem('theme'); } catch (e) { /* Storage may be unavailable. */ }
+        var theme = stored === 'light' ? 'light' : 'dark';
         if (theme === 'dark') {
           document.documentElement.classList.add('dark');
         } else {

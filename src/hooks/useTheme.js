@@ -1,9 +1,8 @@
 /**
  * Hook useTheme — mengelola tema light/dark
- * Menyimpan preferensi di localStorage dan menghormati prefers-color-scheme
- * jika pengguna belum pernah memilih manual.
+ * Tema awal gelap; pilihan manual pengguna disimpan di localStorage.
  */
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { startThemeGlitch, canGlitchTheme } from '../lib/themeGlitch';
 
 let themeTransitionTimer = null;
@@ -52,19 +51,6 @@ export function useTheme() {
   const toggleTheme = useCallback(() => {
     setTheme(theme === 'dark' ? 'light' : 'dark');
   }, [theme, setTheme]);
-
-  // Dengarkan perubahan system preference (hanya jika user belum pernah memilih)
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = (e) => {
-      // Hanya ikuti system preference jika belum ada pilihan di localStorage
-      if (!localStorage.getItem('theme')) {
-        setTheme(e.matches ? 'dark' : 'light');
-      }
-    };
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, [setTheme]);
 
   return { theme, setTheme, toggleTheme, isDark: theme === 'dark' };
 }
