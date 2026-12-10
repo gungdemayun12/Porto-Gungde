@@ -1,8 +1,4 @@
 {
-  "absensi.jpg": {
-    "card": "/images/project/opt/absensi-card.webp",
-    "detail": "/images/project/opt/absensi-detail.webp"
-  },
   "audit-bali-bruce-tours-about.jpg": {
     "card": "/images/project/opt/audit-bali-bruce-tours-about-card.webp",
     "detail": "/images/project/opt/audit-bali-bruce-tours-about-detail.webp"
@@ -602,6 +598,54 @@
   "baliplaygolf (8).jpg": {
     "card": "/images/project/opt/baliplaygolf-8-card.webp",
     "detail": "/images/project/opt/baliplaygolf-8-detail.webp"
+  },
+  "casa-luma-attendance-board.jpg": {
+    "card": "/images/project/opt/casa-luma-attendance-board-card.webp",
+    "detail": "/images/project/opt/casa-luma-attendance-board-detail.webp"
+  },
+  "casa-luma-attendance-records.jpg": {
+    "card": "/images/project/opt/casa-luma-attendance-records-card.webp",
+    "detail": "/images/project/opt/casa-luma-attendance-records-detail.webp"
+  },
+  "casa-luma-dashboard.jpg": {
+    "card": "/images/project/opt/casa-luma-dashboard-card.webp",
+    "detail": "/images/project/opt/casa-luma-dashboard-detail.webp"
+  },
+  "casa-luma-devices.jpg": {
+    "card": "/images/project/opt/casa-luma-devices-card.webp",
+    "detail": "/images/project/opt/casa-luma-devices-detail.webp"
+  },
+  "casa-luma-leave.jpg": {
+    "card": "/images/project/opt/casa-luma-leave-card.webp",
+    "detail": "/images/project/opt/casa-luma-leave-detail.webp"
+  },
+  "casa-luma-locations.jpg": {
+    "card": "/images/project/opt/casa-luma-locations-card.webp",
+    "detail": "/images/project/opt/casa-luma-locations-detail.webp"
+  },
+  "casa-luma-mobile-history.jpg": {
+    "card": "/images/project/opt/casa-luma-mobile-history-card.webp",
+    "detail": "/images/project/opt/casa-luma-mobile-history-detail.webp"
+  },
+  "casa-luma-mobile-home.jpg": {
+    "card": "/images/project/opt/casa-luma-mobile-home-card.webp",
+    "detail": "/images/project/opt/casa-luma-mobile-home-detail.webp"
+  },
+  "casa-luma-mobile-requests.jpg": {
+    "card": "/images/project/opt/casa-luma-mobile-requests-card.webp",
+    "detail": "/images/project/opt/casa-luma-mobile-requests-detail.webp"
+  },
+  "casa-luma-payroll.jpg": {
+    "card": "/images/project/opt/casa-luma-payroll-card.webp",
+    "detail": "/images/project/opt/casa-luma-payroll-detail.webp"
+  },
+  "casa-luma-reports.jpg": {
+    "card": "/images/project/opt/casa-luma-reports-card.webp",
+    "detail": "/images/project/opt/casa-luma-reports-detail.webp"
+  },
+  "casa-luma-schedule.jpg": {
+    "card": "/images/project/opt/casa-luma-schedule-card.webp",
+    "detail": "/images/project/opt/casa-luma-schedule-detail.webp"
   },
   "catatku.jpg": {
     "card": "/images/project/opt/catatku-card.webp",

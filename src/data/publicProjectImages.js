@@ -1,9 +1,21 @@
-const images = (slug, scenes) => {
-  const allScenes = [...scenes, ...(slug === 'ubud-digital-creative' ? [] : ['mobile'])];
-  const gallery = allScenes.map((scene) => `/images/project/audit-${slug}-${scene}.jpg`);
+const images = (slug, scenes, { mobile = slug !== 'ubud-digital-creative', prefix = 'audit' } = {}) => {
+  const allScenes = [...scenes, ...(mobile ? ['mobile'] : [])];
+  const gallery = allScenes.map((scene) => `/images/project/${prefix ? `${prefix}-` : ''}${slug}-${scene}.jpg`);
   const labels = {
     'home': ['Homepage', 'Halaman utama'],
     'mobile': ['Mobile layout', 'Tampilan seluler'],
+    'dashboard': ['Operations dashboard', 'Dashboard operasional'],
+    'attendance-records': ['Attendance records and filters', 'Catatan absensi dan filter'],
+    'attendance-board': ['Daily attendance board', 'Papan kehadiran harian'],
+    'schedule': ['Shift schedule calendar', 'Kalender jadwal shift'],
+    'reports': ['Attendance reports and exports', 'Laporan kehadiran dan ekspor'],
+    'locations': ['Geofenced work locations', 'Lokasi kerja dengan geofence'],
+    'leave': ['Leave requests and approvals', 'Pengajuan cuti dan persetujuan'],
+    'payroll': ['Payroll runs and period lock', 'Payroll run dan kunci periode'],
+    'devices': ['Registered attendance devices', 'Perangkat absensi terdaftar'],
+    'mobile-home': ['Employee attendance app (PWA)', 'Aplikasi absensi karyawan (PWA)'],
+    'mobile-history': ['Monthly attendance history', 'Riwayat kehadiran bulanan'],
+    'mobile-requests': ['Leave, overtime, and correction requests', 'Pengajuan cuti, lembur, dan koreksi'],
     'workspace': ['Chat workspace', 'Ruang percakapan'],
     'chat': ['Chat conversation', 'Percakapan chat'],
     'image-mode': ['Image generation mode', 'Mode pembuatan gambar'],
@@ -90,6 +102,7 @@ const images = (slug, scenes) => {
 };
 
 export const publicProjectImages = {
+  'casa-luma': images('casa-luma', ['dashboard', 'attendance-records', 'attendance-board', 'schedule', 'reports', 'locations', 'leave', 'payroll', 'devices', 'mobile-home', 'mobile-history', 'mobile-requests'], { mobile: false, prefix: '' }),
   'gungdev-ai-chatbot': images('gungdev-ai-chatbot', ['workspace', 'chat', 'image-mode', 'models', 'settings', 'usage']),
   'bali-bruce-tours': images('bali-bruce-tours', ['home', 'tour-packages', 'about', 'bali-activities-tour', 'bali-watersport-benoa', 'bali-beach-sunrise-horse-riding-adventure', 'mount-batur', 'komodo', 'gallery', 'booking-detail', 'booking-calendar', 'booking-price', 'booking-cart', 'booking-details']),
   'maikebali-tour': images('maikebali-tour', ['home', 'bali-tour-package', 'tour-list', 'nusa-penida', 'about', 'gallery', 'balinese-wedding-ceremony', 'sala-sacred-waterfall-blessing-customizable-tour', 'quote-request', 'contact', 'product-list', 'booking-detail', 'booking-calendar', 'booking-price', 'booking-cart', 'booking-details']),

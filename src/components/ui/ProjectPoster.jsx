@@ -21,7 +21,7 @@ const ACCENTS = {
   'sari-rasa-qr-ordering': '#E2683C',
   'warung-lestari-pos': '#E0A020',
   'big-tree-jewelry-classes-pos': '#7C5CFF',
-  'absensi-online-qr-code': '#22A58A',
+  'casa-luma': '#4C9B7A',
   'meru-jewelry-classes': '#C0A062',
   'bali-charming-tours': '#2E9E6B',
   'bali-bruce-tours': '#2E86C1',
