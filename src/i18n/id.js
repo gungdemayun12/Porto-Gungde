@@ -9,50 +9,50 @@ const id = {
     services: 'Layanan',
     projects: 'Proyek',
     process: 'Proses',
-    experience: 'Perjalanan',
+    experience: 'Pengalaman',
     contact: 'Kontak',
-    hireMe: 'Hubungi Saya',
+    hireMe: 'Mulai Proyek',
   },
 
   // Hero
   hero: {
-    badge: 'TERBUKA UNTUK PROYEK BARU',
+    badge: 'Sedang menerima proyek baru',
     name: 'Gungde Mayun',
-    roleLead: 'Web developer',
-    roleEmphasis: 'pemasaran digital',
-    description: 'Saya membangun website cepat dan jelas untuk bisnis di Bali, lalu memastikan orang yang tepat dapat menemukan mereka.',
-    ctaPrimary: 'Lihat karya unggulan',
-    ctaSecondary: 'Chat via WhatsApp',
+    roleLead: 'Web Developer',
+    roleEmphasis: 'Digital Marketer',
+    description: 'Saya membangun website yang cepat dan tertata untuk bisnis di Bali — lalu mengurus SEO dan pemasaran agar orang yang tepat menemukannya.',
+    ctaPrimary: 'Lihat karya pilihan',
+    ctaSecondary: 'Pesan via WhatsApp',
     location: 'Batubulan, Bali · UTC+8',
     latestProject: 'Terbaru: Bali Play Golf',
     latestProjectHref: '/projects/bali-play-golf',
-    projectsLabel: 'Karya unggulan',
+    projectsLabel: 'Karya Pilihan',
   },
 
   // Stats
   stats: {
-    projects: 'Proyek Selesai',
-    categories: 'Kategori Layanan',
-    technologies: 'Teknologi Dipakai',
-    years: 'Tahun Berkarya',
+    projects: 'Proyek diselesaikan',
+    categories: 'Bidang layanan',
+    technologies: 'Teknologi dikuasai',
+    years: 'Tahun pengalaman',
   },
 
   // About
   about: {
-    sectionTitle: 'Tentang Saya',
-    sectionSubtitle: 'Profil & Filosofi Kerja',
-    bio: 'Saya adalah web developer berbasis di Bali yang berfokus merancang website modern yang cepat, elegan, dan fungsional, didukung strategi digital yang tepat sasaran.',
-    bioExtra: 'Setiap proyek dikerjakan secara terarah — memahami tujuan bisnis, menyusun solusi teknis yang tepat, dan memastikan proses kerja berjalan transparan.',
+    sectionTitle: 'Tentang',
+    sectionSubtitle: 'Profil & cara kerja',
+    bio: 'Saya web developer yang berbasis di Bali, membangun website modern, cepat, dan responsif — didukung strategi pemasaran digital yang jelas.',
+    bioExtra: 'Setiap proyek berjalan transparan: kita tentukan ruang lingkup bersama, menyusun desain, lalu merapikan performa dan SEO menjelang rilis.',
     location: 'Batubulan, Bali',
     localTime: 'Waktu Indonesia Tengah (WITA)',
     languages: 'Bahasa',
     languageList: 'Indonesia, Inggris, Bali',
-    howIWork: 'Prinsip Kerja',
+    howIWork: 'Cara saya bekerja',
     values: [
-      'Pahami kebutuhan bisnis sebelum menulis baris kode',
-      'Struktur kode yang bersih, efisien, dan mudah dirawat',
-      'Komunikasi transparan dengan perkembangan berkala',
-      'Fokus pada fitur bernilai nyata dan performa maksimal',
+      'Pahami tujuan bisnis sebelum menulis kode',
+      'Jaga basis kode tetap rapi, terstruktur, dan mudah dirawat',
+      'Berkomunikasi terbuka dengan progres yang terlihat',
+      'Nilai hasil dari manfaat nyata bagi pengguna dan performanya',
     ],
     downloadCV: 'Unduh CV',
   },
@@ -60,7 +60,7 @@ const id = {
   // Tech Stack
   stack: {
     sectionTitle: 'Tech Stack',
-    sectionSubtitle: 'Teknologi modern yang saya gunakan sehari-hari',
+    sectionSubtitle: 'Alat dan teknologi di balik pekerjaan sehari-hari saya.',
     categories: {
       frontend: 'Frontend',
       backend: 'Backend',
@@ -72,19 +72,19 @@ const id = {
 
   // Projects
   projects: {
-    sectionTitle: 'Portofolio Unggulan',
-    sectionSubtitle: 'Pilihan website dan aplikasi web yang telah berhasil dibangun dengan performa optimal.',
+    sectionTitle: 'Proyek terkini',
+    sectionSubtitle: 'Website, sistem web, dan aplikasi mobile — dibangun dari awal, dari brief pertama hingga rilis.',
     viewProject: 'Lihat Detail',
     visitSite: 'Kunjungi Situs',
     viewCode: 'Lihat Kode',
     allCategories: 'Semua',
-    backToProjects: 'Kembali ke Portofolio',
+    backToProjects: 'Kembali ke Proyek',
     problem: 'Tantangan',
     constraints: 'Batasan',
     solution: 'Solusi',
     results: 'Hasil & Ruang Lingkup',
     overview: 'Ikhtisar Proyek',
-    gallery: 'Galeri Tampilan',
+    gallery: 'Galeri Proyek',
     prevProject: 'Proyek Sebelumnya',
     nextProject: 'Proyek Selanjutnya',
     year: 'Tahun',
@@ -111,50 +111,50 @@ const id = {
   // Services
   services: {
     sectionTitle: 'Layanan',
-    sectionSubtitle: 'Pengembangan website profesional dan dukungan pemasaran digital yang terukur.',
+    sectionSubtitle: 'Pengembangan website dan pemasaran digital, dikerjakan sebagai satu kesatuan — agar keduanya saling mendukung.',
   },
 
   // Process
   process: {
     label: 'ALUR KERJA',
-    sectionTitle: 'Proses Pengerjaan',
-    sectionSubtitle: 'Tahapan terstruktur untuk mewujudkan proyek impian Anda.',
+    sectionTitle: 'Cara saya bekerja',
+    sectionSubtitle: 'Empat tahap yang jelas, tanpa menebak-nebak — Anda selalu tahu apa berikutnya.',
     steps: [
       {
-        title: 'Konsultasi & Kebutuhan',
-        description: 'Mendiskusikan tujuan bisnis, target audiens, dan ruang lingkup proyek secara mendalam.',
+        title: 'Penjajakan',
+        description: 'Tujuan, audiens, dan ruang lingkup — disepakati sebelum menulis kode.',
       },
       {
-        title: 'Perencanaan & Desain',
-        description: 'Menyusun wireframe, struktur navigasi, dan visual interface yang elegan serta responsif.',
+        title: 'Desain & struktur',
+        description: 'Wireframe, alur pengguna, dan arah visual yang sesuai brand Anda.',
       },
       {
-        title: 'Pengembangan & Integrasi',
-        description: 'Membangun fungsionalitas dengan kode yang optimal, cepat, dan standar keamanan terkini.',
+        title: 'Pengembangan',
+        description: 'Kode yang bersih dan optimal, dengan integrasi yang tepat.',
       },
       {
-        title: 'Pengujian & Peluncuran',
-        description: 'Melakukan uji coba komprehensif di semua perangkat sebelum website resmi diluncurkan.',
+        title: 'Uji & rilis',
+        description: 'Diuji di berbagai perangkat, dipoles kecepatannya, lalu ditayangkan.',
       },
     ],
   },
 
   // Experience
   experience: {
-    sectionTitle: 'Pengalaman & Pendidikan',
-    sectionSubtitle: 'Pengalaman kerja sebagai web developer dan digital marketer, berdampingan dengan latar pendidikan formal.',
+    sectionTitle: 'Pengalaman & pendidikan',
+    sectionSubtitle: 'Pengalaman langsung sebagai web developer dan digital marketer, berjalan seiring studi formal di bidang teknologi informasi.',
   },
 
   // Testimonials
   testimonials: {
     sectionTitle: 'Testimoni',
-    sectionSubtitle: 'Apa kata mereka tentang hasil kolaborasi bersama saya',
+    sectionSubtitle: 'Kata mereka yang sudah saya bantu bangun.',
   },
 
   // Contact
   contact: {
-    sectionTitle: 'Hubungi Saya',
-    sectionSubtitle: 'Siap mewujudkan ide Anda? Mari diskusikan proyek website dan strategi digital Anda.',
+    sectionTitle: 'Kontak',
+    sectionSubtitle: 'Kirim brief singkat dan saya balas dalam satu hari kerja — biasanya di hari yang sama.',
     formName: 'Nama Lengkap',
     formEmail: 'Alamat Email',
     formProjectType: 'Jenis Proyek',
@@ -163,7 +163,7 @@ const id = {
     formSubmit: 'Kirim Pesan',
     formSending: 'Sedang Mengirim...',
     formSuccess: 'Pesan berhasil terkirim! Saya akan menghubungi Anda sesegera mungkin.',
-    formError: 'Terjadi kendala saat mengirim. Silakan coba kembali atau hubungi via WhatsApp.',
+    formError: 'Terjadi kendala saat mengirim. Silakan coba kembali atau hubungi saya langsung via WhatsApp.',
     projectTypes: [
       'Website Perusahaan (Company Profile)',
       'Aplikasi Web Kustom',
@@ -180,15 +180,15 @@ const id = {
       'Rp 150 juta+',
       'Mari diskusikan',
     ],
-    whatsapp: 'Chat via WhatsApp',
-    whatsappTemplate: 'Halo Gungde, saya tertarik untuk mendiskusikan sebuah proyek website.',
-    email: 'Kirim Email',
-    socials: 'Jejaring Sosial',
+    whatsapp: 'Pesan via WhatsApp',
+    whatsappTemplate: 'Halo Gungde, saya ingin mendiskusikan sebuah proyek website.',
+    email: 'Kirim email',
+    socials: 'Jejaring sosial',
   },
 
   // Footer
   footer: {
-    tagline: 'Pengembangan website modern dan solusi pemasaran digital yang berfokus pada hasil nyata.',
+    tagline: 'Pengembangan website dan pemasaran digital, dikerjakan menyeluruh — dengan hasil sebagai acuan.',
     rights: 'Hak cipta dilindungi undang-undang.',
     backToTop: 'Kembali ke atas',
   },
@@ -203,7 +203,7 @@ const id = {
   notFound: {
     title: '404',
     subtitle: 'Halaman Tidak Ditemukan',
-    description: 'Halaman yang Anda tuju tidak tersedia atau telah dipindahkan ke tautan baru.',
+    description: 'Halaman ini tidak ada, atau sudah dipindahkan ke tempat lain.',
     backHome: 'Kembali ke Beranda',
   },
 };

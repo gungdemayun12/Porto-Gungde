@@ -9,50 +9,50 @@ const en = {
     services: 'Services',
     projects: 'Projects',
     process: 'Process',
-    experience: 'Journey',
+    experience: 'Experience',
     contact: 'Contact',
-    hireMe: 'Get In Touch',
+    hireMe: 'Start a Project',
   },
 
   // Hero
   hero: {
-    badge: 'AVAILABLE FOR NEW PROJECTS',
+    badge: 'Currently taking on new projects',
     name: 'Gungde Mayun',
-    roleLead: 'Web developer',
-    roleEmphasis: 'digital marketer',
-    description: 'I build fast, clear websites for Bali businesses, then make sure the right people can find them.',
-    ctaPrimary: 'View selected work',
-    ctaSecondary: 'Chat on WhatsApp',
+    roleLead: 'Web Developer',
+    roleEmphasis: 'Digital Marketer',
+    description: 'I build fast, well-structured websites for businesses across Bali — then run the SEO and marketing that help the right people find them.',
+    ctaPrimary: 'See selected work',
+    ctaSecondary: 'Message on WhatsApp',
     location: 'Batubulan, Bali · UTC+8',
     latestProject: 'Latest: Bali Play Golf',
     latestProjectHref: '/projects/bali-play-golf',
-    projectsLabel: 'Selected work',
+    projectsLabel: 'Selected Work',
   },
 
   // Stats
   stats: {
-    projects: 'Completed Projects',
-    categories: 'Service Categories',
-    technologies: 'Technologies Used',
-    years: 'Years Building',
+    projects: 'Projects delivered',
+    categories: 'Service areas',
+    technologies: 'Technologies used',
+    years: 'Years of experience',
   },
 
   // About
   about: {
-    sectionTitle: 'About Me',
-    sectionSubtitle: 'Profile & Philosophy',
-    bio: 'I am a web developer based in Bali specializing in building modern, high-performance, and responsive websites, complemented by targeted digital marketing strategies.',
-    bioExtra: 'Every project is handled with intention — understanding your business goals, implementing clean technical architectures, and ensuring transparent collaboration throughout.',
+    sectionTitle: 'About',
+    sectionSubtitle: 'Profile & how I work',
+    bio: 'I am a web developer based in Bali, building modern, fast, and responsive websites — backed by a clear digital marketing strategy.',
+    bioExtra: 'Every project runs transparently: we scope it together, shape the design, then tune performance and SEO before launch.',
     location: 'Batubulan, Bali',
     localTime: 'Central Indonesia Time (WITA)',
     languages: 'Languages',
     languageList: 'Indonesian, English, Balinese',
-    howIWork: 'Core Principles',
+    howIWork: 'How I work',
     values: [
-      'Understand business objectives before writing code',
-      'Clean, maintainable, and well-structured codebase',
-      'Transparent communication with regular milestones',
-      'Focus on tangible user value and optimal performance',
+      'Understand the business goal before writing code',
+      'Keep the codebase clean, structured, and easy to maintain',
+      'Communicate openly with regular, visible progress',
+      'Judge the work by real user value and performance',
     ],
     downloadCV: 'Download CV',
   },
@@ -60,7 +60,7 @@ const en = {
   // Tech Stack
   stack: {
     sectionTitle: 'Tech Stack',
-    sectionSubtitle: 'Modern technologies and tools I utilize daily',
+    sectionSubtitle: 'The tools and technologies behind my day-to-day work.',
     categories: {
       frontend: 'Frontend',
       backend: 'Backend',
@@ -72,8 +72,8 @@ const en = {
 
   // Projects
   projects: {
-    sectionTitle: 'Featured Projects',
-    sectionSubtitle: 'A curated showcase of websites and web applications built with speed, precision, and modern design.',
+    sectionTitle: 'Recent projects',
+    sectionSubtitle: 'Websites, web systems, and mobile apps — each built end to end, from the first brief to launch.',
     viewProject: 'View Details',
     visitSite: 'Visit Site',
     viewCode: 'View Code',
@@ -84,7 +84,7 @@ const en = {
     solution: 'Solution',
     results: 'Results & Scope',
     overview: 'Project Overview',
-    gallery: 'Preview Gallery',
+    gallery: 'Project Gallery',
     prevProject: 'Previous Project',
     nextProject: 'Next Project',
     year: 'Year',
@@ -111,50 +111,50 @@ const en = {
   // Services
   services: {
     sectionTitle: 'Services',
-    sectionSubtitle: 'Professional website development and measurable digital marketing strategies.',
+    sectionSubtitle: 'Website development and digital marketing, handled as one job — so each side actually supports the other.',
   },
 
   // Process
   process: {
     label: 'WORKFLOW',
-    sectionTitle: 'Development Process',
-    sectionSubtitle: 'A structured approach to bringing your digital vision to life.',
+    sectionTitle: 'How I work',
+    sectionSubtitle: 'Four clear steps, no guesswork — so you always know what happens next.',
     steps: [
       {
-        title: 'Discovery & Consultation',
-        description: 'Deep diving into your business goals, target audience, and specific project requirements.',
+        title: 'Discovery',
+        description: 'Goals, audience, and scope — agreed before any code is written.',
       },
       {
-        title: 'Architecture & Design',
-        description: 'Crafting user flows, responsive layouts, and an elegant visual design language.',
+        title: 'Design & structure',
+        description: 'Wireframes, user flow, and a visual direction that fits your brand.',
       },
       {
-        title: 'Development & Integration',
-        description: 'Building robust features with clean, optimized code and modern security standards.',
+        title: 'Build',
+        description: 'Clean, optimized code with the right integrations in place.',
       },
       {
-        title: 'Testing & Launch',
-        description: 'Comprehensive cross-device testing, performance tuning, and seamless production deployment.',
+        title: 'Test & launch',
+        description: 'Checked across devices, tuned for speed, then set live.',
       },
     ],
   },
 
   // Experience
   experience: {
-    sectionTitle: 'Experience & Education',
-    sectionSubtitle: 'Professional experience as a web developer and digital marketer, alongside my formal education.',
+    sectionTitle: 'Experience & education',
+    sectionSubtitle: 'Hands-on work as a web developer and digital marketer, alongside formal study in information technology.',
   },
 
   // Testimonials
   testimonials: {
     sectionTitle: 'Testimonials',
-    sectionSubtitle: 'What clients and collaborators say about working with me',
+    sectionSubtitle: 'Words from the people I have built for.',
   },
 
   // Contact
   contact: {
-    sectionTitle: 'Get In Touch',
-    sectionSubtitle: 'Ready to bring your ideas to life? Let\'s discuss your website and digital marketing goals.',
+    sectionTitle: 'Contact',
+    sectionSubtitle: 'Send a short brief and I will reply within one business day — usually the same day.',
     formName: 'Full Name',
     formEmail: 'Email Address',
     formProjectType: 'Project Type',
@@ -163,7 +163,7 @@ const en = {
     formSubmit: 'Send Message',
     formSending: 'Sending Message...',
     formSuccess: 'Message sent successfully! I will get back to you shortly.',
-    formError: 'Something went wrong while sending. Please try again or reach out directly on WhatsApp.',
+    formError: 'Something went wrong while sending. Please try again or contact me directly on WhatsApp.',
     projectTypes: [
       'Company Profile Website',
       'Custom Web Application',
@@ -180,15 +180,15 @@ const en = {
       '$10,000+',
       'Let\'s discuss',
     ],
-    whatsapp: 'Chat on WhatsApp',
-    whatsappTemplate: 'Hi Gungde, I\'m interested in discussing a website project.',
-    email: 'Send An Email',
-    socials: 'Social Profiles',
+    whatsapp: 'Message on WhatsApp',
+    whatsappTemplate: 'Hi Gungde, I\'d like to discuss a website project.',
+    email: 'Send an email',
+    socials: 'Social profiles',
   },
 
   // Footer
   footer: {
-    tagline: 'Modern website development and digital marketing solutions focused on tangible outcomes.',
+    tagline: 'Web development and digital marketing, handled end to end — with the outcome in mind.',
     rights: 'All rights reserved.',
     backToTop: 'Back to top',
   },
@@ -203,7 +203,7 @@ const en = {
   notFound: {
     title: '404',
     subtitle: 'Page Not Found',
-    description: 'The page you are looking for does not exist or has been moved to a new URL.',
+    description: 'This page does not exist, or it has moved somewhere else.',
     backHome: 'Back to Home',
   },
 };

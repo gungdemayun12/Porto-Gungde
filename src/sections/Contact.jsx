@@ -25,8 +25,8 @@ export default function Contact() {
 
   const waLink = whatsappLink(
     isId
-      ? 'Halo Gungde, saya tertarik mendiskusikan proyek website.'
-      : 'Hello Gungde, I would like to discuss a website project.'
+      ? 'Halo Gungde, saya ingin mendiskusikan sebuah proyek website.'
+      : 'Hi Gungde, I would like to discuss a website project.'
   );
 
   const socials = [
@@ -41,18 +41,18 @@ export default function Contact() {
         <SectionTitle
           index="05"
           label={isId ? 'Kontak' : 'Contact'}
-          title={isId ? 'Mari bicara.' : "Let's talk."}
+          title={isId ? 'Mari mulai sebuah proyek.' : "Let's start a project."}
           subtitle={isId
-            ? 'Ceritakan kebutuhan Anda. Saya biasanya membalas dalam satu hari kerja.'
-            : 'Tell me what you need. I usually reply within one business day.'}
+            ? 'Kirim brief singkat dan saya balas dalam satu hari kerja — biasanya di hari yang sama.'
+            : 'Send a short brief and I will reply within one business day — usually the same day.'}
         />
 
         <div className="contact-grid">
           <div ref={leadRef} className="sr-fade-up contact-lead">
             <p className="contact-lead__text">
               {isId
-                ? 'Punya rencana website, sistem, atau aplikasi? Saya siap membantu merancang dan membangunnya dengan rapi.'
-                : 'Planning a website, system, or app? I can help scope, design, and build it properly.'}
+                ? 'Berencana membuat website, sistem, atau aplikasi? Ceritakan tujuannya, dan saya bantu merancang serta membangunnya dengan tepat.'
+                : 'Planning a website, a system, or an app? Tell me the goal, and I will help scope, design, and build it properly.'}
             </p>
 
             <div className="contact-actions">

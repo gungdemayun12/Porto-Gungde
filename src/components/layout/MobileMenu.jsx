@@ -185,8 +185,8 @@ export default function MobileMenu({
                 <a
                   href={whatsappLink(
                     isId
-                      ? 'Halo Gungde, saya tertarik bekerja sama dengan Anda.'
-                      : "Hi Gungde, I'm interested in working with you."
+                      ? 'Halo Gungde, saya ingin mendiskusikan sebuah proyek.'
+                      : 'Hi Gungde, I would like to discuss a project.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

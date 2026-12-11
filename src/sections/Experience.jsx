@@ -18,8 +18,8 @@ const EDUCATION = [
     },
     field: { en: 'Information Technology', id: 'Teknologi Informasi' },
     description: {
-      en: 'Currently pursuing higher education in Information Technology, building a broader understanding of computing and how technology can be applied to solve practical problems.',
-      id: 'Sedang menempuh pendidikan tinggi di bidang Teknologi Informasi untuk memperluas pemahaman tentang komputasi dan penerapan teknologi dalam menyelesaikan kebutuhan nyata.',
+      en: 'Pursuing a degree in Information Technology, deepening how computing works and how it can be applied to real problems.',
+      id: 'Menempuh pendidikan Teknologi Informasi untuk memperdalam cara kerja komputasi dan penerapannya pada masalah nyata.',
     },
     location: 'Indonesia',
   },
@@ -66,11 +66,11 @@ export default function Experience() {
       <div className="container-main">
         <SectionTitle
           index="04"
-          label={isId ? 'Perjalanan' : 'Journey'}
+          label={isId ? 'Latar belakang' : 'Background'}
           title={isId ? 'Pengalaman & pendidikan.' : 'Experience & education.'}
           subtitle={isId
-            ? 'Pengalaman kerja sebagai web developer dan digital marketer, berdampingan dengan pendidikan formal.'
-            : 'Professional work as a web developer and digital marketer, alongside formal education.'}
+            ? 'Pengalaman langsung sebagai web developer dan digital marketer, berjalan seiring studi formal di bidang teknologi informasi.'
+            : 'Hands-on work as a web developer and digital marketer, alongside formal study in information technology.'}
         />
 
         <div className="xp-grid">

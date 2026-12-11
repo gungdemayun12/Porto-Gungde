@@ -387,6 +387,38 @@
     "card": "/images/project/opt/audit-receipt-generator-transaction-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-transaction-detail.webp"
   },
+  "audit-ubud-day-trip-about.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-about-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-about-detail.webp"
+  },
+  "audit-ubud-day-trip-contact.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-contact-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-contact-detail.webp"
+  },
+  "audit-ubud-day-trip-gallery.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-gallery-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-gallery-detail.webp"
+  },
+  "audit-ubud-day-trip-home.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-home-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-home-detail.webp"
+  },
+  "audit-ubud-day-trip-mobile.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-mobile-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-mobile-detail.webp"
+  },
+  "audit-ubud-day-trip-tours.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-tours-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-tours-detail.webp"
+  },
+  "audit-ubud-day-trip-ubud-atv-ayung-river-rafting-escape.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-ubud-atv-ayung-river-rafting-escape-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-ubud-atv-ayung-river-rafting-escape-detail.webp"
+  },
+  "audit-ubud-day-trip-ubud-nature-adventure-day-trip.jpg": {
+    "card": "/images/project/opt/audit-ubud-day-trip-ubud-nature-adventure-day-trip-card.webp",
+    "detail": "/images/project/opt/audit-ubud-day-trip-ubud-nature-adventure-day-trip-detail.webp"
+  },
   "audit-ubud-digital-creative-about.jpg": {
     "card": "/images/project/opt/audit-ubud-digital-creative-about-card.webp",
     "detail": "/images/project/opt/audit-ubud-digital-creative-about-detail.webp"
@@ -898,6 +930,38 @@
   "spa1 (5).jpg": {
     "card": "/images/project/opt/spa1-5-card.webp",
     "detail": "/images/project/opt/spa1-5-detail.webp"
+  },
+  "ubud-day-trip-featured-tour.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-featured-tour-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-featured-tour-detail.webp"
+  },
+  "ubud-day-trip-gallery-1.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-gallery-1-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-gallery-1-detail.webp"
+  },
+  "ubud-day-trip-home-hero.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-home-hero-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-home-hero-detail.webp"
+  },
+  "ubud-day-trip-monkey-forest.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-monkey-forest-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-monkey-forest-detail.webp"
+  },
+  "ubud-day-trip-tegalalang.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-tegalalang-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-tegalalang-detail.webp"
+  },
+  "ubud-day-trip-temple.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-temple-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-temple-detail.webp"
+  },
+  "ubud-day-trip-ubud.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-ubud-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-ubud-detail.webp"
+  },
+  "ubud-day-trip-waterfall.jpg": {
+    "card": "/images/project/opt/ubud-day-trip-waterfall-card.webp",
+    "detail": "/images/project/opt/ubud-day-trip-waterfall-detail.webp"
   },
   "ubuddigitalcreative1 (1).jpg": {
     "card": "/images/project/opt/ubuddigitalcreative1-1-card.webp",

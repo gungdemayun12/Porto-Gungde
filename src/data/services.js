@@ -10,8 +10,8 @@ export const servicesData = [
       id: 'Website Bisnis',
     },
     description: {
-      en: 'Website design and development for business or personal use, with content and features planned around the project brief.',
-      id: 'Perancangan dan pengembangan website untuk bisnis atau kebutuhan personal, dengan konten dan fitur mengikuti brief proyek.',
+      en: 'Marketing-ready websites for businesses and personal brands — content, pages, and features shaped around your brief.',
+      id: 'Website siap-pemasaran untuk bisnis dan personal brand — konten, halaman, dan fitur disusun mengikuti brief Anda.',
     },
   },
   {
@@ -22,8 +22,8 @@ export const servicesData = [
       id: 'Aplikasi Web',
     },
     description: {
-      en: 'Custom web application work using tools such as React and Laravel, based on agreed requirements and scope.',
-      id: 'Pengerjaan aplikasi web sesuai kebutuhan dan ruang lingkup yang disepakati, menggunakan teknologi seperti React dan Laravel.',
+      en: 'Custom web apps built with React and Laravel — dashboards, booking flows, and internal tools, scoped to what you actually need.',
+      id: 'Aplikasi web kustom dengan React dan Laravel — dashboard, alur pemesanan, dan alat internal, disesuaikan dengan kebutuhan Anda.',
     },
   },
   {
@@ -34,8 +34,8 @@ export const servicesData = [
       id: 'Website WordPress',
     },
     description: {
-      en: 'WordPress setup, page building, and updates to existing sites. The specific content and features depend on the project.',
-      id: 'Penyiapan WordPress, pembuatan halaman, dan pembaruan website yang sudah ada. Konten serta fitur disesuaikan dengan proyek.',
+      en: 'WordPress sites set up, built, and updated — you get a backend you can edit yourself, without touching code.',
+      id: 'Website WordPress yang disiapkan, dibangun, dan diperbarui — Anda dapat backend yang bisa diedit sendiri tanpa menyentuh kode.',
     },
   },
   {
@@ -46,8 +46,8 @@ export const servicesData = [
       id: 'Pemasaran Digital',
     },
     description: {
-      en: 'Support for digital marketing tasks such as website content updates, basic SEO, or ad campaign setup, as agreed for each project. Marketing outcomes are not guaranteed.',
-      id: 'Dukungan pemasaran digital seperti pembaruan konten website, SEO dasar, atau penyiapan kampanye iklan sesuai kesepakatan proyek. Hasil pemasaran tidak dijamin.',
+      en: 'SEO, content updates, and ad campaigns set up with clear goals and honest reporting — no promises I cannot measure.',
+      id: 'SEO, pembaruan konten, dan kampanye iklan dengan target jelas serta laporan jujur — tanpa janji yang tak bisa diukur.',
     },
   },
   {
@@ -58,8 +58,8 @@ export const servicesData = [
       id: 'Integrasi & Otomasi',
     },
     description: {
-      en: 'Connecting selected services or automating routine steps with tools such as APIs, n8n, or messaging integrations.',
-      id: 'Menghubungkan layanan pilihan atau mengotomasi langkah rutin menggunakan API, n8n, atau integrasi pesan.',
+      en: 'Connect the tools you already use, or automate the repetitive steps — through APIs, messaging, and n8n workflows.',
+      id: 'Menghubungkan alat yang sudah Anda pakai, atau mengotomasi langkah berulang — lewat API, pesan, dan alur kerja n8n.',
     },
   },
 ];

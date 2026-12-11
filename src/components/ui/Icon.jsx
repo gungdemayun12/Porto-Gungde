@@ -6,7 +6,7 @@ import {
   Globe, GraduationCap, Hand, Images, Info, KeyRound, Keyboard, Layers,
   ListChecks, LockKeyhole, Mail, MailOpen, MapPin, Megaphone, MessageCircle,
   Moon, PanelsTopLeft, Play, Quote, RotateCcw, RotateCw, Search, Send,
-  ShieldCheck, Shuffle, Smartphone, Star, Sun, Trophy, Video, Weight,
+  ShieldCheck, Shuffle, Smartphone, Star, Sun, Trophy, User, Video, Weight,
   Workflow, Wrench, X, Zap, House,
 } from 'lucide-react';
 import {
@@ -29,6 +29,7 @@ const icons = {
   'circle-info': Info, 'lock': LockKeyhole, 'globe': Globe,
   'table-columns': PanelsTopLeft, 'clipboard-check': ClipboardCheck,
   'envelope': Mail, 'envelope-open-text': MailOpen, 'comment-dots': MessageCircle,
+  'user': User,
   'check': Check, 'copy': Copy, 'clock': Clock, 'images': Images,
   'list-check': ListChecks, 'folder': Folder, 'hand-pointer': Hand,
   'diagram-project': Workflow, 'quote-left': Quote, 'star': Star,

@@ -836,6 +836,15 @@ export const projectsData = [
     ],
     liveUrl: 'https://maikebalitour.com/',
   }),
+
+  project({
+    slug: 'ubud-day-trip',
+    name: 'Ubud Day Trip',
+    location: 'Ubud, Bali',
+    role: { en: 'Web Developer', id: 'Web Developer' },
+    year: 2026,
+    liveUrl: 'https://ubuddaytrip.com/',
+  }),
 ];
 
 /** Proyek dengan berkas aplikasi yang bisa diunduh pengunjung. */

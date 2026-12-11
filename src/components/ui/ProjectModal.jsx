@@ -253,7 +253,7 @@ export default function ProjectModal({ project, onClose }) {
           >
             <div className="mb-3 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] font-semibold" style={{ color: 'var(--color-gold-text)' }}>
               <Icon className="fa-solid fa-circle-info text-xs" aria-hidden="true" />
-              <span>{isId ? 'Detail Proyek' : 'Project Detail'}</span>
+              <span>{t.modal.overview}</span>
             </div>
             <p className="text-sm sm:text-base leading-relaxed whitespace-pre-line" style={{ color: 'var(--color-text)' }}>
               {detail}
@@ -271,7 +271,7 @@ export default function ProjectModal({ project, onClose }) {
             >
               <div className="mb-3.5 flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] font-semibold" style={{ color: 'var(--color-gold-text)' }}>
                 <Icon className="fa-solid fa-list-check text-xs" aria-hidden="true" />
-                <span>{t.projects.keyFeatures || (isId ? 'Fitur Utama & Lingkup Kerja' : 'Key Highlights & Scope')}</span>
+                <span>{t.projects.keyFeatures || (isId ? 'Fitur Utama & Lingkup Kerja' : 'Key Features & Scope')}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.results[lang].map((res, idx) => (
@@ -299,7 +299,7 @@ export default function ProjectModal({ project, onClose }) {
               aria-label={isId ? 'Tutup detail proyek' : 'Close project details'}
             >
               <Icon className="fa-solid fa-xmark" aria-hidden="true" />
-              <span>{isId ? 'Tutup' : 'Close'}</span>
+              <span>{t.modal.close}</span>
             </button>
 
             <button
@@ -324,7 +324,7 @@ export default function ProjectModal({ project, onClose }) {
                 style={{ color: 'var(--color-muted)', borderColor: 'var(--color-border)' }}
               >
                 <Icon className="fa-solid fa-lock text-xs" aria-hidden="true" />
-                <span>{isId ? 'Sistem privat' : 'Private system'}</span>
+                <span>{isId ? 'Sistem privat · akses terbatas' : 'Private system · limited access'}</span>
               </span>
             ) : project.liveUrl && project.liveUrl !== '#' ? (
               <a
@@ -333,7 +333,7 @@ export default function ProjectModal({ project, onClose }) {
                 rel="noopener noreferrer"
                 className="btn-square w-full sm:w-auto"
               >
-                <span>{isId ? 'Kunjungi Situs' : 'Visit Live Site'}</span>
+                <span>{isId ? 'Kunjungi situs' : 'Visit live site'}</span>
                 <Icon className="fa-solid fa-arrow-up-right-from-square btn-square__arrow" aria-hidden="true" />
               </a>
             ) : (
@@ -342,7 +342,7 @@ export default function ProjectModal({ project, onClose }) {
                 style={{ color: 'var(--color-muted)', borderColor: 'var(--color-border)' }}
               >
                 <Icon className="fa-solid fa-lock text-xs" aria-hidden="true" />
-                <span>{isId ? 'Sistem privat' : 'Private system'}</span>
+                <span>{isId ? 'Sistem privat · akses terbatas' : 'Private system · limited access'}</span>
               </span>
             )}
           </div>

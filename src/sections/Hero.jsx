@@ -1,14 +1,19 @@
 /**
- * Hero — teks di tengah, di atas dinding screenshot proyek.
- * Susunan mengikuti pola galeri bergeser: baris foto nyata, sapuan tengah
- * agar teks tetap terbaca, dua tombol yang memakai komponen situs.
+ * Hero — teks di tengah, di atas pita screenshot proyek yang melintang diagonal.
+ *
+ * Pembeda dari tata letak dinding biasa: papan screenshot dimiringkan sedikit
+ * (seperti gulungan film), tiap baris bergeser perlahan ke samping dengan
+ * kecepatan berbeda, tile dibingkai sebagai kartu membulat, dan sapuan tengah
+ * berbentuk pita horizontal agar teks tetap lapang dan terbaca.
  */
 import Button from '../components/ui/Button';
+import Icon from '../components/ui/Icon';
 import { whatsappLink } from '../data/contact';
 import { useLang } from '../hooks/useLang';
 import './Hero.css';
 
 const SHOTS = [
+  { src: '/images/project/opt/audit-ubud-day-trip-home-card.webp', label: 'Ubud Day Trip' },
   { src: '/images/project/opt/audit-bali-play-golf-home-card.webp', label: 'Bali Play Golf' },
   { src: '/images/project/opt/audit-ubud-digital-creative-home-card.webp', label: 'Ubud Digital Creative' },
   { src: '/images/project/opt/audit-zeisa-spa-seminyak-bali-home-card.webp', label: 'Zeisa Spa Seminyak' },
@@ -25,12 +30,12 @@ const SHOTS = [
 
 const POSITIONS = ['16% 20%', '50% 32%', '82% 24%', '28% 70%', '72% 64%', '48% 84%'];
 const ZOOMS = [1.04, 1.16, 1.1, 1.2, 1.08, 1.14];
-const TILES_PER_ROW = 12;
-const ROW_COUNT = 7;
+const TILES_PER_ROW = 14;
+const ROW_COUNT = 8;
 
 const ROWS = Array.from({ length: ROW_COUNT }, (_, row) => ({
   dir: row % 2 === 0 ? -1 : 1,
-  sway: `${18 + row * 4}s`,
+  sway: `${26 + row * 4}s`,
   brick: row % 2 === 1,
   tiles: Array.from({ length: TILES_PER_ROW }, (_, index) => {
     const shot = SHOTS[(index + row * 5) % SHOTS.length];
@@ -98,11 +103,13 @@ export default function Hero() {
         <p className="hero__desc">{t.hero.description}</p>
 
         <div className="hero__actions">
-          <Button variant="primary" href="#projects">
+          <Button variant="primary" href="#projects" className="hero-btn">
             {t.hero.ctaPrimary}
+            <Icon className="fa-solid fa-arrow-right hero-btn__icon" aria-hidden="true" />
           </Button>
-          <Button variant="outline" href={waLink} target="_blank" rel="noopener noreferrer">
+          <Button variant="outline" href={waLink} target="_blank" rel="noopener noreferrer" className="hero-btn">
             {t.hero.ctaSecondary}
+            <Icon className="fa-brands fa-whatsapp hero-btn__icon" aria-hidden="true" />
           </Button>
         </div>
 

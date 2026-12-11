@@ -101,7 +101,7 @@ export default function AppDownloadPanel({ project }) {
               ANDROID · APK
             </span>
             <h2 className="app-download__title" id="app-download-title">
-              {isId ? `Coba ${project.name} di perangkat Anda.` : `Try ${project.name} on your device.`}
+              {isId ? `Coba ${project.name} langsung di perangkat Anda.` : `Try ${project.name} on your own device.`}
             </h2>
             <p className="app-download__desc">{blurb}</p>
           </div>
@@ -122,7 +122,7 @@ export default function AppDownloadPanel({ project }) {
       <div className="app-download__install">
         <span className="app-download__install-title">
           <Icon className="fa-solid fa-screwdriver-wrench" aria-hidden="true" />
-          {isId ? 'Cara memasang' : 'How to install'}
+          {isId ? 'Cara memasangnya' : 'How to install it'}
         </span>
         <ol className="app-download__steps">
           {steps.map((step, index) => (

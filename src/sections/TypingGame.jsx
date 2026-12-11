@@ -1344,8 +1344,8 @@ export default function Arcade() {
       iconClass: 'fa-solid fa-keyboard',
       title: { en: 'Typing Speed Test', id: 'Tes Kecepatan Mengetik' },
       description: {
-        en: 'Test your typing speed and accuracy. Track your WPM score in real time.',
-        id: 'Uji kecepatan dan akurasi mengetikmu. Lihat skor WPM secara langsung.',
+        en: 'Measure your typing speed and accuracy, with your WPM tracked live.',
+        id: 'Ukur kecepatan dan akurasi mengetik, dengan skor WPM tampil langsung.',
       },
       tag: { en: 'Speed', id: 'Kecepatan' },
     },
@@ -1354,8 +1354,8 @@ export default function Arcade() {
       iconClass: 'fa-solid fa-brain',
       title: { en: 'Memory Match', id: 'Memory Match' },
       description: {
-        en: 'Flip cards and find all matching pairs. Train your short-term memory!',
-        id: 'Balik kartu dan temukan semua pasangan yang cocok. Latih daya ingatmu!',
+        en: 'Flip the cards and find every matching pair — a quick workout for short-term memory.',
+        id: 'Balik kartu dan temukan semua pasangan — latihan singkat untuk daya ingat.',
       },
       tag: { en: 'Memory', id: 'Memori' },
     },
@@ -1364,8 +1364,8 @@ export default function Arcade() {
       iconClass: 'fa-solid fa-cubes-stacked',
       title: { en: 'Block Escape', id: 'Teka-teki Geser Blok' },
       description: {
-        en: 'Clear a path through traffic and slide the key block to the exit. Choose a level and solve it with as few moves as you can.',
-        id: 'Buka jalan di antara blok dan geser blok kunci menuju pintu keluar. Pilih level dan pecahkan dengan langkah sesedikit mungkin.',
+        en: 'Slide the blocks, clear a path, and get the key piece to the exit in as few moves as you can.',
+        id: 'Geser blok, buka jalan, dan bawa keping kunci ke pintu keluar dengan langkah sesedikit mungkin.',
       },
       tag: { en: 'Logic', id: 'Logika' },
     },
@@ -1385,8 +1385,8 @@ export default function Arcade() {
           label="Arcade"
           title={isId ? 'Istirahat sejenak.' : 'Take a short break.'}
           subtitle={isId
-            ? 'Tiga permainan kecil yang saya bangun sendiri, tanpa pustaka game.'
-            : 'Three small games I built from scratch, no game libraries.'}
+            ? 'Tiga permainan kecil yang dibangun dari nol — tanpa pustaka game, hanya kode.'
+            : 'Three small games, built from scratch — no game libraries, just code.'}
         />
 
         <div

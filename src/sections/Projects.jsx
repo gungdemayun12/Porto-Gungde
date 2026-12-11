@@ -75,7 +75,7 @@ function ProjectCard({ project, lang, onClick, index }) {
 
         <div className="project-card__foot">
           <span className="project-card__more">
-            {lang === 'id' ? 'Lihat proyek' : 'View project'}
+            {lang === 'id' ? 'Lihat detail' : 'View details'}
             <Icon className="fa-solid fa-arrow-right" aria-hidden="true" />
           </span>
 
@@ -121,10 +121,10 @@ export default function Projects() {
           <SectionTitle
             index="01"
             label={isId ? 'Portofolio' : 'Portfolio'}
-            title={isId ? 'Proyek terpilih.' : 'Selected work.'}
+            title={isId ? 'Proyek terkini.' : 'Recent projects.'}
             subtitle={isId
-              ? 'Website, sistem web, dan aplikasi mobile yang pernah saya kerjakan dari awal hingga rilis.'
-              : 'Websites, web systems, and mobile apps I have taken from first sketch to launch.'}
+              ? 'Website, sistem web, dan aplikasi mobile — masing-masing dibangun dari awal, dari brief pertama hingga rilis.'
+              : 'Websites, web systems, and mobile apps — each built end to end, from the first brief to launch.'}
           />
         </div>
 
@@ -165,7 +165,7 @@ export default function Projects() {
         </div>
 
         <p className="project-count">
-          {filteredProjects.length} {isId ? 'proyek ditampilkan' : 'projects shown'}
+          {filteredProjects.length} {isId ? 'proyek' : 'projects'}
         </p>
       </div>
 

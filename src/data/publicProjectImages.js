@@ -37,6 +37,9 @@ const images = (slug, scenes, { mobile = slug !== 'ubud-digital-creative', prefi
     'gallery': ['Photo gallery', 'Galeri foto'],
     'about': ['About us', 'Tentang kami'],
     'best-sellers': ['Best-selling tours', 'Tur terlaris'],
+    'tours': ['Tour package catalogue and filters', 'Katalog paket tur dan filter'],
+    'ubud-nature-adventure-day-trip': ['Ubud nature & adventure day trip', 'Ubud nature & adventure day trip'],
+    'ubud-atv-ayung-river-rafting-escape': ['ATV & Ayung rafting escape', 'Escape ATV & arung jeram Ayung'],
     'full-day-tour': ['Full-day tour catalogue', 'Katalog tur sehari penuh'],
     'bali-tour-package': ['Bali tour packages', 'Paket wisata Bali'],
     'bali-activities-tour': ['Activities tour', 'Tur aktivitas'],
@@ -114,4 +117,5 @@ export const publicProjectImages = {
   'zeisa-spa-seminyak-bali': images('zeisa-spa-seminyak-bali', ['home', 'treatments', 'massage-menu', 'packages', 'gallery', 'treatment-menu', 'about', 'contact', 'mobile-spa', 'booking-inquiry']),
   'receipt-generator': images('receipt-generator', ['preview', 'branding', 'transaction', 'items', 'payment', 'print-settings']),
   'undangan-digital-sony-dan-dewi': images('undangan-digital-sony-dan-dewi', ['home', 'opened', 'mempelai', 'event', 'galeri', 'rsvp']),
+  'ubud-day-trip': images('ubud-day-trip', ['home', 'about', 'tours', 'gallery', 'contact', 'ubud-nature-adventure-day-trip', 'ubud-atv-ayung-river-rafting-escape']),
 };

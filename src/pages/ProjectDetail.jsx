@@ -173,7 +173,7 @@ export default function ProjectDetail() {
               <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white pointer-events-none">
                 <span className="px-3 py-1.5 rounded-[4px] bg-black/60 text-xs font-mono font-medium flex items-center gap-2">
                   <Maximize2 size={14} />
-                  {isId ? 'Perbesar Gambar' : 'Click to Expand'}
+                  {isId ? 'Klik untuk memperbesar' : 'Click to view full size'}
                 </span>
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function ProjectDetail() {
 
           <div className="project-detail__meta-item">
             <dt className="project-detail__meta-label">
-              {isId ? 'Kategori' : 'Category'}
+              {t.projects.category}
             </dt>
             <dd className="project-detail__meta-value">
               {categoryLabel(project.category, lang)}
@@ -207,14 +207,14 @@ export default function ProjectDetail() {
 
           <div className="project-detail__meta-item">
             <dt className="project-detail__meta-label">
-              {isId ? 'Status Akses' : 'Access'}
+              {t.projects.access}
             </dt>
             <dd className="project-detail__meta-value">
               {project.mobileApp
-                ? (isId ? 'APK Android' : 'Android APK')
+                ? (isId ? 'Aplikasi Android (APK)' : 'Android App (APK)')
                 : project.privateSystem
-                ? (isId ? 'Sistem Privat' : 'Private System')
-                : (isId ? 'Website Publik' : 'Public Web')}
+                ? t.projects.privateSystem
+                : (isId ? 'Website Publik' : 'Public Website')}
             </dd>
           </div>
         </dl>
@@ -251,7 +251,7 @@ export default function ProjectDetail() {
           </Reveal>
         )}
 
-        {/* Galeri Tangkapan Layar */}
+        {/* Galeri proyek */}
         {gallery.length > 1 && (
           <div className="mb-14">
             <div className="flex items-center justify-between mb-6">
@@ -260,10 +260,10 @@ export default function ProjectDetail() {
                   className="font-serif font-normal text-text text-2xl sm:text-3xl mb-1"
                   style={{ letterSpacing: '-0.01em' }}
                 >
-                  {t.projects.gallery || (isId ? 'Galeri Tangkapan Layar' : 'Screenshot Gallery')}
+                  {t.projects.gallery || (isId ? 'Galeri Proyek' : 'Project Gallery')}
                 </h2>
                 <p className="text-muted text-xs sm:text-sm font-mono">
-                  {isId ? `Total ${gallery.length} tangkapan layar antarmuka sistem` : `Total ${gallery.length} system interface screenshots`}
+                  {isId ? `${gallery.length} tampilan proyek` : `${gallery.length} project views`}
                 </p>
               </div>
             </div>
@@ -280,7 +280,7 @@ export default function ProjectDetail() {
                   <BrowserFrame
                     src={image}
                     project={project}
-                    alt={project.galleryCaptions?.[index]?.[lang] || `${title} screenshot ${index + 1}`}
+                    alt={project.galleryCaptions?.[index]?.[lang] || `${title} image ${index + 1}`}
                     objectFit={project.privateSystem || project.mobileApp ? 'cover' : 'contain'}
                     fallbackChar={title.charAt(0)}
                   />
@@ -304,7 +304,7 @@ export default function ProjectDetail() {
           ) : project.privateSystem ? (
             <span className="btn-square btn-square--neutral w-full sm:w-auto opacity-80 cursor-default">
               <Lock size={16} />
-              <span>{isId ? 'Sistem Internal Privat' : 'Private Internal System'}</span>
+              <span>{isId ? 'Sistem Internal · Akses Terbatas' : 'Private Internal System'}</span>
             </span>
           ) : project.liveUrl && project.liveUrl !== '#' ? (
             <a
@@ -430,7 +430,7 @@ export default function ProjectDetail() {
           >
             <img
               src={gallery[lightboxIndex]}
-              alt={`${title} screenshot full`}
+              alt={`${title} image full`}
               className="max-h-[80vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-white/10"
             />
             <div className="mt-3 px-4 py-1.5 rounded-full bg-black/60 border border-white/15 text-xs font-mono text-gold">
