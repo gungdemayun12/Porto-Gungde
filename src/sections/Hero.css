@@ -277,6 +277,12 @@
   .hero__content > *:nth-child(4) { animation-delay: 190ms; }
   .hero__content > *:nth-child(5) { animation-delay: 250ms; }
   .hero__content > *:nth-child(6) { animation-delay: 310ms; }
+
+  /* Tahan animasi masuk Hero selama tirai intro tayang supaya
+     gerakan pembukaannya tidak terbuang di balik tirai. */
+  html.intro-active .hero__content > * {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes hero-rise {

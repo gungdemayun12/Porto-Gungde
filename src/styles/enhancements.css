@@ -19,14 +19,10 @@ nav[class], header nav[class] { backdrop-filter: none; }
 .btn-square--outline.btn-square--outline { background-color: var(--color-surface); }
 .app-download.app-download { background: var(--color-surface); border-color: var(--color-border); }
 .app-download__halo,
-.app-download__grid,
-.loader-screen__aurora,
-.loader-screen__grid { display: none; }
+.app-download__grid { display: none; }
 .app-download__icon.app-download__icon { box-shadow: none; }
 .smart-image__shimmer.smart-image__shimmer { background: var(--color-surface); }
-.scroll-progress.scroll-progress,
-.loader-screen__fill.loader-screen__fill { background: #4fd19a; }
-.loader-screen__word.loader-screen__word { text-shadow: none; }
+.scroll-progress.scroll-progress { background: #4fd19a; }
 .project-video__scrim.project-video__scrim { background: rgb(0 0 0 / 35%); }
 .project-video__meta.project-video__meta {
   background: #111815;
@@ -464,92 +460,137 @@ nav[class], header nav[class] { backdrop-filter: none; }
 }
 
 /* ---------------------------------------------------------
-   LOADING SCREEN
+   INTRO CURTAIN
+   Tirai intro singkat pada muat pertama: dua panel membuka
+   sementara nama naik ke fokus di atas garis progres tipis.
+   Hanya token tema, tanpa glow atau gradien.
    --------------------------------------------------------- */
-.loader-screen {
+.intro-loader {
   position: fixed;
   inset: 0;
   z-index: 99999;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #070b09;
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
-.loader-screen__aurora {
+.intro-loader__panel {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(90vw, 780px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -58%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(79, 209, 154, 0.16) 0%, rgba(15, 107, 74, 0.06) 42%, transparent 68%);
-  filter: blur(8px);
-  pointer-events: none;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background: var(--color-surface);
+  will-change: transform;
 }
 
-.loader-screen__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(79, 209, 154, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79, 209, 154, 0.055) 1px, transparent 1px);
-  background-size: 54px 54px;
-  -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(70% 60% at 50% 45%, #000 0%, transparent 78%);
-  pointer-events: none;
+.intro-loader__panel--top {
+  top: 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.loader-screen__content {
+.intro-loader__panel--bottom {
+  bottom: 0;
+}
+
+.intro-loader__content {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.15rem;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.85rem, 2.2vh, 1.4rem);
   padding: 1.5rem;
   text-align: center;
 }
 
-.loader-screen__eyebrow {
+.intro-loader__eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  color: rgba(201, 247, 221, 0.5);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
-.loader-screen__word {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 7vw, 3rem);
-  font-weight: 600;
-  line-height: 1;
-  color: #c9f7dd;
-  text-shadow: 0 0 34px rgba(79, 209, 154, 0.28);
+/* Panggung balok 3D: diberi ruang vertikal agar proyeksi isometriknya tidak
+   terjepit konten di atas dan di bawahnya. */
+.intro-loader__mark {
+  display: grid;
+  place-items: center;
+  padding: clamp(0.5rem, 1.6vh, 1.1rem) 0;
 }
 
-.loader-screen__track {
-  position: relative;
-  width: clamp(170px, 34vw, 260px);
-  height: 2px;
+.intro-loader__name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5.5vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.intro-loader__role {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-text);
+}
+
+/* Kunci scroll selama tirai tayang. */
+html.intro-active {
   overflow: hidden;
-  background: rgba(79, 209, 154, 0.14);
 }
 
-.loader-screen__fill {
-  position: absolute;
-  inset: 0;
-  transform-origin: 0 50%;
-  background: linear-gradient(90deg, #1e8a5e, #4fd19a, #c9f7dd);
+/* ---------------------------------------------------------
+   THEME REVEAL
+   Tema baru terungkap sebagai lingkaran yang melebar dari titik
+   tombol (dianimasikan di themeReveal.js). Snapshot tema lama
+   mengembang tipis dan meredup di belakangnya, memberi kesan
+   kedalaman; tidak ada cross-fade bawaan supaya tepinya bersih.
+   --------------------------------------------------------- */
+::view-transition-group(root) {
+  animation: none;
 }
 
-.loader-screen__sub {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  color: rgba(201, 247, 221, 0.42);
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+::view-transition-old(root) {
+  animation: theme-reveal-old 620ms var(--ease-luxury) both;
+}
+
+@keyframes theme-reveal-old {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.05);
+    opacity: 0.82;
+  }
+}
+
+/* Fallback tanpa View Transitions: warna seluruh halaman meluruh singkat,
+   ditempel sesaat oleh useTheme lewat kelas ini. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 380ms var(--ease-luxury),
+    border-color 380ms var(--ease-luxury),
+    color 380ms var(--ease-luxury) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -562,6 +603,10 @@ nav[class], header nav[class] { backdrop-filter: none; }
   .btn-square::after,
   .btn-square__arrow {
     transition: none;
+  }
+
+  .intro-loader {
+    display: none;
   }
 }
 
@@ -577,6 +622,32 @@ nav[class], header nav[class] { backdrop-filter: none; }
 
 .route-fallback {
   min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+
+.route-fallback__mark {
+  width: 32px;
+  height: 32px;
+  opacity: 0.4;
+  animation: route-fallback-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes route-fallback-pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-fallback__mark {
+    animation: none;
+    opacity: 0.4;
+  }
 }
 
 /* ---------------------------------------------------------

@@ -5,6 +5,7 @@
  */
 import { useState, useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { motion, useScroll, useSpring } from 'motion/react';
 import ThemeToggle from '../ui/ThemeToggle';
 import LangToggle from '../ui/LangToggle';
 import Icon from '../ui/Icon';
@@ -38,6 +39,10 @@ export default function Navbar() {
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Garis progres tipis di dasar header, mengikuti posisi scroll halaman.
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -169,6 +174,12 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+
+        <motion.span
+          className="site-progress"
+          style={{ scaleX: progress }}
+          aria-hidden="true"
+        />
       </header>
 
       <MobileMenu

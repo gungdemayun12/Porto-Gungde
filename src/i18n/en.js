@@ -20,7 +20,7 @@ const en = {
     name: 'Gungde Mayun',
     roleLead: 'Web Developer',
     roleEmphasis: 'Digital Marketer',
-    description: 'I build fast, well-structured websites for businesses across Bali — then run the SEO and marketing that help the right people find them.',
+    description: 'I build fast, well-structured websites for businesses across Bali, then run the SEO and marketing that help the right people find them.',
     ctaPrimary: 'See selected work',
     ctaSecondary: 'Message on WhatsApp',
     location: 'Batubulan, Bali · UTC+8',
@@ -41,7 +41,7 @@ const en = {
   about: {
     sectionTitle: 'About',
     sectionSubtitle: 'Profile & how I work',
-    bio: 'I am a web developer based in Bali, building modern, fast, and responsive websites — backed by a clear digital marketing strategy.',
+    bio: 'I am a web developer based in Bali, building modern, fast, and responsive websites, backed by a clear digital marketing strategy.',
     bioExtra: 'Every project runs transparently: we scope it together, shape the design, then tune performance and SEO before launch.',
     location: 'Batubulan, Bali',
     localTime: 'Central Indonesia Time (WITA)',
@@ -73,7 +73,7 @@ const en = {
   // Projects
   projects: {
     sectionTitle: 'Recent projects',
-    sectionSubtitle: 'Websites, web systems, and mobile apps — each built end to end, from the first brief to launch.',
+    sectionSubtitle: 'Websites, web systems, and mobile apps, each built end to end from the first brief to launch.',
     viewProject: 'View Details',
     visitSite: 'Visit Site',
     viewCode: 'View Code',
@@ -111,18 +111,18 @@ const en = {
   // Services
   services: {
     sectionTitle: 'Services',
-    sectionSubtitle: 'Website development and digital marketing, handled as one job — so each side actually supports the other.',
+    sectionSubtitle: 'Website development and digital marketing, handled as one job, so each side actually supports the other.',
   },
 
   // Process
   process: {
     label: 'WORKFLOW',
     sectionTitle: 'How I work',
-    sectionSubtitle: 'Four clear steps, no guesswork — so you always know what happens next.',
+    sectionSubtitle: 'Four clear steps without guesswork, so you always know what happens next.',
     steps: [
       {
         title: 'Discovery',
-        description: 'Goals, audience, and scope — agreed before any code is written.',
+        description: 'Goals, audience, and scope agreed before any code is written.',
       },
       {
         title: 'Design & structure',
@@ -154,7 +154,7 @@ const en = {
   // Contact
   contact: {
     sectionTitle: 'Contact',
-    sectionSubtitle: 'Send a short brief and I will reply within one business day — usually the same day.',
+    sectionSubtitle: 'Send a short brief and I will reply within one business day, usually the same day.',
     formName: 'Full Name',
     formEmail: 'Email Address',
     formProjectType: 'Project Type',
@@ -188,7 +188,7 @@ const en = {
 
   // Footer
   footer: {
-    tagline: 'Web development and digital marketing, handled end to end — with the outcome in mind.',
+    tagline: 'Web development and digital marketing, handled end to end, with the outcome in mind.',
     rights: 'All rights reserved.',
     backToTop: 'Back to top',
   },

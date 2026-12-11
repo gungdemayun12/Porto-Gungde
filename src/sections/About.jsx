@@ -15,16 +15,29 @@ const STAT_ITEMS = [
   { value: `${projectCounts.mobile}`, label: { en: 'Android apps', id: 'Aplikasi Android' } },
 ];
 
+// Ikon per bahasa/teknologi. Brand resmi dipakai bila tersedia (lewat Icon),
+// sisanya memakai ikon bermakna yang setara: MySQL = basis data, SEO = kaca
+// pembesar, Tailwind = ikon CSS3 yang telah dipetakan di Icon.jsx.
 const SKILLS = [
-  'React',
-  'JavaScript',
-  'Laravel',
-  'PHP',
-  'MySQL',
-  'WordPress',
-  'Tailwind',
-  'SEO',
+  { name: 'React', icon: 'fa-brands fa-react' },
+  { name: 'JavaScript', icon: 'fa-brands fa-js' },
+  { name: 'Laravel', icon: 'fa-brands fa-laravel' },
+  { name: 'PHP', icon: 'fa-brands fa-php' },
+  { name: 'MySQL', icon: 'fa-solid fa-database' },
+  { name: 'WordPress', icon: 'fa-brands fa-wordpress' },
+  { name: 'Tailwind', icon: 'fa-brands fa-css3-alt' },
+  { name: 'SEO', icon: 'fa-solid fa-magnifying-glass' },
 ];
+
+// Ikon untuk tag di kartu layanan, memakai peta yang sama seperti SKILLS.
+const TAG_ICONS = {
+  React: 'fa-brands fa-react',
+  Laravel: 'fa-brands fa-laravel',
+  MySQL: 'fa-solid fa-database',
+  SEO: 'fa-solid fa-magnifying-glass',
+  'Google Ads': 'fa-brands fa-google',
+  Analytics: 'fa-solid fa-chart-line',
+};
 
 export default function About() {
   const { lang } = useLang();
@@ -116,7 +129,12 @@ export default function About() {
                     <p className="about-service__body">{service.body}</p>
                     <ul className="about-service__tags">
                       {service.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
+                        <li key={tag}>
+                          {TAG_ICONS[tag] && (
+                            <Icon className={`${TAG_ICONS[tag]} about-chip__icon`} />
+                          )}
+                          <span>{tag}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -126,7 +144,10 @@ export default function About() {
 
             <ul className="about-skills" aria-label={isId ? 'Keahlian' : 'Skills'}>
               {SKILLS.map((skill) => (
-                <li key={skill}>{skill}</li>
+                <li key={skill.name}>
+                  <Icon className={`${skill.icon} about-chip__icon`} />
+                  <span>{skill.name}</span>
+                </li>
               ))}
             </ul>
 

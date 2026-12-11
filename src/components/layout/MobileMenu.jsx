@@ -133,31 +133,16 @@ export default function MobileMenu({
                     <motion.li
                       key={id}
                       variants={prefersReduced ? undefined : itemVariants}
-                      className="border-b border-border last:border-b-0"
+                      className="menu-item"
                     >
                       <button
                         type="button"
                         onClick={() => handleNavClick(id)}
-                        className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
+                        className={`menu-item__btn ${isActive ? 'is-active' : ''}`}
                       >
-                        <span className="flex items-baseline gap-4">
-                          <span className="font-mono text-[0.625rem] text-muted">
-                            {String(index + 1).padStart(2, '0')}
-                          </span>
-                          <span
-                            className={`font-serif text-[2rem] leading-none transition-colors ${
-                              isActive ? 'text-gold-text' : 'text-text group-hover:text-gold-text'
-                            }`}
-                          >
-                            {navLabels[id]}
-                          </span>
-                        </span>
-                        <Icon
-                          className={`fa-solid fa-arrow-up-right text-[0.65rem] transition-opacity ${
-                            isActive ? 'text-gold opacity-100' : 'text-muted opacity-0 group-hover:opacity-100'
-                          }`}
-                          aria-hidden="true"
-                        />
+                        <span className="menu-item__num">{String(index + 1).padStart(2, '0')}</span>
+                        <span className="menu-item__label">{navLabels[id]}</span>
+                        <Icon className="fa-solid fa-arrow-up-right menu-item__arrow" aria-hidden="true" />
                       </button>
                     </motion.li>
                   );

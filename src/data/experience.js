@@ -17,8 +17,8 @@ export const experienceData = [
     company: { en: 'Independent', id: 'Mandiri' },
     location: 'Bali, Indonesia',
     description: {
-      en: 'Working independently with businesses across Bali — tour operators, spas, creative studios, and event services. I build what each one needs: booking systems, online ordering, management dashboards, and company profiles, kept light on mobile and structured to be found on Google.',
-      id: 'Bekerja secara mandiri bersama pelaku usaha di Bali — operator tour, spa, studio kreatif, dan layanan acara. Saya membangun sesuai kebutuhan masing-masing: sistem pemesanan, pemesanan online, dashboard pengelolaan, hingga company profile, semuanya ringan di ponsel dan tersusun agar mudah ditemukan di Google.',
+      en: 'Working independently with businesses across Bali: tour operators, spas, creative studios, and event services. I build what each one needs, from booking systems, online ordering, and management dashboards to company profiles, kept light on mobile and structured to be found on Google.',
+      id: 'Bekerja secara mandiri bersama pelaku usaha di Bali: operator tour, spa, studio kreatif, dan layanan acara. Saya membangun sesuai kebutuhan masing-masing, mulai dari sistem pemesanan, pemesanan online, dan dashboard pengelolaan hingga company profile, semuanya ringan di ponsel dan tersusun agar mudah ditemukan di Google.',
     },
   },
   {

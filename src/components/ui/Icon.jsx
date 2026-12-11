@@ -6,11 +6,11 @@ import {
   Globe, GraduationCap, Hand, Images, Info, KeyRound, Keyboard, Layers,
   ListChecks, LockKeyhole, Mail, MailOpen, MapPin, Megaphone, MessageCircle,
   Moon, PanelsTopLeft, Play, Quote, RotateCcw, RotateCw, Search, Send,
-  ShieldCheck, Shuffle, Smartphone, Star, Sun, Trophy, User, Video, Weight,
-  Workflow, Wrench, X, Zap, House,
+  ShieldCheck, Shuffle, Smartphone, Star, Sun, TrendingUp, Trophy, User, Video,
+  Weight, Workflow, Wrench, X, Zap, House,
 } from 'lucide-react';
 import {
-  FaAndroid, FaGithub, FaInstagram, FaJs, FaLaravel, FaLinkedin,
+  FaAndroid, FaGithub, FaGoogle, FaInstagram, FaJs, FaLaravel, FaLinkedin,
   FaPhp, FaReact, FaWhatsapp, FaWordpress,
 } from 'react-icons/fa6';
 import { SiTailwindcss } from 'react-icons/si';
@@ -39,10 +39,11 @@ const icons = {
   'key': KeyRound, 'keyboard': Keyboard, 'brain': Brain, 'cubes-stacked': Blocks,
   'file-lines': FileText, 'play': Play, 'video': Video, 'shield-halved': ShieldCheck,
   'bolt': Zap, 'sun': Sun, 'moon': Moon, 'house': House,
+  'chart-line': TrendingUp,
 };
 const brands = {
-  android: FaAndroid, github: FaGithub, instagram: FaInstagram, js: FaJs,
-  laravel: FaLaravel, linkedin: FaLinkedin, php: FaPhp, react: FaReact,
+  android: FaAndroid, github: FaGithub, google: FaGoogle, instagram: FaInstagram,
+  js: FaJs, laravel: FaLaravel, linkedin: FaLinkedin, php: FaPhp, react: FaReact,
   whatsapp: FaWhatsapp, wordpress: FaWordpress, 'css3-alt': SiTailwindcss,
 };
 

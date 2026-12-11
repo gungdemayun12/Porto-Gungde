@@ -1,7 +1,13 @@
 /**
- * Experience: two quiet timelines for work and education.
- * Plain column labels, hairline rail, no icon boxes.
+ * Experience: dua timeline terpisah — pengalaman kerja dan pendidikan.
+ *
+ * Tiap blok punya relnya sendiri yang mengisi mengikuti scroll, jadi kerja
+ * dan pendidikan tidak lagi berbagi satu garis. Di layar lebar keduanya
+ * berdampingan; di layar sempit menumpuk. Dipercepat tanpa animasi saat
+ * prefers-reduced-motion.
  */
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
@@ -25,32 +31,52 @@ const EDUCATION = [
   },
 ];
 
-function TimelineEntry({ year, title, meta, body, location, last = false }) {
-  return (
-    <li className={`xp-entry ${last ? 'is-last' : ''}`}>
-      <span className="xp-entry__dot" aria-hidden="true" />
-      <span className="xp-entry__year">{year}</span>
-      <h3 className="xp-entry__title">{title}</h3>
-      <p className="xp-entry__meta">{meta}</p>
-      <p className="xp-entry__body">{body}</p>
-      {location && (
-        <p className="xp-entry__location">
-          <Icon className="fa-solid fa-location-dot" aria-hidden="true" />
-          {location}
-        </p>
-      )}
-    </li>
-  );
-}
+/** Satu rel: label di atas, garis yang terisi seiring scroll, kartu di kanannya. */
+function TimelineTrack({ label, icon, entries, listRef, trackKey }) {
+  const reduceMotion = useReducedMotion();
+  const bodyRef = useRef(null);
 
-function Column({ label, children }) {
+  const { scrollYProgress } = useScroll({
+    target: bodyRef,
+    offset: ['start 72%', 'end 62%'],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 130, damping: 30, mass: 0.4 });
+
   return (
-    <div>
-      <div className="xp-col-head">
+    <div className="xp-track">
+      <p className="xp-track__label">
+        <Icon className={`${icon} xp-track__label-icon`} aria-hidden="true" />
         <span>{label}</span>
-        <span className="xp-col-head__rule" aria-hidden="true" />
+      </p>
+
+      <div className="xp-track__body" ref={bodyRef}>
+        <span className="xp-track__rail" aria-hidden="true">
+          <motion.span
+            className="xp-track__rail-fill"
+            style={reduceMotion ? { scaleY: 1 } : { scaleY: progress }}
+          />
+        </span>
+
+        <ol ref={listRef} className="xp-track__list sr-stagger">
+          {entries.map((entry, i) => (
+            <li key={`${trackKey}-${i}`} className="xp-card">
+              <span className="xp-card__node" aria-hidden="true" />
+              <article className="xp-card__inner">
+                <span className="xp-card__year">{entry.year}</span>
+                <h3 className="xp-card__title">{entry.title}</h3>
+                <p className="xp-card__meta">{entry.meta}</p>
+                <p className="xp-card__body">{entry.body}</p>
+                {entry.location && (
+                  <p className="xp-card__location">
+                    <Icon className="fa-solid fa-location-dot" aria-hidden="true" />
+                    {entry.location}
+                  </p>
+                )}
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ul className="xp-list">{children}</ul>
     </div>
   );
 }
@@ -58,53 +84,57 @@ function Column({ label, children }) {
 export default function Experience() {
   const { lang } = useLang();
   const isId = lang === 'id';
-  const workRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
-  const eduRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
+
+  const workListRef = useScrollReveal({ rootMargin: '0px 0px -60px 0px' });
+  const eduListRef = useScrollReveal({ rootMargin: '0px 0px -60px 0px' });
+
+  const workEntries = experienceData.map((item) => ({
+    year: isId ? item.yearId : item.year,
+    title: item.role[lang] || item.role.en,
+    meta: item.company[lang] || item.company.en,
+    body: item.description[lang] || item.description.en,
+    location: item.location,
+  }));
+
+  const eduEntries = EDUCATION.map((item) => ({
+    year: isId ? item.yearId : item.year,
+    title: item.institution[lang] || item.institution.en,
+    meta: item.field[lang] || item.field.en,
+    body: item.description[lang] || item.description.en,
+    location: item.location,
+  }));
 
   return (
-    <section id="experience" className="section-padding" aria-label="Experience">
+    <section
+      id="experience"
+      className="section-padding"
+      aria-label={isId ? 'Pengalaman & pendidikan' : 'Experience & education'}
+    >
       <div className="container-main">
         <SectionTitle
           index="04"
           label={isId ? 'Latar belakang' : 'Background'}
           title={isId ? 'Pengalaman & pendidikan.' : 'Experience & education.'}
           subtitle={isId
-            ? 'Pengalaman langsung sebagai web developer dan digital marketer, berjalan seiring studi formal di bidang teknologi informasi.'
+            ? 'Pengalaman langsung sebagai web developer dan digital marketer, berdampingan dengan studi formal di bidang teknologi informasi.'
             : 'Hands-on work as a web developer and digital marketer, alongside formal study in information technology.'}
         />
 
         <div className="xp-grid">
-          <div ref={workRef} className="sr-fade-up">
-            <Column label={isId ? 'Pengalaman kerja' : 'Work experience'}>
-              {experienceData.map((item, i) => (
-                <TimelineEntry
-                  key={`${item.year}-${i}`}
-                  year={isId ? item.yearId : item.year}
-                  title={item.role[lang] || item.role.en}
-                  meta={item.company[lang] || item.company.en}
-                  body={item.description[lang] || item.description.en}
-                  location={item.location}
-                  last={i === experienceData.length - 1}
-                />
-              ))}
-            </Column>
-          </div>
-
-          <div ref={eduRef} className="sr-fade-up">
-            <Column label={isId ? 'Pendidikan' : 'Education'}>
-              {EDUCATION.map((item, i) => (
-                <TimelineEntry
-                  key={i}
-                  year={isId ? item.yearId : item.year}
-                  title={item.institution[lang] || item.institution.en}
-                  meta={item.field[lang] || item.field.en}
-                  body={item.description[lang] || item.description.en}
-                  location={item.location}
-                  last={i === EDUCATION.length - 1}
-                />
-              ))}
-            </Column>
-          </div>
+          <TimelineTrack
+            trackKey="work"
+            label={isId ? 'Pengalaman kerja' : 'Work experience'}
+            icon="fa-solid fa-briefcase"
+            entries={workEntries}
+            listRef={workListRef}
+          />
+          <TimelineTrack
+            trackKey="education"
+            label={isId ? 'Pendidikan' : 'Education'}
+            icon="fa-solid fa-graduation-cap"
+            entries={eduEntries}
+            listRef={eduListRef}
+          />
         </div>
       </div>
     </section>

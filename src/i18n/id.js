@@ -20,7 +20,7 @@ const id = {
     name: 'Gungde Mayun',
     roleLead: 'Web Developer',
     roleEmphasis: 'Digital Marketer',
-    description: 'Saya membangun website yang cepat dan tertata untuk bisnis di Bali — lalu mengurus SEO dan pemasaran agar orang yang tepat menemukannya.',
+    description: 'Saya membangun website yang cepat dan tertata untuk bisnis di Bali, lalu mengurus SEO dan pemasaran agar orang yang tepat menemukannya.',
     ctaPrimary: 'Lihat karya pilihan',
     ctaSecondary: 'Pesan via WhatsApp',
     location: 'Batubulan, Bali · UTC+8',
@@ -41,7 +41,7 @@ const id = {
   about: {
     sectionTitle: 'Tentang',
     sectionSubtitle: 'Profil & cara kerja',
-    bio: 'Saya web developer yang berbasis di Bali, membangun website modern, cepat, dan responsif — didukung strategi pemasaran digital yang jelas.',
+    bio: 'Saya web developer yang berbasis di Bali, membangun website modern, cepat, dan responsif, didukung strategi pemasaran digital yang jelas.',
     bioExtra: 'Setiap proyek berjalan transparan: kita tentukan ruang lingkup bersama, menyusun desain, lalu merapikan performa dan SEO menjelang rilis.',
     location: 'Batubulan, Bali',
     localTime: 'Waktu Indonesia Tengah (WITA)',
@@ -73,7 +73,7 @@ const id = {
   // Projects
   projects: {
     sectionTitle: 'Proyek terkini',
-    sectionSubtitle: 'Website, sistem web, dan aplikasi mobile — dibangun dari awal, dari brief pertama hingga rilis.',
+    sectionSubtitle: 'Website, sistem web, dan aplikasi mobile, dibangun dari awal sejak brief pertama hingga rilis.',
     viewProject: 'Lihat Detail',
     visitSite: 'Kunjungi Situs',
     viewCode: 'Lihat Kode',
@@ -111,18 +111,18 @@ const id = {
   // Services
   services: {
     sectionTitle: 'Layanan',
-    sectionSubtitle: 'Pengembangan website dan pemasaran digital, dikerjakan sebagai satu kesatuan — agar keduanya saling mendukung.',
+    sectionSubtitle: 'Pengembangan website dan pemasaran digital, dikerjakan sebagai satu kesatuan, agar keduanya saling mendukung.',
   },
 
   // Process
   process: {
     label: 'ALUR KERJA',
     sectionTitle: 'Cara saya bekerja',
-    sectionSubtitle: 'Empat tahap yang jelas, tanpa menebak-nebak — Anda selalu tahu apa berikutnya.',
+    sectionSubtitle: 'Empat tahap yang jelas tanpa menebak-nebak, Anda selalu tahu apa berikutnya.',
     steps: [
       {
         title: 'Penjajakan',
-        description: 'Tujuan, audiens, dan ruang lingkup — disepakati sebelum menulis kode.',
+        description: 'Tujuan, audiens, dan ruang lingkup disepakati sebelum menulis kode.',
       },
       {
         title: 'Desain & struktur',
@@ -154,7 +154,7 @@ const id = {
   // Contact
   contact: {
     sectionTitle: 'Kontak',
-    sectionSubtitle: 'Kirim brief singkat dan saya balas dalam satu hari kerja — biasanya di hari yang sama.',
+    sectionSubtitle: 'Kirim brief singkat dan saya balas dalam satu hari kerja, biasanya di hari yang sama.',
     formName: 'Nama Lengkap',
     formEmail: 'Alamat Email',
     formProjectType: 'Jenis Proyek',
@@ -188,7 +188,7 @@ const id = {
 
   // Footer
   footer: {
-    tagline: 'Pengembangan website dan pemasaran digital, dikerjakan menyeluruh — dengan hasil sebagai acuan.',
+    tagline: 'Pengembangan website dan pemasaran digital, dikerjakan menyeluruh, dengan hasil sebagai acuan.',
     rights: 'Hak cipta dilindungi undang-undang.',
     backToTop: 'Kembali ke atas',
   },

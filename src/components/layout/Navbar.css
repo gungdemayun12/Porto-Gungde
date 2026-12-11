@@ -1,5 +1,5 @@
 /* =========================================================
-   NAVBAR â€” one quiet hairline bar. No floating pill, no glass.
+   NAVBAR: one quiet hairline bar. No floating pill, no glass.
    ========================================================= */
 
 .site-header {
@@ -26,6 +26,23 @@
 
 .site-header.is-scrolled .site-bar {
   height: 62px;
+}
+
+/* Garis progres scroll: hanya tampil setelah halaman digulir sedikit. */
+.site-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  transform-origin: 0 50%;
+  background: var(--color-gold);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-luxury);
+}
+
+.site-header.is-scrolled .site-progress {
+  opacity: 1;
 }
 
 /* ---------- Brand ---------- */
@@ -108,6 +125,25 @@
 
 .nav-link.is-active .nav-link__icon {
   color: var(--color-gold-text);
+}
+
+/* Indikator tab tipis di bawah link aktif / saat disorot. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-luxury);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
 }
 
 /* ---------- Right side ---------- */
@@ -257,6 +293,81 @@
   }
 }
 
+/* ---------- Drawer navigation (MobileMenu) ---------- */
+.menu-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-item:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.menu-item__btn {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 60px;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.95rem 0.25rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-item__num {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  transition: color 240ms var(--ease-luxury);
+}
+
+.menu-item__label {
+  flex: 1;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 7vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-text);
+  transition: color 240ms var(--ease-luxury), transform 320ms var(--ease-luxury);
+}
+
+.menu-item__arrow {
+  flex: none;
+  align-self: center;
+  font-size: 0.72rem;
+  color: var(--color-gold);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 240ms var(--ease-luxury), transform 320ms var(--ease-luxury);
+}
+
+.menu-item__btn:hover .menu-item__num,
+.menu-item__btn.is-active .menu-item__num {
+  color: var(--color-gold-text);
+}
+
+.menu-item__btn:hover .menu-item__label,
+.menu-item__btn.is-active .menu-item__label {
+  color: var(--color-gold-text);
+  transform: translateX(3px);
+}
+
+.menu-item__btn:hover .menu-item__arrow,
+.menu-item__btn.is-active .menu-item__arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.menu-item__btn:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
 /* ---------- Focus ---------- */
 .nav-link:focus-visible,
 .chrome-button:focus-visible,
@@ -271,6 +382,7 @@
 @media (prefers-reduced-motion: reduce) {
   .site-header,
   .site-bar,
+  .site-progress,
   .brand-word,
   .nav-link,
   .nav-link::after,
@@ -279,7 +391,10 @@
   .nav-contact,
   .nav-contact__icon,
   .menu-btn,
-  .menu-btn__line {
+  .menu-btn__line,
+  .menu-item__num,
+  .menu-item__label,
+  .menu-item__arrow {
     transition: none !important;
   }
 }

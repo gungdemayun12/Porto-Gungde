@@ -3,7 +3,7 @@
  * Tema awal gelap; pilihan manual pengguna disimpan di localStorage.
  */
 import { useState, useCallback } from 'react';
-import { startThemeGlitch, canGlitchTheme } from '../lib/themeGlitch';
+import { startThemeReveal, canRevealTheme } from '../lib/themeReveal';
 
 let themeTransitionTimer = null;
 
@@ -39,8 +39,8 @@ export function useTheme() {
       localStorage.setItem('theme', newTheme);
     };
 
-    if (canGlitchTheme()) {
-      startThemeGlitch(commit);
+    if (canRevealTheme()) {
+      startThemeReveal(commit);
     } else {
       enableThemeTransition();
       commit();

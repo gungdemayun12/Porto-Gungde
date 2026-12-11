@@ -102,10 +102,11 @@ export default function ProjectDetail() {
       <div className="container-main">
         {/* Tombol kembali */}
         <button
+          type="button"
           onClick={() => navigate('/#projects')}
-          className="inline-flex items-center gap-2 text-muted hover:text-gold-text transition-colors mb-8 cursor-pointer group"
+          className="project-detail__back"
         >
-          <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
+          <ArrowLeft size={18} className="project-detail__back-icon" />
           <span>{t.projects.backToProjects}</span>
         </button>
 
@@ -150,8 +151,9 @@ export default function ProjectDetail() {
 
         {/* Hero preview (app mockup, video, or image) */}
         <div
-          className={`relative ${project.mobileApp ? 'aspect-[16/10] sm:aspect-[16/9]' : 'aspect-video'} rounded-2xl overflow-hidden border border-border mb-8 sm:mb-10 shadow-sm group`}
-          style={{ background: 'var(--color-surface)' }}
+          className={`project-detail__hero group relative ${
+            project.mobileApp ? 'aspect-[16/10] sm:aspect-[16/9]' : 'aspect-video'
+          } overflow-hidden border border-border mb-8 sm:mb-10`}
         >
           {project.mobileApp ? (
             <MobileAppPreview variant="hero" theme={project.appTheme} appName={project.name} icon={project.icon} />
@@ -431,9 +433,9 @@ export default function ProjectDetail() {
             <img
               src={gallery[lightboxIndex]}
               alt={`${title} image full`}
-              className="max-h-[80vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-white/10"
+              className="max-h-[80vh] w-auto max-w-full object-contain rounded-[6px] shadow-2xl border border-white/10"
             />
-            <div className="mt-3 px-4 py-1.5 rounded-full bg-black/60 border border-white/15 text-xs font-mono text-gold">
+            <div className="mt-3 px-4 py-1.5 rounded-[3px] bg-black/60 border border-white/15 text-xs font-mono text-gold">
               {String(lightboxIndex + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')} · {project.galleryCaptions?.[lightboxIndex]?.[lang] || title}
             </div>
           </div>

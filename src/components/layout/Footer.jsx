@@ -1,12 +1,23 @@
+/**
+ * Footer: penutup editorial yang tenang.
+ * Blok identitas + tagline, kolom navigasi, kolom kontak, dan bilah hak cipta.
+ */
 import Icon from '../ui/Icon';
 import { useLang } from '../../hooks/useLang';
+import { CONTACT, whatsappLink } from '../../data/contact';
 
 const NAV_LINKS = [
-  { id: 'about', en: 'About', id_: 'Tentang' },
-  { id: 'projects', en: 'Projects', id_: 'Proyek' },
-  { id: 'arcade', en: 'Arcade', id_: 'Arcade' },
-  { id: 'experience', en: 'Experience', id_: 'Pengalaman' },
-  { id: 'contact', en: 'Contact', id_: 'Kontak' },
+  { id: 'about', labelKey: 'about' },
+  { id: 'projects', labelKey: 'projects' },
+  { id: 'arcade', label: null },
+  { id: 'experience', labelKey: 'experience' },
+  { id: 'contact', labelKey: 'contact' },
+];
+
+const SOCIALS = [
+  { href: CONTACT.github, label: 'GitHub', icon: 'fa-brands fa-github' },
+  { href: CONTACT.linkedin, label: 'LinkedIn', icon: 'fa-brands fa-linkedin' },
+  { href: CONTACT.instagram, label: 'Instagram', icon: 'fa-brands fa-instagram' },
 ];
 
 export default function Footer() {
@@ -14,28 +25,87 @@ export default function Footer() {
   const isId = lang === 'id';
 
   return (
-    <footer style={{ background: 'var(--color-bg)', borderTop: '1px solid var(--color-border)' }}>
-      <div className="container-main py-8">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <a href="/#hero" className="inline-flex items-center gap-3 min-h-11 self-start" aria-label={isId ? 'Gungdev, kembali ke atas' : 'Gungdev, back to top'}>
-            <img src="/favicon.svg" alt="" width="32" height="32" className="h-8 w-8" />
-            <span className="font-bold text-text text-[0.95rem]">gungdev</span>
-          </a>
-          <nav aria-label={isId ? 'Navigasi footer' : 'Footer navigation'}>
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {NAV_LINKS.map(({ id, en, id_ }) => (
-                <li key={id}>
-                  <a href={`/#${id}`} className="inline-flex items-center min-h-11 text-sm text-muted hover:text-text transition-colors">
-                    {isId ? id_ : en}
+    <footer className="site-footer">
+      <div className="container-main">
+        <div className="site-footer__top">
+          <div className="site-footer__brand">
+            <a
+              href="/#hero"
+              className="brand-link"
+              aria-label={isId ? 'Gungdev, kembali ke atas' : 'Gungdev, back to top'}
+            >
+              <img src="/favicon.svg" width="30" height="30" alt="" className="brand-logo" />
+              <span className="brand-word">gungdev</span>
+            </a>
+            <p className="site-footer__tagline">{t.footer.tagline}</p>
+            <p className="site-footer__meta">
+              <Icon className="fa-solid fa-location-dot" aria-hidden="true" />
+              {t.hero.location}
+            </p>
+          </div>
+
+          <div className="site-footer__cols">
+            <nav className="site-footer__col" aria-label={isId ? 'Navigasi' : 'Navigation'}>
+              <p className="site-footer__col-title">{isId ? 'Navigasi' : 'Navigation'}</p>
+              <ul className="site-footer__list">
+                {NAV_LINKS.map(({ id, labelKey }) => (
+                  <li key={id}>
+                    <a href={`/#${id}`} className="site-footer__link">
+                      {labelKey ? t.nav[labelKey] : 'Arcade'}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="site-footer__col">
+              <p className="site-footer__col-title">{isId ? 'Kontak' : 'Contact'}</p>
+              <ul className="site-footer__list">
+                <li>
+                  <a href={`mailto:${CONTACT.email}`} className="site-footer__link">
+                    {CONTACT.email}
                   </a>
                 </li>
-              ))}
-            </ul>
-          </nav>
+                <li>
+                  <a
+                    href={whatsappLink(
+                      isId
+                        ? 'Halo Gungde, saya ingin mendiskusikan sebuah proyek.'
+                        : 'Hi Gungde, I would like to discuss a project.'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="site-footer__link"
+                  >
+                    {CONTACT.whatsappDisplay}
+                  </a>
+                </li>
+              </ul>
+
+              <ul className="site-footer__socials">
+                {SOCIALS.map(({ href, label, icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="site-footer__social"
+                    >
+                      <Icon className={icon} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-        <div className="mt-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderTop: '1px solid var(--color-border)' }}>
-          <p className="text-xs text-muted">© {new Date().getFullYear()} Gungde Mayun. {t.footer.rights}</p>
-          <a href="/#hero" className="inline-flex items-center gap-2 min-h-11 text-xs text-muted hover:text-text transition-colors self-start">
+
+        <div className="site-footer__bottom">
+          <p className="site-footer__copyright">
+            © {new Date().getFullYear()} Gungde Mayun. {t.footer.rights}
+          </p>
+          <a href="/#hero" className="site-footer__top-link">
             {t.footer.backToTop}
             <Icon className="fa-solid fa-arrow-up" aria-hidden="true" />
           </a>
