@@ -853,37 +853,65 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
 }
 
+/* Garis label: potongan aksen emas di awal, lalu memudar ke warna border. */
 .xp-track__label::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--color-border);
+  background: linear-gradient(
+    90deg,
+    var(--color-gold) 0,
+    var(--color-gold) 26px,
+    var(--color-border) 26px
+  );
 }
 
 .xp-track__label-icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
   color: var(--color-gold-text);
-  font-size: 0.8125rem;
 }
 
 .xp-track__body {
   position: relative;
 }
 
+/* Rel tipis. overflow dibuka agar titik indikator boleh sedikit memancar. */
 .xp-track__rail {
   position: absolute;
   top: 0.5rem;
   bottom: 0.5rem;
   left: var(--rail-x);
   width: 1px;
-  overflow: hidden;
+  overflow: visible;
   background: var(--color-border);
 }
 
+/* Isian rel tumbuh mengikuti scroll; gradasi memberi kesan berkedalaman. */
 .xp-track__rail-fill {
   position: absolute;
   inset: 0;
   transform-origin: 50% 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-gold) 55%, var(--color-bg)) 0,
+    var(--color-gold) 100%
+  );
+}
+
+/* Titik indikator yang berjalan di ujung isian rel. */
+.xp-track__thumb {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   background: var(--color-gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 16%, transparent);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .xp-track__list {
@@ -901,6 +929,7 @@ h1, h2, h3, h4, h5, h6 {
   padding-left: 2rem;
 }
 
+/* Simpul rel: berongga saat diam, terisi penuh saat kartunya di-hover. */
 .xp-card__node {
   position: absolute;
   top: 1.35rem;
@@ -912,6 +941,22 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--color-gold);
   border-radius: 50%;
   background: var(--color-bg);
+  transition:
+    background-color 240ms var(--ease-luxury),
+    border-color 240ms var(--ease-luxury),
+    box-shadow 240ms var(--ease-luxury);
+}
+
+/* Penghubung tipis dari simpul ke tepi kartu. */
+.xp-card__connector {
+  position: absolute;
+  top: calc(1.35rem + 5px);
+  left: calc(var(--rail-x) + 4px);
+  width: calc(2rem - var(--rail-x) - 8px);
+  height: 1px;
+  transform-origin: 0 50%;
+  background: var(--color-border);
+  transition: background-color 240ms var(--ease-luxury);
 }
 
 .xp-card__inner {
@@ -920,11 +965,45 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  transition: border-color 240ms var(--ease-luxury);
+  transition:
+    border-color 240ms var(--ease-luxury),
+    transform 260ms var(--ease-luxury),
+    box-shadow 260ms var(--ease-luxury);
+}
+
+/* Aksen tipis di tepi kiri kartu, tumbuh saat hover. */
+.xp-card__inner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  background: var(--color-gold);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 260ms var(--ease-luxury);
 }
 
 .xp-card__inner:hover {
   border-color: color-mix(in srgb, var(--color-gold) 42%, var(--color-border));
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -24px rgb(0 0 0 / 55%);
+}
+
+.xp-card__inner:hover::before {
+  transform: scaleY(1);
+}
+
+.xp-card:hover .xp-card__node {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 16%, transparent);
+}
+
+.xp-card:hover .xp-card__connector {
+  background: color-mix(in srgb, var(--color-gold) 60%, var(--color-border));
 }
 
 .xp-card__year {
@@ -969,8 +1048,51 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-muted);
 }
 
-.xp-card__location .fa-solid {
-  font-size: 0.6875rem;
+.xp-card__location .ui-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+/* Animasi masuk: simpul dan penghubung menyusul kartunya (delay per entri
+   disamakan dengan irama stagger kartu). */
+.sr-visible.sr-stagger > .xp-card:nth-child(1) { --xp-delay: 0ms; }
+.sr-visible.sr-stagger > .xp-card:nth-child(2) { --xp-delay: 55ms; }
+.sr-visible.sr-stagger > .xp-card:nth-child(3) { --xp-delay: 110ms; }
+.sr-visible.sr-stagger > .xp-card:nth-child(4) { --xp-delay: 165ms; }
+.sr-visible.sr-stagger > .xp-card:nth-child(5) { --xp-delay: 220ms; }
+
+.sr-visible.sr-stagger > .xp-card .xp-card__node {
+  animation: xp-node-in 520ms var(--ease-luxury) var(--xp-delay, 0ms) both;
+}
+
+.sr-visible.sr-stagger > .xp-card .xp-card__connector {
+  animation: xp-line-in 460ms var(--ease-luxury) calc(var(--xp-delay, 0ms) + 80ms) both;
+}
+
+@keyframes xp-node-in {
+  from { transform: translateX(-50%) scale(0); }
+  to { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes xp-line-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-card__node,
+  .xp-card__connector {
+    animation: none !important;
+  }
+
+  .xp-card__inner:hover {
+    transform: none;
+  }
+
+  .xp-card__inner::before {
+    transition: none;
+  }
 }
 
 /* =========================================================

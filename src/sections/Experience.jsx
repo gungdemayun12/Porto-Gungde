@@ -2,12 +2,13 @@
  * Experience: dua timeline terpisah — pengalaman kerja dan pendidikan.
  *
  * Tiap blok punya relnya sendiri yang mengisi mengikuti scroll, jadi kerja
- * dan pendidikan tidak lagi berbagi satu garis. Di layar lebar keduanya
- * berdampingan; di layar sempit menumpuk. Dipercepat tanpa animasi saat
- * prefers-reduced-motion.
+ * dan pendidikan tidak lagi berbagi satu garis. Di ujung isian rel ada titik
+ * indikator yang ikut berjalan, sementara simpul dan garis penghubung tiap
+ * kartu muncul beranimasi. Di layar lebar keduanya berdampingan; di layar
+ * sempit menumpuk. Semua gerak dimatikan saat prefers-reduced-motion.
  */
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
 import { useLang } from '../hooks/useLang';
@@ -41,6 +42,8 @@ function TimelineTrack({ label, icon, entries, listRef, trackKey }) {
     offset: ['start 72%', 'end 62%'],
   });
   const progress = useSpring(scrollYProgress, { stiffness: 130, damping: 30, mass: 0.4 });
+  // Posisi titik indikator, mengikuti ujung isian rel dari atas ke bawah.
+  const thumbTop = useTransform(progress, [0, 1], ['0%', '100%']);
 
   return (
     <div className="xp-track">
@@ -55,12 +58,16 @@ function TimelineTrack({ label, icon, entries, listRef, trackKey }) {
             className="xp-track__rail-fill"
             style={reduceMotion ? { scaleY: 1 } : { scaleY: progress }}
           />
+          {!reduceMotion && (
+            <motion.span className="xp-track__thumb" style={{ top: thumbTop }} />
+          )}
         </span>
 
         <ol ref={listRef} className="xp-track__list sr-stagger">
           {entries.map((entry, i) => (
             <li key={`${trackKey}-${i}`} className="xp-card">
               <span className="xp-card__node" aria-hidden="true" />
+              <span className="xp-card__connector" aria-hidden="true" />
               <article className="xp-card__inner">
                 <span className="xp-card__year">{entry.year}</span>
                 <h3 className="xp-card__title">{entry.title}</h3>
