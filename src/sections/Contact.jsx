@@ -1,6 +1,6 @@
 /**
- * Contact — fully dual-mode safe, Font Awesome icons, clean layout.
- * High-contrast colors in both dark and light mode, matched dual button CTA.
+ * Contact: a short invitation plus a hairline contact index.
+ * No icon boxes, no stacked cards.
  */
 import { useState } from 'react';
 import SectionTitle from '../components/ui/SectionTitle';
@@ -12,17 +12,15 @@ import { CONTACT, whatsappLink } from '../data/contact';
 
 export default function Contact() {
   const { lang } = useLang();
-  const titleRef = useScrollReveal();
-  const heroCardRef = useScrollReveal({ rootMargin: '0px 0px -30px 0px' });
-  const cardsRef = useScrollReveal({ rootMargin: '0px 0px -20px 0px' });
-  const socialRef = useScrollReveal({ rootMargin: '0px 0px -10px 0px' });
-  const [copied, setCopied] = useState(false);
   const isId = lang === 'id';
+  const leadRef = useScrollReveal({ rootMargin: '0px 0px -30px 0px' });
+  const listRef = useScrollReveal({ rootMargin: '0px 0px -20px 0px' });
+  const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(CONTACT.email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    window.setTimeout(() => setCopied(false), 2500);
   };
 
   const waLink = whatsappLink(
@@ -31,283 +29,108 @@ export default function Contact() {
       : 'Hello Gungde, I would like to discuss a website project.'
   );
 
+  const socials = [
+    { label: 'GitHub', href: CONTACT.github, icon: 'fa-brands fa-github' },
+    { label: 'LinkedIn', href: CONTACT.linkedin, icon: 'fa-brands fa-linkedin' },
+    { label: 'Instagram', href: CONTACT.instagram, icon: 'fa-brands fa-instagram' },
+  ];
+
   return (
-    <section
-      id="contact"
-      className="section-padding relative overflow-hidden"
-      aria-label="Contact"
-    >
-      <div className="container-main relative z-10">
-        <div ref={titleRef} className="sr-fade-up">
-          <SectionTitle
-            label={isId ? 'KONTAK' : 'CONTACT'}
-            title={isId ? 'Mari bahas kebutuhan Anda.' : "Let's discuss your project."}
-            subtitle={isId
-              ? 'Hubungi saya lewat WhatsApp atau email untuk konsultasi dan penawaran website.'
-              : 'Reach out via WhatsApp or email to discuss your website and marketing goals.'}
-          />
-        </div>
+    <section id="contact" className="section-padding" aria-label="Contact">
+      <div className="container-main">
+        <SectionTitle
+          index="05"
+          label={isId ? 'Kontak' : 'Contact'}
+          title={isId ? 'Mari bicara.' : "Let's talk."}
+          subtitle={isId
+            ? 'Ceritakan kebutuhan Anda. Saya biasanya membalas dalam satu hari kerja.'
+            : 'Tell me what you need. I usually reply within one business day.'}
+        />
 
-        <div className="max-w-5xl mx-auto">
-          {/* Hero CTA card with matched dual button pair */}
-          <div
-            ref={heroCardRef}
-            className="sr-fade-up rounded-2xl p-6 sm:p-8 mb-6 relative overflow-hidden shadow-2xs"
-            style={{
-              background: 'var(--color-surface)',
-              border: '1.5px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
-            }}
-          >
-            <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="max-w-xl">
-                <span
-                  className="inline-flex items-center gap-2 text-xs font-mono font-medium mb-2"
-                  style={{ color: 'var(--color-gold-text)' }}
-                >
-                  <span className="h-px w-5" style={{ background: 'var(--color-gold)' }} />
-                  {isId ? 'Konsultasi Terbuka' : 'Open for Inquiries'}
-                </span>
-                <h3
-                  className="text-2xl sm:text-3xl mb-2 font-bold"
-                  style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
-                >
-                  {isId ? 'Ceritakan ide dan kebutuhan proyek Anda.' : 'Tell me about your project.'}
-                </h3>
-                <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--color-muted)' }}>
-                  {isId
-                    ? 'Saya siap membantu merancang website profesional dan solusi pemasaran digital yang tepat untuk Anda.'
-                    : "I'm ready to craft high-performance websites and effective digital strategies tailored for you."}
-                </p>
-              </div>
+        <div className="contact-grid">
+          <div ref={leadRef} className="sr-fade-up contact-lead">
+            <p className="contact-lead__text">
+              {isId
+                ? 'Punya rencana website, sistem, atau aplikasi? Saya siap membantu merancang dan membangunnya dengan rapi.'
+                : 'Planning a website, system, or app? I can help scope, design, and build it properly.'}
+            </p>
 
-              {/* Dual button pair in Hero CTA card */}
-              <div className="flex flex-col sm:flex-row gap-3 shrink-0 items-stretch sm:items-center">
-                <Button
-                  variant="primary"
-                  href={waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shadow-sm"
-                >
-                  <Icon className="fa-brands fa-whatsapp text-base" aria-hidden="true" />
-                  <span>{isId ? 'Chat WhatsApp' : 'Chat WhatsApp'}</span>
-                </Button>
+            <div className="contact-actions">
+              <Button variant="primary" href={waLink} target="_blank" rel="noopener noreferrer">
+                <Icon className="fa-brands fa-whatsapp" aria-hidden="true" />
+                <span>{isId ? 'Chat WhatsApp' : 'Chat on WhatsApp'}</span>
+              </Button>
 
-                <a
-                  className="inline-flex min-h-11 items-center justify-center gap-2 text-sm text-gold-text underline underline-offset-4"
-                  href={`mailto:${CONTACT.email}`}
-                >
-                  <Icon className="fa-solid fa-envelope text-sm" aria-hidden="true" />
-                  <span>{isId ? 'Kirim Email' : 'Send Email'}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* 3-column contact cards */}
-          <div ref={cardsRef} className="sr-stagger grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-
-            {/* WhatsApp Card */}
-            <a
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-card contact-card--whatsapp group relative p-5 flex flex-col justify-between overflow-hidden"
-              style={{ minHeight: '230px' }}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div
-                    className="w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
-                    style={{
-                      background: 'var(--color-whatsapp-bg)',
-                      border: '1px solid var(--color-whatsapp-border)',
-                      color: 'var(--color-whatsapp)',
-                    }}
-                  >
-                    <Icon className="fa-brands fa-whatsapp text-xl" aria-hidden="true" />
-                  </div>
-                  <span
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono font-medium"
-                    style={{
-                      background: 'var(--color-whatsapp-bg)',
-                      border: '1px solid var(--color-whatsapp-border)',
-                      color: 'var(--color-whatsapp)',
-                    }}
-                  >
-                    <Icon className="fa-solid fa-comment-dots text-[10px]" aria-hidden="true" />
-                    {isId ? 'Respon Cepat' : 'Fast Response'}
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}>
-                  WhatsApp
-                </h3>
-                <p className="text-sm font-mono font-semibold" style={{ color: 'var(--color-whatsapp)' }}>
-                  {CONTACT.whatsappDisplay}
-                </p>
-                <p className="text-xs sm:text-sm mt-1.5" style={{ color: 'var(--color-muted)' }}>
-                  {isId ? 'Untuk pertanyaan langsung & konsultasi cepat' : 'Direct messaging and quick project consultation'}
-                </p>
-              </div>
-              <div
-                className="flex items-center justify-between pt-4 mt-4 text-xs sm:text-sm font-semibold"
-                style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-whatsapp)' }}
-              >
-                <span>{isId ? 'Buka WhatsApp' : 'Open WhatsApp'}</span>
-                <Icon className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
-              </div>
-            </a>
-
-            {/* Email Card */}
-            <div
-              className="contact-card group relative p-5 flex flex-col justify-between overflow-hidden"
-              style={{ minHeight: '230px' }}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div
-                    className="w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
-                    style={{
-                      background: 'color-mix(in srgb, var(--color-gold) 12%, transparent)',
-                      border: '1px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
-                      color: 'var(--color-gold)',
-                    }}
-                  >
-                    <Icon className="fa-solid fa-envelope-open-text text-base" aria-hidden="true" />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email"
-                    className="flex items-center gap-1.5 px-3.5 min-h-11 rounded-lg text-xs font-mono font-medium cursor-pointer transition-colors shadow-2xs"
-                    style={{
-                      background: 'var(--color-bg)',
-                      border: '1px solid var(--color-border)',
-                      color: copied ? '#16a34a' : 'var(--color-text)',
-                    }}
-                  >
-                    {copied ? (
-                      <>
-                        <Icon className="fa-solid fa-check text-xs text-green-500" aria-hidden="true" />
-                        <span>{isId ? 'Tersalin!' : 'Copied!'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Icon className="fa-solid fa-copy text-xs text-gold" aria-hidden="true" />
-                        <span>{isId ? 'Salin' : 'Copy'}</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-                <h3 className="text-lg font-bold mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}>
-                  Email
-                </h3>
-                <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="inline-flex items-center text-xs sm:text-sm font-mono font-semibold break-all transition-colors hover:underline min-h-11"
-                  style={{ color: 'var(--color-gold-text)' }}
-                >
-                  {CONTACT.email}
-                </a>
-                <p className="text-xs sm:text-sm mt-1.5" style={{ color: 'var(--color-muted)' }}>
-                  {isId ? 'Untuk penawaran formal atau detail RFP' : 'For formal proposals, RFPs, or inquiries'}
-                </p>
-              </div>
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="group/link flex items-center justify-between pt-4 pb-2.5 mt-4 min-h-11 text-xs sm:text-sm font-semibold transition-colors"
-                style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-gold-text)' }}
-              >
-                <span>{isId ? 'Kirim Pesan Email' : 'Send An Email'}</span>
-                <Icon className="fa-solid fa-arrow-up-right text-xs" aria-hidden="true" />
+              <a className="contact-inline-link" href={`mailto:${CONTACT.email}`}>
+                {isId ? 'Kirim email' : 'Send an email'}
+                <Icon className="fa-solid fa-arrow-up-right" aria-hidden="true" />
               </a>
             </div>
 
-            {/* Location Card */}
-            <div
-              className="contact-card group relative p-5 flex flex-col justify-between overflow-hidden"
-              style={{ minHeight: '230px' }}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div
-                    className="w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
-                    style={{
-                      background: 'color-mix(in srgb, var(--color-gold) 12%, transparent)',
-                      border: '1px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
-                      color: 'var(--color-gold)',
-                    }}
-                  >
-                    <Icon className="fa-solid fa-location-dot text-lg" aria-hidden="true" />
-                  </div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold" style={{ color: 'var(--color-gold-text)' }}>
-                    <Icon className="fa-regular fa-clock text-xs text-gold" aria-hidden="true" />
-                    <span>UTC+8</span>
-                  </div>
-                </div>
-                <h3 className="text-lg font-bold mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}>
-                  {isId ? 'Lokasi & Zona Waktu' : 'Location & Timezone'}
-                </h3>
-                <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>
-                  Bali
-                </p>
-                <p className="text-xs sm:text-sm mt-1.5" style={{ color: 'var(--color-muted)' }}>
-                  {isId ? 'Bekerja secara remote untuk klien lokal dan global' : 'Working remotely with local and global clients'}
-                </p>
-              </div>
-              <div
-                className="flex items-center gap-2 pt-4 mt-4 text-xs sm:text-sm font-semibold"
-                style={{ borderTop: '1px solid var(--color-border)', color: 'var(--color-text)' }}
-              >
-                <Icon className="fa-solid fa-globe text-xs text-gold" aria-hidden="true" />
-                <span>Bali, Indonesia</span>
-              </div>
-            </div>
+            <p className="contact-lead__note">
+              <Icon className="fa-regular fa-clock" aria-hidden="true" />
+              {isId ? 'Bali, Indonesia · WITA (UTC+8)' : 'Bali, Indonesia · UTC+8'}
+            </p>
           </div>
 
-          {/* Social strip */}
-          <div
-            ref={socialRef}
-            className="sr-fade-up p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs"
-            style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}
-          >
-            <div className="text-center sm:text-left">
-              <span
-                className="font-mono text-xs font-medium"
-                style={{ color: 'var(--color-gold-text)' }}
-              >
-                {isId ? 'Jejaring Sosial' : 'Social Profiles'}
-              </span>
-              <p className="text-xs sm:text-sm mt-0.5 font-medium" style={{ color: 'var(--color-muted)' }}>
-                @_gungde · {isId ? 'Web Developer & Praktisi Pemasaran Digital' : 'Web Developer & Digital Marketing Specialist'}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              {[
-                { icon: 'fa-brands fa-github',    href: CONTACT.github,    label: 'GitHub' },
-                { icon: 'fa-brands fa-linkedin',  href: CONTACT.linkedin,  label: 'LinkedIn' },
-                { icon: 'fa-brands fa-instagram', href: CONTACT.instagram, label: 'Instagram' },
-                { icon: 'fa-brands fa-whatsapp',  href: waLink,            label: 'WhatsApp' },
-              ].map(({ icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  title={label}
-                  className="social-link w-11 h-11 rounded-lg flex items-center justify-center shadow-2xs"
-                  style={{
-                    background: 'var(--color-bg)',
-                    border: '1px solid var(--color-border)',
-                    color: 'var(--color-text)',
-                  }}
-                >
-                  <Icon className={`${icon} text-base`} aria-hidden="true" />
+          <ul ref={listRef} className="sr-fade-up contact-list">
+            <li>
+              <a href={waLink} target="_blank" rel="noopener noreferrer" className="contact-row">
+                <span className="contact-row__label">WhatsApp</span>
+                <span className="contact-row__value">{CONTACT.whatsappDisplay}</span>
+                <Icon className="fa-solid fa-arrow-up-right contact-row__arrow" aria-hidden="true" />
+              </a>
+            </li>
+
+            <li>
+              <div className="contact-row contact-row--static">
+                <span className="contact-row__label">Email</span>
+                <a className="contact-row__value" href={`mailto:${CONTACT.email}`}>
+                  {CONTACT.email}
                 </a>
-              ))}
-            </div>
-          </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="contact-copy"
+                  aria-label={isId ? 'Salin alamat email' : 'Copy email address'}
+                >
+                  <Icon
+                    className={`fa-solid ${copied ? 'fa-check' : 'fa-copy'}`}
+                    aria-hidden="true"
+                  />
+                  <span>{copied ? (isId ? 'Tersalin' : 'Copied') : (isId ? 'Salin' : 'Copy')}</span>
+                </button>
+              </div>
+            </li>
+
+            <li>
+              <div className="contact-row contact-row--static">
+                <span className="contact-row__label">{isId ? 'Lokasi' : 'Location'}</span>
+                <span className="contact-row__value">Bali, Indonesia</span>
+              </div>
+            </li>
+
+            <li>
+              <div className="contact-row contact-row--static">
+                <span className="contact-row__label">{isId ? 'Jejaring' : 'Social'}</span>
+                <div className="contact-socials">
+                  {socials.map(({ label, href, icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-social"
+                      aria-label={label}
+                    >
+                      <Icon className={`${icon}`} aria-hidden="true" />
+                      <span>{label}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

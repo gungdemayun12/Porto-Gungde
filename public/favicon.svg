@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>Gungdev GD monogram</title>
-  <rect width="64" height="64" rx="12" fill="#54E8AC"/>
-  <g fill="#092B20">
+  <rect width="64" height="64" rx="12" fill="#1B5138"/>
+  <g fill="#F7F3E9">
     <path d="M28 16H18C11 16 8 22 8 32s3 16 10 16h10V30H18v6h4v6h-4c-3 0-4-4-4-10s1-10 4-10h10z"/>
     <path fill-rule="evenodd" d="M34 16h9c9 0 13 6 13 16s-4 16-13 16h-9zm6 6v20h3c5 0 7-3 7-10s-2-10-7-10z"/>
   </g>

@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <a href="/#hero" className="inline-flex items-center gap-3 min-h-11 self-start" aria-label={isId ? 'Gungdev, kembali ke atas' : 'Gungdev, back to top'}>
             <img src="/favicon.svg" alt="" width="32" height="32" className="h-8 w-8" />
-            <span className="font-heading font-semibold text-text">Gungdev</span>
+            <span className="font-bold text-text text-[0.95rem]">gungdev</span>
           </a>
           <nav aria-label={isId ? 'Navigasi footer' : 'Footer navigation'}>
             <ul className="flex flex-wrap gap-x-6 gap-y-1">

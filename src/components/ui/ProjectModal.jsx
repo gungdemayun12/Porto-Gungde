@@ -97,15 +97,11 @@ export default function ProjectModal({ project, onClose }) {
         >
           <div className="flex items-center gap-2.5 flex-wrap">
             <span
-              className="px-3 py-1 rounded-full text-xs font-mono font-semibold"
+              className="px-2.5 py-1 rounded-[4px] text-xs font-mono font-medium"
               style={{
-                background: project.mobileApp
-                  ? 'rgba(253,82,15,0.12)'
-                  : 'color-mix(in srgb, var(--color-gold) 12%, transparent)',
-                color: project.mobileApp ? 'var(--app-accent-text)' : 'var(--color-gold-text)',
-                border: project.mobileApp
-                  ? '1px solid rgba(253,82,15,0.32)'
-                  : '1px solid color-mix(in srgb, var(--color-gold) 30%, transparent)',
+                background: 'color-mix(in srgb, var(--color-gold) 8%, transparent)',
+                color: 'var(--color-gold-text)',
+                border: '1px solid color-mix(in srgb, var(--color-gold) 24%, transparent)',
               }}
             >
               <Icon
@@ -148,8 +144,8 @@ export default function ProjectModal({ project, onClose }) {
         <div className="overflow-y-auto p-6 sm:p-8 space-y-7">
           <div>
             <h2
-              className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wide leading-snug mb-2"
-              style={{ color: 'var(--color-text)' }}
+              className="text-3xl sm:text-4xl lg:text-5xl leading-[1.05] mb-3"
+              style={{ color: 'var(--color-text)', fontFamily: 'var(--font-serif)', fontWeight: 400, letterSpacing: '-0.01em' }}
             >
               {title}
             </h2>

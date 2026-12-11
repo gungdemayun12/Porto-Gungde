@@ -1,5 +1,5 @@
 /**
- * ProjectDetail — halaman detail proyek (/projects/:slug)
+ * ProjectDetail: halaman detail proyek (/projects/:slug)
  * Hero preview, meta info terstruktur, overview,
  * hasil & ruang lingkup, galeri interaktif dengan lightbox, serta navigasi prev/next.
  */
@@ -8,10 +8,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
   Lock,
-  User,
-  Layers,
   Globe,
   Smartphone,
   CheckCircle2,
@@ -116,16 +113,13 @@ export default function ProjectDetail() {
         <div className="mb-10 max-w-4xl">
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
             <span
-              className="font-mono text-xs font-semibold px-3 py-1 rounded-full border flex items-center gap-1.5"
-              style={{
-                background: project.mobileApp
-                  ? 'var(--app-accent-bg)'
-                  : 'color-mix(in srgb, var(--color-gold) 12%, transparent)',
-                color: project.mobileApp ? 'var(--app-accent-text)' : 'var(--color-gold-text)',
-                borderColor: project.mobileApp
-                  ? 'var(--app-accent-border)'
-                  : 'color-mix(in srgb, var(--color-gold) 30%, transparent)',
-              }}
+              className={`project-detail__badge ${
+                project.mobileApp
+                  ? 'project-detail__badge--app'
+                  : project.privateSystem
+                    ? 'project-detail__badge--private'
+                    : 'project-detail__badge--web'
+              }`}
             >
               {project.mobileApp ? (
                 <Smartphone size={12} />
@@ -138,28 +132,18 @@ export default function ProjectDetail() {
             </span>
 
             {project.mobileApp && project.downloadSize && (
-              <span
-                className="font-mono text-xs font-semibold px-3 py-1 rounded-full border flex items-center gap-1.5"
-                style={{
-                  background: 'var(--color-surface)',
-                  color: 'var(--color-muted)',
-                  borderColor: 'var(--color-border)',
-                }}
-              >
+              <span className="project-detail__apk-chip">
                 <Icon className="fa-brands fa-android text-[11px]" aria-hidden="true" />
                 <span>APK · {project.downloadSize}</span>
               </span>
             )}
           </div>
 
-          <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4"
-            style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
-          >
+          <h1 className="project-detail__title mb-4">
             {title}
           </h1>
 
-          <p className="text-muted text-base sm:text-lg leading-relaxed max-w-3xl">
+          <p className="project-detail__summary">
             {summary}
           </p>
         </div>
@@ -187,7 +171,7 @@ export default function ProjectDetail() {
                 fallbackChar={title.charAt(0)}
               />
               <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white pointer-events-none">
-                <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-xs font-mono font-medium flex items-center gap-2">
+                <span className="px-3 py-1.5 rounded-[4px] bg-black/60 text-xs font-mono font-medium flex items-center gap-2">
                   <Maximize2 size={14} />
                   {isId ? 'Perbesar Gambar' : 'Click to Expand'}
                 </span>
@@ -203,73 +187,64 @@ export default function ProjectDetail() {
         {/* APK download + install guide */}
         {project.mobileApp && <AppDownloadPanel project={project} />}
 
-        {/* Meta Info Bar — satu kolom di ponsel agar label panjang
-            (mis. "Web Developer & Digital Experience Designer") tetap terbaca. */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 mb-12">
-          <div className="p-4 rounded-xl border border-border bg-surface flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gold/10 text-gold shrink-0">
-              <User size={18} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <span className="text-xs font-mono text-muted block">{t.projects.role}</span>
-              <span className="text-sm font-semibold text-text block leading-snug">
-                {project.role?.[lang] || project.role || 'Full-Stack Developer'}
-              </span>
-            </div>
+        {/* Meta info as a quiet index row, not three icon cards. */}
+        <dl className="project-detail__meta-grid">
+          <div className="project-detail__meta-item">
+            <dt className="project-detail__meta-label">{t.projects.role}</dt>
+            <dd className="project-detail__meta-value">
+              {project.role?.[lang] || project.role || 'Full-Stack Developer'}
+            </dd>
           </div>
 
-          <div className="p-4 rounded-xl border border-border bg-surface flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gold/10 text-gold shrink-0">
-              {project.mobileApp ? <Smartphone size={18} /> : <Layers size={18} />}
-            </div>
-            <div className="min-w-0 flex-1">
-              <span className="text-xs font-mono text-muted block">{isId ? 'Kategori' : 'Category'}</span>
-              <span className="text-sm font-semibold text-text block leading-snug">
-                {categoryLabel(project.category, lang)}
-              </span>
-            </div>
+          <div className="project-detail__meta-item">
+            <dt className="project-detail__meta-label">
+              {isId ? 'Kategori' : 'Category'}
+            </dt>
+            <dd className="project-detail__meta-value">
+              {categoryLabel(project.category, lang)}
+            </dd>
           </div>
 
-          <div className="p-4 rounded-xl border border-border bg-surface flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-gold/10 text-gold shrink-0">
-              {project.mobileApp ? <Smartphone size={18} /> : project.privateSystem ? <Lock size={18} /> : <Globe size={18} />}
-            </div>
-            <div className="min-w-0 flex-1">
-              <span className="text-xs font-mono text-muted block">{isId ? 'Status Akses' : 'Access'}</span>
-              <span className="text-sm font-semibold text-text block leading-snug">
-                {project.mobileApp
-                  ? (isId ? 'APK Android' : 'Android APK')
-                  : project.privateSystem
-                  ? (isId ? 'Sistem Privat' : 'Private System')
-                  : (isId ? 'Website Publik' : 'Public Web')}
-              </span>
-            </div>
+          <div className="project-detail__meta-item">
+            <dt className="project-detail__meta-label">
+              {isId ? 'Status Akses' : 'Access'}
+            </dt>
+            <dd className="project-detail__meta-value">
+              {project.mobileApp
+                ? (isId ? 'APK Android' : 'Android APK')
+                : project.privateSystem
+                ? (isId ? 'Sistem Privat' : 'Private System')
+                : (isId ? 'Website Publik' : 'Public Web')}
+            </dd>
           </div>
-        </div>
+        </dl>
 
-        {/* Overview Box */}
-        <Reveal className="p-6 lg:p-8 rounded-2xl bg-surface border border-border mb-8 shadow-2xs">
-          <div className="flex items-center gap-2 mb-4 text-xs font-mono font-semibold text-gold-text">
+        {/* Overview */}
+        <Reveal className="mb-10 border-t border-border pt-6">
+          <div className="flex items-center gap-2 mb-4 text-[0.6875rem] font-mono font-semibold tracking-[0.14em] uppercase text-gold-text">
             <Icon className="fa-solid fa-circle-info text-xs" aria-hidden="true" />
             <span>{t.projects.overview}</span>
           </div>
-          <div className="text-muted text-base leading-relaxed space-y-4 whitespace-pre-line">
+          <div className="max-w-3xl text-muted text-base leading-relaxed space-y-4 whitespace-pre-line">
             {detail}
           </div>
         </Reveal>
 
-        {/* Results & Key Features Box */}
+        {/* Results & key features */}
         {results?.length > 0 && (
-          <Reveal className="p-6 lg:p-8 rounded-2xl bg-surface border border-border mb-12 shadow-2xs">
-            <div className="flex items-center gap-2 mb-6 text-xs font-mono font-semibold text-gold-text">
+          <Reveal className="mb-12 border-t border-border pt-6">
+            <div className="flex items-center gap-2 mb-4 text-[0.6875rem] font-mono font-semibold tracking-[0.14em] uppercase text-gold-text">
               <CheckCircle2 size={16} />
               <span>{t.projects.keyFeatures || t.projects.results}</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-0">
               {results.map((result, i) => (
-                <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl border border-border/70 bg-bg/50">
-                  <CheckCircle2 size={18} className="mt-0.5 text-gold shrink-0" />
-                  <span className="text-sm sm:text-base text-text leading-snug">{result}</span>
+                <div
+                  key={i}
+                  className="project-detail__result-item"
+                >
+                  <CheckCircle2 className="project-detail__result-icon" size={16} />
+                  <span className="project-detail__result-text">{result}</span>
                 </div>
               ))}
             </div>
@@ -281,7 +256,10 @@ export default function ProjectDetail() {
           <div className="mb-14">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="font-heading font-semibold text-text text-xl sm:text-2xl mb-1">
+                <h2
+                  className="font-serif font-normal text-text text-2xl sm:text-3xl mb-1"
+                  style={{ letterSpacing: '-0.01em' }}
+                >
                   {t.projects.gallery || (isId ? 'Galeri Tangkapan Layar' : 'Screenshot Gallery')}
                 </h2>
                 <p className="text-muted text-xs sm:text-sm font-mono">
@@ -307,7 +285,7 @@ export default function ProjectDetail() {
                     fallbackChar={title.charAt(0)}
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 pointer-events-none rounded-[0.65rem]">
-                    <span className="px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-mono font-medium flex items-center gap-1.5">
+                    <span className="px-3 py-1.5 rounded-[4px] bg-black/70 text-white text-xs font-mono font-medium flex items-center gap-1.5">
                       <Maximize2 size={12} />
                       {String(index + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')}
                     </span>
@@ -335,7 +313,6 @@ export default function ProjectDetail() {
               rel="noopener noreferrer"
               className="btn-square w-full sm:w-auto"
             >
-              <ExternalLink size={16} className="btn-square__icon" />
               <span>{t.projects.visitSite}</span>
               <Icon className="fa-solid fa-arrow-up-right-from-square btn-square__arrow" aria-hidden="true" />
             </a>

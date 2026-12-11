@@ -1,24 +1,30 @@
 /**
- * Navbar — navigasi utama floating luxury island
- * Desain modern, glassmorphism dengan aksen emas mewah,
- * logo monogram eksklusif, navigasi aktif, dan tombol hamburger animasi.
+ * Navbar: premium editorial header.
+ * Hairline bar, premium wordmark, section links with active state,
+ * borderless controls, square button for contact.
  */
 import { useState, useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../ui/ThemeToggle';
 import LangToggle from '../ui/LangToggle';
 import Icon from '../ui/Icon';
-import Button from '../ui/Button';
 import { useLang } from '../../hooks/useLang';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import MobileMenu from './MobileMenu';
 import './Navbar.css';
 
-// ID section untuk navigasi dan highlight aktif
 const NAV_SECTIONS = ['about', 'projects', 'arcade', 'experience', 'contact'];
 
 // Tinggi header tetap + sedikit ruang napas saat melompat ke section.
 const HEADER_OFFSET = 96;
+
+const NAV_ICONS = {
+  about: 'fa-solid fa-user',
+  projects: 'fa-solid fa-briefcase',
+  arcade: 'fa-solid fa-gamepad',
+  experience: 'fa-solid fa-chart-line',
+  contact: 'fa-solid fa-envelope',
+};
 
 export default function Navbar() {
   const { t } = useLang();
@@ -33,17 +39,15 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Deteksi scroll untuk transisi header
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 25);
+      setIsScrolled(window.scrollY > 12);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lompat ke section. Bila section ada di beranda lain (misalnya pengunjung
-  // sedang membuka detail proyek), kembali ke beranda lewat hash.
   const scrollTo = useCallback(
     (sectionId) => {
       setMobileMenuOpen(false);
@@ -68,7 +72,7 @@ export default function Navbar() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [navigate, pathname]);
 
-  // Lock body scroll saat mobile menu aktif tanpa layout jump
+  // Lock body scroll saat mobile menu aktif tanpa layout jump.
   useEffect(() => {
     if (!mobileMenuOpen) {
       document.body.style.overflow = '';
@@ -101,109 +105,72 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`site-header fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-4 sm:px-6 ${isScrolled ? 'is-scrolled' : ''}`}>
-        <nav
-          className={`site-nav container-main max-w-6xl mx-auto rounded-xl px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between ${isScrolled ? 'is-scrolled' : ''}`}
-          role="navigation"
-          aria-label="Main navigation"
-        >
-          {/* Logo & Monogram Brand */}
+      <header className={`site-header fixed top-0 right-0 left-0 z-50 ${isScrolled ? 'is-scrolled' : ''}`}>
+        <div className="site-bar container-main">
           <a
             href="#"
             onClick={(e) => {
               e.preventDefault();
               goToTop();
             }}
-            className="brand-link flex items-center gap-2 sm:gap-3 group min-h-11"
+            className="brand-link"
+            aria-label="Gungdev, back to top"
           >
-            <div className="brand-mark relative h-10 w-10 shrink-0">
-              <img
-                src="/favicon.svg"
-                width="40"
-                height="40"
-                alt="Gungdev logo"
-                className="brand-logo h-full w-full object-contain"
-              />
-            </div>
+            <img
+              src="/favicon.svg"
+              width="30"
+              height="30"
+              alt=""
+              className="brand-logo"
+            />
+            <span className="brand-word">gungdev</span>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <div className="nav-links hidden min-[1120px]:flex items-center gap-0.5 px-2.5 py-1.5 rounded-lg border">
+          <nav className="nav-links" aria-label="Main navigation">
             {NAV_SECTIONS.map((id) => {
               const isActive = activeSection === id;
               return (
                 <button
                   key={id}
+                  type="button"
                   onClick={() => scrollTo(id)}
                   className={`nav-link ${isActive ? 'is-active' : ''}`}
-                  aria-current={isActive ? 'page' : undefined}
+                  aria-current={isActive ? 'true' : undefined}
                 >
-                  <span className="nav-link__label">{navLabels[id]}</span>
+                  <Icon className={`${NAV_ICONS[id]} nav-link__icon`} aria-hidden="true" />
+                  {navLabels[id]}
                 </button>
               );
             })}
-          </div>
+          </nav>
 
-          {/* Action Hub Desktop */}
-          <div className="hidden min-[1120px]:flex items-center gap-2.5">
+          <div className="site-actions">
             <LangToggle compact />
             <ThemeToggle />
 
-            {/* Tombol Hubungi / Hire Me */}
-            <Button
-              variant="primary"
+            <button
+              type="button"
               onClick={() => scrollTo('contact')}
-              className="nav-cta text-xs py-2 px-4.5 cursor-pointer flex items-center gap-2 shadow-xs"
+              className="nav-contact"
             >
-              <Icon className="nav-cta__icon fa-solid fa-paper-plane text-xs" aria-hidden="true" />
               <span>{t.nav.hireMe}</span>
-            </Button>
-          </div>
+              <Icon className="fa-solid fa-arrow-up-right nav-contact__icon" aria-hidden="true" />
+            </button>
 
-          {/* Mobile Right Controls: Lang, Theme, & Animated Hamburger */}
-          <div className="flex min-[1120px]:hidden items-center gap-2">
-            <LangToggle compact />
-            <ThemeToggle />
-
-            {/* Hamburger — morph halus ke X */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="chrome-button relative w-11 h-11 rounded-lg border border-border bg-surface/90
-                flex items-center justify-center text-text
-                hover:border-gold hover:bg-gold/10
-                transition-[border-color,background-color,transform] duration-400
-                ease-[cubic-bezier(0.16,1,0.3,1)]
-                cursor-pointer active:scale-95 shadow-xs"
+              className={`menu-btn ${mobileMenuOpen ? 'is-open' : ''}`}
             >
-              <span className="relative block w-5 h-3.5" aria-hidden="true">
-                <span
-                  className={`absolute left-0 top-0 block h-[1.5px] w-5 rounded-full bg-current origin-center
-                    transition-[transform,background-color] duration-400
-                    ease-[cubic-bezier(0.16,1,0.3,1)]
-                    ${mobileMenuOpen ? 'translate-y-[6.5px] rotate-45 !bg-gold' : ''}`}
-                />
-                <span
-                  className={`absolute left-0 top-1/2 -translate-y-1/2 block h-[1.5px] w-3.5 rounded-full bg-gold
-                    transition-[opacity,transform] duration-300
-                    ease-[cubic-bezier(0.16,1,0.3,1)]
-                    ${mobileMenuOpen ? 'opacity-0 scale-x-50' : 'opacity-100 scale-x-100'}`}
-                />
-                <span
-                  className={`absolute left-0 bottom-0 block h-[1.5px] w-5 rounded-full bg-current origin-center
-                    transition-[transform,background-color] duration-400
-                    ease-[cubic-bezier(0.16,1,0.3,1)]
-                    ${mobileMenuOpen ? '-translate-y-[6.5px] -rotate-45 !bg-gold' : ''}`}
-                />
-              </span>
+              <span className="menu-btn__line" aria-hidden="true" />
+              <span className="menu-btn__line" aria-hidden="true" />
             </button>
           </div>
-        </nav>
+        </div>
       </header>
 
-      {/* Luxury Mobile Menu Overlay */}
       <MobileMenu
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}

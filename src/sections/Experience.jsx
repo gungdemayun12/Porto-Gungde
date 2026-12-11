@@ -1,6 +1,6 @@
 /**
- * Experience — clean 2-column timeline, fully dual-mode safe.
- * Font Awesome icons, high contrast text, matched dual button CTA.
+ * Experience: two quiet timelines for work and education.
+ * Plain column labels, hairline rail, no icon boxes.
  */
 import Icon from '../components/ui/Icon';
 import SectionTitle from '../components/ui/SectionTitle';
@@ -10,8 +10,8 @@ import { experienceData } from '../data/experience';
 
 const EDUCATION = [
   {
-    year: '2024 — Present',
-    yearId: '2024 — Sekarang',
+    year: '2024 – Present',
+    yearId: '2024 – Sekarang',
     institution: {
       en: 'Institut Bisnis dan Teknologi Indonesia (INSTIKI)',
       id: 'Institut Bisnis dan Teknologi Indonesia (INSTIKI)',
@@ -25,196 +25,85 @@ const EDUCATION = [
   },
 ];
 
-function TimelineDot() {
+function TimelineEntry({ year, title, meta, body, location, last = false }) {
   return (
-    <div
-      className="timeline-dot absolute left-0 top-1 w-6 h-6 rounded-full border-2"
-      style={{
-        borderColor: 'var(--color-border)',
-        background: 'var(--color-bg)',
-        zIndex: 2,
-      }}
-      aria-hidden="true"
-    />
+    <li className={`xp-entry ${last ? 'is-last' : ''}`}>
+      <span className="xp-entry__dot" aria-hidden="true" />
+      <span className="xp-entry__year">{year}</span>
+      <h3 className="xp-entry__title">{title}</h3>
+      <p className="xp-entry__meta">{meta}</p>
+      <p className="xp-entry__body">{body}</p>
+      {location && (
+        <p className="xp-entry__location">
+          <Icon className="fa-solid fa-location-dot" aria-hidden="true" />
+          {location}
+        </p>
+      )}
+    </li>
   );
 }
 
-function TimelineCard({ children }) {
+function Column({ label, children }) {
   return (
-    <div
-      className="pb-6 border-b relative"
-      style={{ borderColor: 'var(--color-border)' }}
-    >
-      {children}
+    <div>
+      <div className="xp-col-head">
+        <span>{label}</span>
+        <span className="xp-col-head__rule" aria-hidden="true" />
+      </div>
+      <ul className="xp-list">{children}</ul>
     </div>
   );
 }
 
 export default function Experience() {
   const { lang } = useLang();
-  const titleRef = useScrollReveal();
+  const isId = lang === 'id';
   const workRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
   const eduRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
-  const isId = lang === 'id';
 
   return (
-    <section
-      id="experience"
-      className="section-padding relative overflow-hidden"
-      aria-label="Experience"
-    >
+    <section id="experience" className="section-padding" aria-label="Experience">
       <div className="container-main">
-        <div ref={titleRef} className="sr-fade-up">
-          <SectionTitle
-            label={isId ? 'PERJALANAN' : 'JOURNEY'}
-            title={isId ? 'Pengalaman & Pendidikan.' : 'Experience & Education.'}
-            subtitle={isId
-              ? 'Pengalaman kerja sebagai web developer dan digital marketer, berdampingan dengan latar pendidikan formal.'
-              : 'Professional experience as a web developer and digital marketer, alongside my formal education.'}
-          />
-        </div>
+        <SectionTitle
+          index="04"
+          label={isId ? 'Perjalanan' : 'Journey'}
+          title={isId ? 'Pengalaman & pendidikan.' : 'Experience & education.'}
+          subtitle={isId
+            ? 'Pengalaman kerja sebagai web developer dan digital marketer, berdampingan dengan pendidikan formal.'
+            : 'Professional work as a web developer and digital marketer, alongside formal education.'}
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* ── LEARNING JOURNEY ── */}
-          <div ref={workRef} className="sr-slide-left">
-            {/* Column header */}
-            <div className="flex items-center gap-3 mb-6">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center border shadow-2xs"
-                style={{ background: 'var(--color-surface)', borderColor: 'var(--color-gold)' }}
-              >
-                <Icon className="fa-solid fa-briefcase text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
-              </div>
-              <span
-                className="text-sm font-mono font-medium"
-                style={{ color: 'var(--color-text)' }}
-              >
-                {isId ? 'Pengalaman Kerja' : 'Work Experience'}
-              </span>
-            </div>
-
-            <div className="relative">
-              {/* Vertical line — gradient from gold to border */}
-              <div
-                className="absolute left-3 top-3 bottom-0 w-px"
-                style={{ background: 'var(--color-border)' }}
-              />
-
-              <div className="space-y-0">
-                {experienceData.map((item, i) => (
-                  <div
-                    key={`${item.year}-${i}`}
-                    className="relative pl-9 pb-8 last:pb-0"
-                    style={{ transitionDelay: `${i * 100}ms` }}
-                  >
-                    <TimelineDot />
-                    <span
-                      className="inline-block text-xs font-mono font-semibold mb-2"
-                      style={{ color: 'var(--color-gold-text)' }}
-                    >
-                      {isId ? item.yearId : item.year}
-                    </span>
-                    <TimelineCard>
-                      <h3
-                        className="text-base font-semibold mb-1"
-                        style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
-                      >
-                        {item.role[lang] || item.role.en}
-                      </h3>
-                      <p
-                        className="text-xs font-mono font-bold mb-3"
-                        style={{ color: 'var(--color-gold-text)' }}
-                      >
-                        {item.company[lang] || item.company.en}
-                      </p>
-                      <p className="text-base leading-relaxed max-w-[60ch] mb-3" style={{ color: 'var(--color-muted)' }}>
-                        {item.description[lang] || item.description.en}
-                      </p>
-                      {/* Location */}
-                      {item.location && (
-                        <div className="flex items-center gap-1.5 mt-3">
-                          <Icon className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
-                          <span
-                            className="text-xs font-mono font-medium"
-                            style={{ color: 'var(--color-muted)' }}
-                          >
-                            {item.location}
-                          </span>
-                        </div>
-                      )}
-                    </TimelineCard>
-                  </div>
-                ))}
-              </div>
-            </div>
+        <div className="xp-grid">
+          <div ref={workRef} className="sr-fade-up">
+            <Column label={isId ? 'Pengalaman kerja' : 'Work experience'}>
+              {experienceData.map((item, i) => (
+                <TimelineEntry
+                  key={`${item.year}-${i}`}
+                  year={isId ? item.yearId : item.year}
+                  title={item.role[lang] || item.role.en}
+                  meta={item.company[lang] || item.company.en}
+                  body={item.description[lang] || item.description.en}
+                  location={item.location}
+                  last={i === experienceData.length - 1}
+                />
+              ))}
+            </Column>
           </div>
 
-          {/* ── EDUCATION ── */}
-          <div ref={eduRef} className="sr-slide-right">
-            {/* Column header */}
-            <div className="flex items-center gap-3 mb-6">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center border shadow-2xs"
-                style={{ background: 'var(--color-surface)', borderColor: 'var(--color-gold)' }}
-              >
-                <Icon className="fa-solid fa-graduation-cap text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
-              </div>
-              <span
-                className="text-sm font-mono font-medium"
-                style={{ color: 'var(--color-text)' }}
-              >
-                {isId ? 'Pendidikan' : 'Education'}
-              </span>
-            </div>
-
-            <div className="relative">
-              {/* Vertical line — gradient from gold to border */}
-              <div
-                className="absolute left-3 top-3 bottom-0 w-px"
-                style={{ background: 'var(--color-border)' }}
-              />
-
-              <div className="space-y-0">
-                {EDUCATION.map((item, i) => (
-                  <div key={i} className="relative pl-9 pb-8">
-                    <TimelineDot />
-                    <span
-                      className="inline-block text-xs font-mono font-semibold mb-2"
-                      style={{ color: 'var(--color-gold-text)' }}
-                    >
-                      {isId ? item.yearId : item.year}
-                    </span>
-                    <TimelineCard>
-                      <h3
-                        className="text-base font-semibold mb-1"
-                        style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
-                      >
-                        {item.institution[lang] || item.institution.en}
-                      </h3>
-                      <p
-                        className="text-xs font-mono font-bold mb-3"
-                        style={{ color: 'var(--color-gold-text)' }}
-                      >
-                        {item.field[lang] || item.field.en}
-                      </p>
-                      <p className="text-base leading-relaxed max-w-[60ch] mb-3" style={{ color: 'var(--color-muted)' }}>
-                        {item.description[lang] || item.description.en}
-                      </p>
-                      <div className="flex items-center gap-1.5">
-                        <Icon className="fa-solid fa-location-dot text-xs" style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
-                        <span
-                          className="text-xs font-mono font-medium"
-                          style={{ color: 'var(--color-muted)' }}
-                        >
-                          {item.location}
-                        </span>
-                      </div>
-                    </TimelineCard>
-                  </div>
-                ))}
-              </div>
-
-            </div>
+          <div ref={eduRef} className="sr-fade-up">
+            <Column label={isId ? 'Pendidikan' : 'Education'}>
+              {EDUCATION.map((item, i) => (
+                <TimelineEntry
+                  key={i}
+                  year={isId ? item.yearId : item.year}
+                  title={item.institution[lang] || item.institution.en}
+                  meta={item.field[lang] || item.field.en}
+                  body={item.description[lang] || item.description.en}
+                  location={item.location}
+                  last={i === EDUCATION.length - 1}
+                />
+              ))}
+            </Column>
           </div>
         </div>
       </div>

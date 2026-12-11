@@ -1,5 +1,5 @@
 /**
- * Arcade — three mini-game cards, popup modals, fully dual-mode safe.
+ * Arcade: three mini-game cards, popup modals, fully dual-mode safe.
  * Games: Typing Speed Test, Memory Match, and Block Escape.
  * Font Awesome icons, high contrast text in light and dark mode.
  */
@@ -557,7 +557,7 @@ function TypingTest({ lang, onClose }) {
     { label: isId ? 'WPM' : 'WPM', value: String(wpm) },
     { label: isId ? 'AKURASI' : 'ACCURACY', value: `${accuracy}%` },
     { label: isId ? 'WAKTU' : 'TIME', value: `${String(Math.ceil(remaining / 1000)).padStart(2, '0')}s` },
-    { label: isId ? 'TERBAIK' : 'BEST', value: best ? String(best) : '—' },
+    { label: isId ? 'TERBAIK' : 'BEST', value: best ? String(best) : '0' },
   ];
 
   const visibleStart = Math.max(0, wordIndex - 4);
@@ -574,7 +574,7 @@ function TypingTest({ lang, onClose }) {
           { label: 'WPM', value: String(wpm) },
           { label: isId ? 'Akurasi' : 'Accuracy', value: `${accuracy}%` },
           { label: isId ? 'Durasi' : 'Duration', value: `${(elapsed / 1000).toFixed(1)}s` },
-          { label: isId ? 'Rekor' : 'Best', value: best ? `${best} WPM` : '—' },
+          { label: isId ? 'Rekor' : 'Best', value: best ? `${best} WPM` : '0' },
         ]}
       />
     );
@@ -816,7 +816,7 @@ function MemoryMatch({ lang, onClose }) {
           { label: isId ? 'Langkah' : 'Moves', value: String(moves) },
           { label: isId ? 'Waktu' : 'Time', value: `${elapsedSec}s` },
           { label: isId ? 'Level' : 'Level', value: labels[level] },
-          { label: isId ? 'Rekor' : 'Best', value: bestMoves ? `${bestMoves} ${isId ? 'langkah' : 'moves'}` : '—' },
+          { label: isId ? 'Rekor' : 'Best', value: bestMoves ? `${bestMoves} ${isId ? 'langkah' : 'moves'}` : '0' },
         ]}
       />
     );
@@ -854,7 +854,7 @@ function MemoryMatch({ lang, onClose }) {
           { icon: 'fa-solid fa-shoe-prints', label: isId ? 'Langkah' : 'Moves', value: String(moves), color: 'var(--color-gold)' },
           { icon: 'fa-solid fa-check-double', label: isId ? 'Pasangan' : 'Pairs', value: `${matched.length / 2}/${selectedLevel.pairs}`, color: '#16a34a' },
           { icon: 'fa-regular fa-clock', label: isId ? 'Waktu' : 'Time', value: startTime ? `${elapsedSec}s` : '0.0s', color: 'var(--color-text)' },
-          { icon: 'fa-solid fa-trophy', label: isId ? 'Terbaik' : 'Best', value: bestMoves ? `${bestMoves}` : '—', color: 'var(--color-gold)' },
+          { icon: 'fa-solid fa-trophy', label: isId ? 'Terbaik' : 'Best', value: bestMoves ? `${bestMoves}` : '0', color: 'var(--color-gold)' },
         ].map(({ icon, label, value, color }) => (
           <div key={label} className="flex flex-col items-center gap-1 rounded-xl border px-2 py-3 shadow-2xs"
             style={{ background: 'var(--color-bg)', borderColor: 'var(--color-border)' }}>
@@ -1099,7 +1099,7 @@ function BlockEscape({ lang, onClose }) {
           { label: isId ? 'Langkah' : 'Moves', value: String(moves) },
           { label: isId ? 'Waktu' : 'Time', value: `${(elapsed / 1000).toFixed(1)}s` },
           { label: isId ? 'Level' : 'Level', value: labels[level] },
-          { label: isId ? 'Rekor' : 'Best', value: best ? String(best) : '—' },
+          { label: isId ? 'Rekor' : 'Best', value: best ? String(best) : '0' },
         ]}
       />
     );
@@ -1142,7 +1142,7 @@ function BlockEscape({ lang, onClose }) {
         {[
           { label: isId ? 'Langkah' : 'Moves', value: String(moves) },
           { label: isId ? 'Waktu' : 'Time', value: `${(elapsed / 1000).toFixed(1)}s` },
-          { label: isId ? 'Terbaik' : 'Best', value: best ? `${best}` : '—' },
+          { label: isId ? 'Terbaik' : 'Best', value: best ? `${best}` : '0' },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl border px-3 py-2 text-center" style={{ background: 'var(--color-bg)', borderColor: 'var(--color-border)' }}>
             <div className="font-mono text-xs text-muted">{stat.label}</div>
@@ -1374,81 +1374,50 @@ export default function Arcade() {
   return (
     <section
       id="arcade"
-      className="py-12 lg:py-16 relative overflow-hidden"
+      className="arcade-section"
       aria-label="Arcade"
       ref={ref}
-      style={{ background: 'var(--color-surface)' }}
     >
       <div className="container-main">
         <SectionTitle
           size="sm"
-          label="ARCADE"
-          title={isId ? 'Istirahat sejenak, mainkan game.' : 'Take a break, play a game.'}
-          subtitle={isId ? 'Klik salah satu kartu untuk memulai permainan interaktif.' : 'Click a card to launch an interactive mini-game.'}
+          index="03"
+          label="Arcade"
+          title={isId ? 'Istirahat sejenak.' : 'Take a short break.'}
+          subtitle={isId
+            ? 'Tiga permainan kecil yang saya bangun sendiri, tanpa pustaka game.'
+            : 'Three small games I built from scratch, no game libraries.'}
         />
 
         <div
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto transition-[opacity,transform] duration-500 ${
+          className={`arcade-grid transition-[opacity,transform] duration-500 ${
             isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          {games.map((game) => (
+          {games.map((game, index) => (
             <button
               key={game.id}
               type="button"
               onClick={() => setActiveGame(game.id)}
-              className="game-card group relative rounded-xl border p-5 text-left cursor-pointer flex flex-col"
-              style={{
-                background: 'var(--color-bg)',
-              }}
+              className="arcade-card"
             >
-              {/* Tag */}
-              <span
-                className="absolute top-4 right-4 text-xs font-mono px-2.5 py-1 rounded-full border font-medium"
-                style={{
-                  background: 'var(--color-surface)',
-                  borderColor: 'color-mix(in srgb, var(--color-gold) 30%, transparent)',
-                  color: 'var(--color-gold-text)',
-                }}
-              >
-                {isId ? game.tag.id : game.tag.en}
-              </span>
-
-              {/* Icon */}
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
-                style={{
-                  background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)',
-                  borderColor: 'color-mix(in srgb, var(--color-gold) 30%, transparent)',
-                  color: 'var(--color-gold)',
-                }}
-              >
-                <Icon className={`${game.iconClass} text-xl`} aria-hidden="true" />
+              <div className="arcade-card__top">
+                <span className="arcade-card__index">{String(index + 1).padStart(2, '0')}</span>
+                <span className="arcade-card__tag">{isId ? game.tag.id : game.tag.en}</span>
               </div>
 
-              {/* Title */}
-              <h3
-                className="text-base sm:text-lg mb-2 font-semibold transition-colors duration-300"
-                style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
-              >
+              <h3 className="arcade-card__title">
                 {isId ? game.title.id : game.title.en}
               </h3>
 
-              {/* Description */}
-              <p className="text-xs sm:text-sm leading-relaxed flex-1" style={{ color: 'var(--color-muted)' }}>
+              <p className="arcade-card__body">
                 {isId ? game.description.id : game.description.en}
               </p>
 
-              {/* Play hint */}
-              <div
-                className="mt-5 pt-4 flex items-center justify-between"
-                style={{ borderTop: '1px solid var(--color-border)' }}
-              >
-                <span className="text-xs font-mono font-medium" style={{ color: 'var(--color-gold-text)' }}>
-                  {isId ? 'Mulai bermain' : 'Launch game'}
-                </span>
-                <Icon className="fa-solid fa-arrow-right text-xs text-gold transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </div>
+              <span className="arcade-card__cta">
+                {isId ? 'Mainkan' : 'Play'}
+                <Icon className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </span>
             </button>
           ))}
         </div>

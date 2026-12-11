@@ -16,15 +16,17 @@ const en = {
 
   // Hero
   hero: {
-    badge: 'Available for Projects',
-    greeting: 'Hi, I\'m',
-    name: 'Gungde',
-    fullName: 'I Gusti Ngurah Agung Gede Mayun',
-    role: 'Web Developer & Digital Marketing',
-    description: 'Building modern, fast, and responsive websites with a clear strategy to help your business grow.',
-    cta: 'View Projects',
-    ctaSecondary: 'Get In Touch',
-    scrollDown: 'Scroll to explore',
+    badge: 'AVAILABLE FOR NEW PROJECTS',
+    name: 'Gungde Mayun',
+    roleLead: 'Web developer',
+    roleEmphasis: 'digital marketer',
+    description: 'I build fast, clear websites for Bali businesses, then make sure the right people can find them.',
+    ctaPrimary: 'View selected work',
+    ctaSecondary: 'Chat on WhatsApp',
+    location: 'Batubulan, Bali · UTC+8',
+    latestProject: 'Latest: Bali Play Golf',
+    latestProjectHref: '/projects/bali-play-golf',
+    projectsLabel: 'Selected work',
   },
 
   // Stats

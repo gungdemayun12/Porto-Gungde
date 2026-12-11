@@ -1,6 +1,5 @@
 /**
- * ThemeToggle — tombol toggle tema light/dark
- * Ikon Font Awesome keren, border rapi, terlihat jelas di kedua mode.
+ * ThemeToggle — quiet icon control. Borderless on purpose.
  */
 import Icon from './Icon';
 import { useTheme } from '../../hooks/useTheme';
@@ -20,9 +19,7 @@ export default function ThemeToggle({ showLabel = false }) {
           ? (isId ? 'Beralih ke mode terang' : 'Switch to light mode')
           : (isId ? 'Beralih ke mode gelap' : 'Switch to dark mode')}
         aria-pressed={isDark}
-        className="chrome-button flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-surface/80
-          text-gold-text shadow-xs transition-all duration-300 hover:border-gold hover:bg-gold/10
-          hover:text-gold active:scale-95"
+        className="chrome-button"
       >
         <Icon className={`fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} text-sm`} aria-hidden="true" />
       </button>
@@ -33,7 +30,7 @@ export default function ThemeToggle({ showLabel = false }) {
     <div
       role="group"
       aria-label={isId ? 'Tema warna' : 'Color theme'}
-      className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface/80 p-1 shadow-xs"
+      className="inline-flex items-center gap-1"
     >
       {[
         { theme: 'light', label: isId ? 'Terang' : 'Light', icon: 'fa-sun', name: isId ? 'Mode terang' : 'Light mode' },
@@ -47,12 +44,9 @@ export default function ThemeToggle({ showLabel = false }) {
             onClick={() => setTheme(theme)}
             aria-label={name}
             aria-pressed={selected}
-            className={`flex min-h-11 items-center justify-center gap-2 rounded-md px-2.5 text-xs font-semibold
-              transition-all duration-200 active:scale-95 ${
-                selected
-                  ? 'bg-gold/15 text-gold-text ring-1 ring-gold/25'
-                  : 'text-muted hover:bg-gold/10 hover:text-gold-text'
-              }`}
+            className={`inline-flex min-h-11 items-center gap-2 px-2 text-xs font-medium transition-colors ${
+              selected ? 'text-[var(--color-text)]' : 'text-[var(--color-muted)] hover:text-[var(--color-text)]'
+            }`}
           >
             <Icon className={`fa-solid ${icon} text-xs`} aria-hidden="true" />
             <span>{label}</span>

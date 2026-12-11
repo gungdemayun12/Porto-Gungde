@@ -17,15 +17,12 @@ nav[class], header nav[class] { backdrop-filter: none; }
 }
 .btn-square.btn-square::before { background: none; }
 .btn-square--outline.btn-square--outline { background-color: var(--color-surface); }
-.app-download.app-download { background: #111815; border-color: #35443c; }
+.app-download.app-download { background: var(--color-surface); border-color: var(--color-border); }
 .app-download__halo,
 .app-download__grid,
 .loader-screen__aurora,
 .loader-screen__grid { display: none; }
 .app-download__icon.app-download__icon { box-shadow: none; }
-.project-card--app.project-card--app:hover,
-.project-card--app.project-card--app:focus-within { box-shadow: 0 8px 20px rgb(0 0 0 / 12%); }
-.project-card--app.project-card--app::after { background: var(--color-border); }
 .smart-image__shimmer.smart-image__shimmer { background: var(--color-surface); }
 .scroll-progress.scroll-progress,
 .loader-screen__fill.loader-screen__fill { background: #4fd19a; }
@@ -39,21 +36,20 @@ nav[class], header nav[class] { backdrop-filter: none; }
 .project-video__hint.project-video__hint { color: #fff; background: #111815; padding: 4px 8px; }
 
 :root {
-  --app-accent-text: #b23a06;
-  --app-accent-bg: rgba(253, 82, 15, 0.1);
-  --app-accent-border: rgba(253, 82, 15, 0.32);
+  --app-accent-text: #194B37;
+  --app-accent-bg: rgba(31, 92, 67, 0.1);
+  --app-accent-border: rgba(31, 92, 67, 0.3);
 }
 
 .dark {
-  --app-accent-text: #ff9a70;
-  --app-accent-bg: rgba(253, 82, 15, 0.14);
-  --app-accent-border: rgba(253, 82, 15, 0.42);
+  --app-accent-text: #93C8AC;
+  --app-accent-bg: rgba(61, 139, 106, 0.16);
+  --app-accent-border: rgba(61, 139, 106, 0.42);
 }
 
 /* ---------------------------------------------------------
-   SQUARE BUTTON SYSTEM — solid & outline, reference-inspired
-   Sharp corners, mono uppercase labels, animated arrow,
-   and a growing accent bar on the outline variant.
+   SQUARE BUTTON SYSTEM — same language as .btn-primary/.btn-outline
+   Body font, sentence case, 3px corners, no shimmer or glow.
    --------------------------------------------------------- */
 .btn-square {
   --sq-accent: var(--btn-primary-bg);
@@ -64,60 +60,50 @@ nav[class], header nav[class] { backdrop-filter: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  min-height: 3.05rem;
-  padding: 0.82rem 1.5rem;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.72rem 1.25rem;
   border: 1px solid var(--sq-accent);
-  border-radius: 2px;
+  border-radius: 3px;
   background-color: var(--sq-accent);
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12));
+  background-image: none;
   color: var(--sq-text);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  overflow: hidden;
-  isolation: isolate;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--sq-accent) 22%, transparent);
+  box-shadow: none;
   transition:
-    background-color 240ms var(--ease-luxury),
-    border-color 240ms var(--ease-luxury),
-    color 240ms var(--ease-luxury),
-    box-shadow 240ms var(--ease-luxury),
-    transform 240ms var(--ease-luxury);
+    background-color 220ms var(--ease-luxury),
+    border-color 220ms var(--ease-luxury),
+    color 220ms var(--ease-luxury),
+    transform 220ms var(--ease-luxury);
 }
 
 .btn-square::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 24%, rgba(255, 255, 255, 0.22) 46%, transparent 68%);
-  transform: translateX(-130%);
-  transition: transform 620ms var(--ease-luxury);
-  pointer-events: none;
+  display: none;
 }
 
 .btn-square:hover {
   background-color: var(--sq-accent-hover);
   border-color: var(--sq-accent-hover);
   color: var(--sq-text);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--sq-accent) 60%, transparent);
-}
-
-.btn-square:hover::before {
-  transform: translateX(130%);
+  transform: translateY(-1px);
+  box-shadow: none;
 }
 
 .btn-square:active {
   transform: translateY(0);
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--sq-accent) 26%, transparent);
+}
+
+.btn-square:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
 }
 
 .btn-square:disabled {
@@ -133,78 +119,57 @@ nav[class], header nav[class] { backdrop-filter: none; }
 }
 
 .btn-square__arrow {
-  font-size: 0.85em;
+  font-size: 0.82em;
   line-height: 1;
-  transition: transform 280ms var(--ease-luxury);
+  transition: transform 240ms var(--ease-luxury);
 }
 
 .btn-square:hover .btn-square__arrow {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 .btn-square__meta {
-  padding-left: 0.7rem;
-  border-left: 1px solid color-mix(in srgb, currentColor 32%, transparent);
-  font-size: 0.82em;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  padding-left: 0.65rem;
+  border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   opacity: 0.72;
 }
 
 .btn-square--sm {
   gap: 0.45rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.72rem;
-  font-size: 0.6rem;
-  letter-spacing: 0.11em;
+  min-height: 46px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8125rem;
 }
 
 .btn-square--sm .btn-square__meta {
   display: none;
 }
 
-/* App-branded solid variant (darker orange keeps white text readable) */
+/* Download CTA uses the same forest solid as the primary button. */
 .btn-square--app {
-  --sq-accent: #c7430b;
-  --sq-accent-hover: #a53607;
-  --sq-text: #ffffff;
+  --sq-accent: var(--btn-primary-bg);
+  --sq-accent-hover: var(--btn-primary-hover);
+  --sq-text: var(--btn-primary-text);
 }
 
-/* Outline variant — transparent with an accent bar that grows on hover */
+/* Outline variant — hairline border, flat hover wash. */
 .btn-square--outline {
-  background-color: color-mix(in srgb, var(--color-bg) 28%, transparent);
+  background-color: transparent;
   background-image: none;
-  border-color: color-mix(in srgb, var(--color-gold) 58%, var(--color-border));
-  color: var(--color-gold-text);
+  border-color: color-mix(in srgb, var(--btn-outline-border) 55%, var(--color-border));
+  color: var(--btn-outline-text);
   box-shadow: none;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.btn-square--outline::before {
-  display: none;
-}
-
-.btn-square--outline::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 28%;
-  height: 2px;
-  background-color: var(--color-gold);
-  transition: width 360ms var(--ease-luxury);
 }
 
 .btn-square--outline:hover {
-  background-color: color-mix(in srgb, var(--color-gold) 9%, transparent);
-  border-color: var(--color-gold);
-  color: var(--color-gold-text);
-  box-shadow: 0 10px 26px -16px color-mix(in srgb, var(--color-gold) 55%, transparent);
-}
-
-.btn-square--outline:hover::after {
-  width: 100%;
+  background-color: var(--btn-outline-hover-bg);
+  border-color: var(--btn-outline-hover-border);
+  color: var(--btn-outline-hover-text);
+  box-shadow: none;
 }
 
 .btn-square--neutral {
@@ -227,42 +192,17 @@ nav[class], header nav[class] { backdrop-filter: none; }
    --------------------------------------------------------- */
 .app-download {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
   padding: clamp(1.35rem, 4vw, 2.25rem);
-  border: 1px solid rgba(253, 82, 15, 0.24);
-  border-radius: 18px;
-  background:
-    radial-gradient(110% 140% at 92% -20%, rgba(253, 82, 15, 0.28) 0%, transparent 58%),
-    radial-gradient(90% 120% at 4% 130%, rgba(15, 107, 74, 0.36) 0%, transparent 62%),
-    linear-gradient(150deg, #0b1310 0%, #070b09 100%);
-  color: #eff8f2;
-  box-shadow: 0 24px 60px -36px rgba(7, 11, 9, 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: none;
 }
 
-.app-download__halo {
-  position: absolute;
-  top: -30%;
-  right: -8%;
-  width: min(58%, 420px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(253, 82, 15, 0.22) 0%, transparent 66%);
-  pointer-events: none;
-  z-index: -1;
-}
-
+.app-download__halo,
 .app-download__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(110% 90% at 80% 0%, #000 0%, transparent 78%);
-  mask-image: radial-gradient(110% 90% at 80% 0%, #000 0%, transparent 78%);
-  pointer-events: none;
-  z-index: -1;
+  display: none;
 }
 
 .app-download__top {
@@ -281,13 +221,13 @@ nav[class], header nav[class] { backdrop-filter: none; }
 .app-download__icon {
   display: grid;
   place-items: center;
-  width: 3.8rem;
-  height: 3.8rem;
+  width: 3.2rem;
+  height: 3.2rem;
   flex: 0 0 auto;
-  border: 1px solid rgba(253, 82, 15, 0.4);
-  border-radius: 14px;
-  background: rgba(253, 82, 15, 0.1);
-  box-shadow: 0 0 28px -6px rgba(253, 82, 15, 0.5);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-bg);
+  box-shadow: none;
 }
 
 .app-download__icon img {
@@ -306,27 +246,27 @@ nav[class], header nav[class] { backdrop-filter: none; }
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: #ffa27a;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-gold-text);
 }
 
 .app-download__title {
   margin-top: 0.45rem;
-  font-family: var(--font-heading);
-  font-size: clamp(1.2rem, 2.6vw, 1.65rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
 }
 
 .app-download__desc {
   margin-top: 0.45rem;
   max-width: 44ch;
   font-size: 0.86rem;
-  line-height: 1.6;
-  color: #a9c4b5;
+  line-height: 1.65;
+  color: var(--color-muted);
 }
 
 .app-download__cta {
@@ -340,7 +280,7 @@ nav[class], header nav[class] { backdrop-filter: none; }
   gap: 0.5rem;
   margin-top: 1.35rem;
   padding-top: 1.35rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--color-border);
 }
 
 .app-download__chips span {
@@ -348,19 +288,19 @@ nav[class], header nav[class] { backdrop-filter: none; }
   align-items: center;
   gap: 0.4rem;
   padding: 0.38rem 0.65rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: transparent;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c9dccf;
+  color: var(--color-muted);
 }
 
 .app-download__chips .ui-icon {
-  color: #ff8a5b;
+  color: var(--color-gold-text);
   font-size: 0.72rem;
 }
 
@@ -374,10 +314,10 @@ nav[class], header nav[class] { backdrop-filter: none; }
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #ffa27a;
+  color: var(--color-gold-text);
 }
 
 .app-download__steps {
@@ -393,26 +333,24 @@ nav[class], header nav[class] { backdrop-filter: none; }
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .app-download__step-index {
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
-  color: #ff8a5b;
+  color: var(--color-gold-text);
   padding-top: 0.15rem;
 }
 
 .app-download__steps p {
   font-size: 0.79rem;
-  line-height: 1.55;
-  color: #b9d1c2;
+  line-height: 1.6;
+  color: var(--color-muted);
 }
 
 .app-download__note {
@@ -422,11 +360,11 @@ nav[class], header nav[class] { backdrop-filter: none; }
   margin-top: 1.1rem;
   font-size: 0.71rem;
   line-height: 1.55;
-  color: rgba(201, 220, 207, 0.62);
+  color: var(--color-muted);
 }
 
 .app-download__note .ui-icon {
-  color: #ff8a5b;
+  color: var(--color-gold-text);
   margin-top: 0.15rem;
 }
 
@@ -449,23 +387,7 @@ nav[class], header nav[class] { backdrop-filter: none; }
   }
 }
 
-.project-card--app:hover,
-.project-card--app:focus-within {
-  border-color: color-mix(in srgb, #fd520f 52%, var(--color-border)) !important;
-  box-shadow:
-    0 4px 6px rgba(0, 0, 0, 0.05),
-    0 20px 48px -16px rgba(253, 82, 15, 0.32),
-    0 0 0 1px rgba(253, 82, 15, 0.16) inset;
-}
-
-.project-card--app::after {
-  background: linear-gradient(90deg, transparent, rgba(253, 82, 15, 0.7), transparent);
-}
-
-.project-card--app:hover::after,
-.project-card--app:focus-within::after {
-  opacity: 1;
-}
+/* App cards share the quiet card treatment; app colours stay inside the preview. */
 
 /* ---------------------------------------------------------
    SMART IMAGE — shimmer placeholder + fade-in

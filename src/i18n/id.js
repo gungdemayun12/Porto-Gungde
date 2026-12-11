@@ -16,15 +16,17 @@ const id = {
 
   // Hero
   hero: {
-    badge: 'Tersedia untuk Proyek',
-    greeting: 'Halo, saya',
-    name: 'Gungde',
-    fullName: 'I Gusti Ngurah Agung Gede Mayun',
-    role: 'Web Developer & Pemasaran Digital',
-    description: 'Membangun website modern, cepat, dan responsif dengan strategi yang terarah untuk membantu pertumbuhan bisnis Anda.',
-    cta: 'Lihat Proyek',
-    ctaSecondary: 'Hubungi Saya',
-    scrollDown: 'Scroll untuk jelajah',
+    badge: 'TERBUKA UNTUK PROYEK BARU',
+    name: 'Gungde Mayun',
+    roleLead: 'Web developer',
+    roleEmphasis: 'pemasaran digital',
+    description: 'Saya membangun website cepat dan jelas untuk bisnis di Bali, lalu memastikan orang yang tepat dapat menemukan mereka.',
+    ctaPrimary: 'Lihat karya unggulan',
+    ctaSecondary: 'Chat via WhatsApp',
+    location: 'Batubulan, Bali · UTC+8',
+    latestProject: 'Terbaru: Bali Play Golf',
+    latestProjectHref: '/projects/bali-play-golf',
+    projectsLabel: 'Karya unggulan',
   },
 
   // Stats

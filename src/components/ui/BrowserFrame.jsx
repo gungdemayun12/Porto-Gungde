@@ -24,6 +24,7 @@ export default function BrowserFrame({
   className = '',
   loading = 'lazy',
   decoding = 'async',
+  fetchPriority,
   objectFit = 'cover',
   children,
   fallbackChar = '?',
@@ -49,13 +50,13 @@ export default function BrowserFrame({
             alt={alt}
             loading={loading}
             decoding={decoding}
+            fetchPriority={fetchPriority}
             style={{ objectFit }}
           />
         ) : (
           <span className="browser-frame__fallback">{fallbackChar}</span>
         )}
         {children}
-        <span className="browser-frame__sheen" />
       </div>
     </div>
   );

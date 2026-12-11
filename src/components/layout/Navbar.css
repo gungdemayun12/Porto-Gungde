@@ -1,242 +1,268 @@
 /* =========================================================
-   NAVBAR — quiet chrome with tactile hover + active states
-   Only colour, transform and opacity animate, so the header
-   stays light even while scroll-spy swaps the active item.
+   NAVBAR â€” one quiet hairline bar. No floating pill, no glass.
    ========================================================= */
 
 .site-header {
-  transition: transform 220ms var(--ease-luxury);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 260ms var(--ease-luxury),
+    border-color 260ms var(--ease-luxury);
 }
 
 .site-header.is-scrolled {
-  padding-top: 0.65rem;
+  background: var(--color-bg);
+  border-bottom-color: var(--color-border);
 }
 
-@media (min-width: 640px) {
-  .site-header.is-scrolled {
-    padding-top: 0.7rem;
-  }
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 72px;
+  transition: height 260ms var(--ease-luxury);
 }
 
-.site-nav {
-  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
-  transition:
-    background-color 480ms var(--ease-luxury),
-    border-color 480ms var(--ease-luxury),
-    box-shadow 220ms var(--ease-luxury);
-}
-
-.site-nav.is-scrolled {
-  padding-block: 0.55rem;
-  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
-  border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
-  box-shadow:
-    0 8px 30px rgb(0 0 0 / 10%),
-    0 1px 0 color-mix(in srgb, var(--color-gold) 10%, transparent);
-}
-
-.dark .site-nav {
-  background: color-mix(in srgb, #0a120d 85%, transparent);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
-}
-
-.dark .site-nav.is-scrolled {
-  background: color-mix(in srgb, #0a120d 92%, transparent);
-  border-color: color-mix(in srgb, var(--color-gold) 34%, transparent);
-  box-shadow:
-    0 8px 32px rgb(0 0 0 / 50%),
-    0 1px 0 color-mix(in srgb, var(--color-gold) 14%, transparent);
-}
-
-.nav-links {
-  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
-  border-color: var(--color-border);
+.site-header.is-scrolled .site-bar {
+  height: 62px;
 }
 
 /* ---------- Brand ---------- */
-.brand-mark {
-  transition: transform 420ms var(--ease-luxury);
-  will-change: transform;
+.brand-link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+  text-decoration: none;
 }
 
-.brand-link:hover .brand-mark {
-  transform: rotate(-3deg) scale(1.06);
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 2px;
 }
 
-.brand-name {
-  position: relative;
-  display: inline-block;
+.brand-word {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition: color 200ms var(--ease-luxury);
 }
 
-.brand-name::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: -0.18rem;
-  left: 0;
-  height: 1px;
-  background: var(--color-gold);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 360ms var(--ease-luxury);
-  pointer-events: none;
+.brand-link:hover .brand-word {
+  color: var(--color-gold-text);
 }
 
-.brand-link:hover .brand-name::after {
-  transform: scaleX(1);
+/* ---------- Section links ---------- */
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 1.4rem;
 }
 
-/* ---------- Desktop section links ---------- */
+@media (min-width: 1120px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
 .nav-link {
   position: relative;
-  isolation: isolate;
-  padding: 0.375rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   min-height: 44px;
-  border-radius: 8px;
+  padding: 0.25rem 0;
+  border: 0;
   background: transparent;
   color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.025em;
+  white-space: nowrap;
   cursor: pointer;
-  transition:
-    color 240ms var(--ease-luxury),
-    background-color 280ms var(--ease-luxury),
-    transform 320ms var(--ease-luxury),
-    box-shadow 320ms var(--ease-luxury);
+  transition: color 200ms var(--ease-luxury), transform 200ms var(--ease-luxury);
 }
 
-.nav-link::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--color-gold) 10%, transparent);
-  opacity: 0;
-  transform: scale(0.84);
-  transition:
-    opacity 240ms var(--ease-luxury),
-    transform 320ms var(--ease-luxury);
-  pointer-events: none;
+.nav-link__icon {
+  font-size: 0.7rem;
+  color: color-mix(in srgb, var(--color-muted) 80%, transparent);
+  transition: color 200ms var(--ease-luxury);
 }
 
-.nav-link__label {
-  position: relative;
-  display: inline-block;
+.nav-link:hover {
+  color: var(--color-text);
+  transform: translateY(-1px);
 }
 
-.nav-link__label::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: -0.2rem;
-  left: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 280ms var(--ease-luxury);
-  pointer-events: none;
-}
-
-@media (hover: hover) {
-  .nav-link:not(.is-active):hover {
-    color: var(--color-text);
-    transform: translateY(-1px);
-  }
-
-  .nav-link:not(.is-active):hover::before {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .nav-link:not(.is-active):hover .nav-link__label::after {
-    transform: scaleX(1);
-  }
+.nav-link:hover .nav-link__icon {
+  color: var(--color-gold-text);
 }
 
 .nav-link.is-active {
-  background: var(--color-gold);
-  color: var(--color-on-accent);
-  font-weight: 700;
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 16%),
-    0 6px 16px -10px color-mix(in srgb, var(--color-gold) 85%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 26%);
-  animation: nav-active-in 420ms var(--ease-luxury);
+  color: var(--color-text);
+  font-weight: 600;
 }
 
-.nav-link.is-active::before {
-  opacity: 0;
+.nav-link.is-active .nav-link__icon {
+  color: var(--color-gold-text);
 }
 
-.nav-link.is-active .nav-link__label::after {
-  display: none;
+/* ---------- Right side ---------- */
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
-/* ---------- Small chrome buttons ---------- */
+/* Borderless icon control (theme toggle). */
 .chrome-button {
-  transition:
-    transform 320ms var(--ease-luxury),
-    border-color 260ms var(--ease-luxury),
-    background-color 260ms var(--ease-luxury),
-    color 260ms var(--ease-luxury),
-    box-shadow 320ms var(--ease-luxury);
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 200ms var(--ease-luxury), background-color 200ms var(--ease-luxury);
 }
 
-.chrome-button i {
-  transition: transform 360ms var(--ease-luxury);
+.chrome-button:hover {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
 }
 
-@media (hover: hover) {
-  .chrome-button:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 7px 18px -14px color-mix(in srgb, var(--color-gold) 80%, transparent);
-  }
-
-  .chrome-button:hover i {
-    transform: rotate(-8deg) scale(1.06);
-  }
-}
-
-.chrome-button:active {
-  transform: scale(0.95);
-}
-
-/* ---------- Language toggle + CTA ---------- */
+/* Language switch: plain text, slash separator. */
 .lang-toggle {
-  transition:
-    border-color 260ms var(--ease-luxury),
-    box-shadow 320ms var(--ease-luxury);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0 0.25rem;
+  color: var(--color-muted);
 }
 
-@media (hover: hover) {
-  .lang-toggle:hover {
-    border-color: color-mix(in srgb, var(--color-gold) 42%, var(--color-border));
-    box-shadow: 0 6px 16px -14px color-mix(in srgb, var(--color-gold) 70%, transparent);
-  }
+.lang-toggle__btn {
+  min-width: 32px;
+  height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color 200ms var(--ease-luxury);
+}
+
+.lang-toggle__btn:hover {
+  color: var(--color-text);
 }
 
 .lang-toggle__btn[aria-pressed='true'] {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%);
+  color: var(--color-text);
+  font-weight: 700;
 }
 
-.nav-cta__icon {
+.lang-toggle__sep {
+  color: var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  user-select: none;
+}
+
+/* Quiet contact link. */
+.nav-contact {
+  display: none;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms var(--ease-luxury);
+}
+
+@media (min-width: 1120px) {
+  .nav-contact {
+    display: inline-flex;
+  }
+}
+
+.nav-contact__icon {
+  font-size: 0.65rem;
+  transition: transform 260ms var(--ease-luxury);
+}
+
+.nav-contact:hover {
+  color: var(--color-gold-text);
+}
+
+.nav-contact:hover .nav-contact__icon {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Hamburger ---------- */
+.menu-btn {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menu-btn:hover {
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+}
+
+.menu-btn__line {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: currentColor;
   transition: transform 300ms var(--ease-luxury);
 }
 
-.nav-cta:hover .nav-cta__icon {
-  transform: translate(2px, -2px) rotate(-6deg);
+.menu-btn.is-open .menu-btn__line:nth-child(1) {
+  transform: translateY(3.75px) rotate(45deg);
 }
 
-/* ---------- Focus + reduced motion ---------- */
+.menu-btn.is-open .menu-btn__line:nth-child(2) {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+@media (min-width: 1120px) {
+  .menu-btn {
+    display: none;
+  }
+}
+
+/* ---------- Focus ---------- */
 .nav-link:focus-visible,
 .chrome-button:focus-visible,
 .lang-toggle__btn:focus-visible,
+.menu-btn:focus-visible,
+.nav-contact:focus-visible,
 .brand-link:focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
@@ -244,37 +270,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .site-header,
-  .site-nav,
+  .site-bar,
+  .brand-word,
   .nav-link,
-  .nav-link::before,
-  .nav-link__label::after,
-  .brand-mark,
-  .brand-name::after,
+  .nav-link::after,
   .chrome-button,
-  .chrome-button i,
-  .lang-toggle,
-  .nav-cta__icon {
+  .lang-toggle__btn,
+  .nav-contact,
+  .nav-contact__icon,
+  .menu-btn,
+  .menu-btn__line {
     transition: none !important;
-    animation: none !important;
-  }
-
-  .brand-link:hover .brand-mark,
-  .nav-link:not(.is-active):hover,
-  .chrome-button:hover,
-  .chrome-button:hover i,
-  .nav-cta:hover .nav-cta__icon {
-    transform: none !important;
-  }
-}
-
-@keyframes nav-active-in {
-  from {
-    transform: translateY(1px) scale(0.96);
-    opacity: 0.65;
-  }
-
-  to {
-    transform: translateY(0) scale(1);
-    opacity: 1;
   }
 }

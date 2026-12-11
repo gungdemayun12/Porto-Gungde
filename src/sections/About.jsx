@@ -1,282 +1,135 @@
 /**
- * About — dual-mode safe, Font Awesome icons, matched dual button pair.
+ * About: portrait, short bio, two service notes.
+ * Decoration removed: no offset frame, icon boxes, or stat cards.
  */
 import gungdePhoto from '../assets/gung.webp';
 import { useLang } from '../hooks/useLang';
-import { useInView } from '../hooks/useInView';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { projectCounts } from '../data/stats';
-import Icon from '../components/ui/Icon';
 import Button from '../components/ui/Button';
+import SectionTitle from '../components/ui/SectionTitle';
 
-// Angka di kartu About dihitung dari data proyek & pengalaman yang sebenarnya.
 const STAT_ITEMS = [
-  { value: `${projectCounts.total}`, icon: 'fa-solid fa-briefcase', label: { en: 'Projects', id: 'Proyek' } },
-  { value: `${projectCounts.mobile}`, icon: 'fa-solid fa-mobile-screen-button', label: { en: 'Android Apps', id: 'Aplikasi Android' } },
+  { value: `${projectCounts.total}`, label: { en: 'Projects shipped', id: 'Proyek selesai' } },
+  { value: `${projectCounts.mobile}`, label: { en: 'Android apps', id: 'Aplikasi Android' } },
 ];
 
 const SKILLS = [
-  { icon: 'fa-brands fa-react',      label: 'React' },
-  { icon: 'fa-brands fa-js',         label: 'JavaScript' },
-  { icon: 'fa-solid fa-database',    label: 'MySQL' },
-  { icon: 'fa-brands fa-laravel',    label: 'Laravel' },
-  { icon: 'fa-brands fa-wordpress',  label: 'WordPress' },
-  { icon: 'fa-brands fa-php',        label: 'PHP' },
-  { icon: 'fa-brands fa-css3-alt',   label: 'Tailwind' },
-  { icon: 'fa-solid fa-magnifying-glass', label: 'SEO' },
+  'React',
+  'JavaScript',
+  'Laravel',
+  'PHP',
+  'MySQL',
+  'WordPress',
+  'Tailwind',
+  'SEO',
 ];
 
 export default function About() {
   const { lang } = useLang();
-  const { ref } = useInView({ triggerOnce: true });
   const isId = lang === 'id';
 
   const photoRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
   const copyRef = useScrollReveal({ rootMargin: '0px 0px -40px 0px' });
 
+  const services = [
+    {
+      index: '01',
+      title: isId ? 'Pengembangan web' : 'Web development',
+      body: isId
+        ? 'Website modern yang cepat dan responsif, dibangun dengan struktur rapi dan performa yang dijaga.'
+        : 'Modern, fast, and responsive websites built on a clean structure with performance kept in check.',
+      tags: ['React', 'Laravel', 'MySQL'],
+    },
+    {
+      index: '02',
+      title: isId ? 'Pemasaran digital' : 'Digital marketing',
+      body: isId
+        ? 'Strategi pemasaran, SEO lokal, dan kampanye bertarget untuk menjangkau audiens yang tepat.'
+        : 'Marketing strategy, local SEO, and targeted campaigns that reach the right audience.',
+      tags: ['SEO', 'Google Ads', 'Analytics'],
+    },
+  ];
+
   return (
-    <section
-      id="about"
-      className="section-padding relative overflow-hidden"
-      aria-label="About"
-      ref={ref}
-    >
-      <div className="container-main relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* ── Photo column ── */}
-          <div ref={photoRef} className="sr-slide-left lg:col-span-5 flex justify-center lg:justify-start">
-            <div className="relative w-full max-w-[280px] sm:max-w-[320px] lg:max-w-[350px]">
-              {/* Photo + decorative offset frame.
-                  Frame dibungkus bersama foto agar tingginya selalu mengikuti
-                  foto, bukan ikut memanjang mengikuti baris statistik. */}
-              <div className="relative">
-                <div
-                  className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-2xl pointer-events-none"
-                  style={{
-                    border: '1px solid color-mix(in srgb, var(--color-gold) 35%, transparent)',
-                    background: 'color-mix(in srgb, var(--color-gold) 4%, var(--color-surface))',
-                  }}
-                />
-                {/* Corner decorations */}
-                <span
-                  className="absolute -top-2 -left-2 w-4 h-4 pointer-events-none"
-                  style={{
-                    borderTop: '2px solid var(--color-gold)',
-                    borderLeft: '2px solid var(--color-gold)',
-                    borderRadius: '2px 0 0 0',
-                  }}
-                />
-                <span
-                  className="absolute -bottom-2 -right-2 w-4 h-4 pointer-events-none"
-                  style={{
-                    borderBottom: '2px solid var(--color-gold)',
-                    borderRight: '2px solid var(--color-gold)',
-                    borderRadius: '0 0 2px 0',
-                  }}
-                />
+    <section id="about" className="section-padding" aria-label="About">
+      <div className="container-main">
+        <SectionTitle
+          index="02"
+          label={isId ? 'Tentang' : 'About'}
+          title={isId ? "Developer dengan naluri pemasar." : "A developer with a marketer's eye."}
+          subtitle={isId
+            ? 'Saya membangun website sekaligus memikirkan bagaimana orang menemukan dan menggunakannya.'
+            : 'I build websites, and think about how people find and use them.'}
+        />
 
-                {/* Photo */}
-                <div
-                  className="relative rounded-2xl overflow-hidden border aspect-[11/18]"
-                  style={{ borderColor: 'var(--color-border)', background: 'var(--color-surface)' }}
-                >
-                  <img
-                    src={gungdePhoto}
-                    alt="Gungde Mayun, web developer dan digital marketing"
-                    width="550"
-                    height="900"
-                    className="w-full h-full object-contain object-center"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-transparent pointer-events-none" />
-                </div>
-              </div>
-
-              {/* Stats row */}
-              <div
-                className="mt-4 grid grid-cols-2 rounded-xl overflow-hidden"
-                style={{
-                  border: '1px solid var(--color-border)',
-                  background: 'var(--color-surface)',
-                  boxShadow: '0 4px 14px -4px rgba(0,0,0,0.12)',
-                }}
-              >
-                {STAT_ITEMS.map(({ value, icon, label }, i) => (
-                  <div
-                    key={value}
-                    className="flex flex-col items-center py-3.5 px-2 text-center relative"
-                    style={{
-                      borderRight: i < STAT_ITEMS.length - 1 ? '1px solid var(--color-border)' : 'none',
-                    }}
-                  >
-                    {/* Top accent line on first stat */}
-                    {i === 0 && (
-                      <span
-                        className="absolute top-0 left-4 right-4 h-[1.5px] rounded-full"
-                        style={{ background: 'var(--color-gold)', opacity: 0.6 }}
-                      />
-                    )}
-                    <Icon className={`${icon} text-xs mb-1`} style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
-                    <span
-                      className="text-lg sm:text-xl font-bold leading-tight"
-                      style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-text)' }}
-                    >
-                      {value}
-                    </span>
-                    <span
-                      className="text-xs font-mono mt-1 font-medium"
-                      style={{ color: 'var(--color-muted)' }}
-                    >
-                      {label[lang] || label.en}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Skills strip */}
-              <div
-                className="mt-3 flex flex-wrap gap-1.5 justify-center"
-              >
-                {SKILLS.map(({ icon, label }) => (
-                  <span
-                    key={label}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium"
-                    style={{
-                      background: 'color-mix(in srgb, var(--color-gold) 8%, var(--color-surface))',
-                      border: '1px solid color-mix(in srgb, var(--color-gold) 20%, var(--color-border))',
-                      color: 'var(--color-muted)',
-                    }}
-                  >
-                    <Icon className={`${icon} text-[9px]`} style={{ color: 'var(--color-gold)' }} aria-hidden="true" />
-                    {label}
-                  </span>
-                ))}
-              </div>
+        <div className="about-grid">
+          {/* Portrait */}
+          <div ref={photoRef} className="sr-fade-up about-portrait">
+            <div className="about-portrait__frame">
+              <img
+                src={gungdePhoto}
+                alt="Gungde Mayun, web developer dan digital marketing"
+                width="550"
+                height="900"
+                className="about-portrait__img"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
+
+            <div className="about-portrait__caption">
+              <span className="about-portrait__name">Gungde Mayun</span>
+              <span className="about-portrait__meta">Batubulan, Bali</span>
+            </div>
+
+            <dl className="about-stats">
+              {STAT_ITEMS.map((item) => (
+                <div key={item.label.en} className="about-stat">
+                  <dd>{item.value}</dd>
+                  <dt>{isId ? item.label.id : item.label.en}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          {/* ── Copy column ── */}
-          <div ref={copyRef} className="sr-slide-right lg:col-span-7 flex flex-col justify-center">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-3 mb-4">
-              <span className="h-px w-8" style={{ background: 'var(--color-gold)' }} />
-              <span
-                className="font-mono text-xs tracking-wide font-medium"
-                style={{ color: 'var(--color-gold-text)' }}
-              >
-                {isId ? 'Tentang saya' : 'About me'}
-              </span>
-            </div>
+          {/* Copy */}
+          <div ref={copyRef} className="sr-fade-up about-copy">
+            <p className="about-lede">
+              {isId
+                ? 'Saya web developer dari Bali yang membangun website modern, cepat, dan responsif, lalu membantu strategi pemasaran digital di belakangnya.'
+                : 'I am a web developer based in Bali, building modern, fast, and responsive websites, backed by a clear digital marketing strategy.'}
+            </p>
+            <p>
+              {isId
+                ? 'Setiap proyek dikerjakan secara transparan: menentukan ruang lingkup, menyusun struktur desain, hingga merapikan performa dan SEO sebelum rilis.'
+                : 'Every project is handled transparently, from scoping and design structure through to performance and SEO before launch.'}
+            </p>
 
-            {/* Heading */}
-            <h2
-              className="mb-5 leading-[1.08]"
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontWeight: 700,
-                fontSize: 'clamp(1.85rem, 4vw, 2.85rem)',
-                letterSpacing: '-0.035em',
-                color: 'var(--color-text)',
-              }}
-            >
-              Web Developer
-              <br />
-              <em
-                className="gradient-gold-text"
-                style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontWeight: 400 }}
-              >
-                {isId ? 'Pemasaran Digital' : 'Digital Marketing'}
-              </em>
-            </h2>
-
-            {/* Body copy */}
-            <div
-              className="space-y-4 text-base leading-relaxed max-w-[60ch] mb-8"
-              style={{ color: 'var(--color-muted)' }}
-            >
-              <p>
-                {isId
-                  ? 'Saya adalah web developer dari Bali yang berfokus membangun website modern, cepat, dan responsif, serta membantu kebutuhan pemasaran digital agar bisnis Anda berkembang.'
-                  : 'I am a web developer based in Bali specializing in building modern, fast, and responsive websites, combined with digital marketing strategies that drive real results.'}
-              </p>
-              <p>
-                {isId
-                  ? 'Setiap proyek dikerjakan secara transparan — mulai dari penentuan ruang lingkup, struktur desain, hingga optimasi performa dan SEO.'
-                  : 'Every project is handled with transparency — from scoping and architectural design to performance optimization and SEO.'}
-              </p>
-            </div>
-
-            {/* Service cards with Font Awesome icons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-              {[
-                {
-                  iconClass: 'fa-solid fa-code',
-                  title: isId ? 'Pengembangan Web' : 'Web Development',
-                  body: isId
-                    ? 'Website modern, cepat, dan responsif dengan struktur rapi dan performa optimal.'
-                    : 'Modern, fast, and responsive websites built with clean architecture and peak performance.',
-                  tags: ['React', 'Laravel', 'MySQL'],
-                },
-                {
-                  iconClass: 'fa-solid fa-bullhorn',
-                  title: isId ? 'Pemasaran Digital' : 'Digital Marketing',
-                  body: isId
-                    ? 'Strategi pemasaran digital, optimasi SEO lokal, dan kampanye bertarget untuk menjangkau audiens tepat.'
-                    : 'Digital marketing strategies, local SEO optimization, and targeted campaigns to reach the right audience.',
-                  tags: ['SEO', 'Google Ads', 'Analytics'],
-                },
-              ].map(({ iconClass, title, body, tags }) => (
-                <div
-                  key={title}
-                  className="relative p-5 rounded-xl border overflow-hidden"
-                  style={{ background: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
-                >
-                  <div className="flex items-start gap-3.5">
-                    <div
-                      className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-                      style={{
-                        background: 'color-mix(in srgb, var(--color-gold) 10%, transparent)',
-                        border: '1px solid color-mix(in srgb, var(--color-gold) 28%, transparent)',
-                        color: 'var(--color-gold)',
-                      }}
-                    >
-                      <Icon className={`${iconClass} text-base`} aria-hidden="true" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4
-                        className="text-sm tracking-wide mb-1"
-                        style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, color: 'var(--color-text)' }}
-                      >
-                        {title}
-                      </h4>
-                      <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--color-muted)' }}>
-                        {body}
-                      </p>
-                      <div className="flex flex-wrap gap-1">
-                        {tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold"
-                            style={{
-                              background: 'color-mix(in srgb, var(--color-gold) 8%, var(--color-bg))',
-                              color: 'var(--color-gold-text)',
-                              border: '1px solid color-mix(in srgb, var(--color-gold) 18%, transparent)',
-                            }}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+            <div className="about-services">
+              {services.map((service) => (
+                <article key={service.index} className="about-service">
+                  <span className="about-service__index">{service.index}</span>
+                  <div>
+                    <h3 className="about-service__title">{service.title}</h3>
+                    <p className="about-service__body">{service.body}</p>
+                    <ul className="about-service__tags">
+                      {service.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
 
-            {/* Dual CTA row — identical height, padding, font */}
-            <div className="flex flex-col sm:flex-row gap-3.5 items-stretch sm:items-center mb-5">
-              {/* PRIMARY — gold fill */}
+            <ul className="about-skills" aria-label={isId ? 'Keahlian' : 'Skills'}>
+              {SKILLS.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+
+            <div className="about-actions">
               <Button
                 variant="primary"
                 href="#contact"
@@ -285,11 +138,9 @@ export default function About() {
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <Icon className="fa-solid fa-paper-plane text-sm" aria-hidden="true" />
-                <span>{isId ? 'Hubungi Saya' : 'Get in Touch'}</span>
+                <span>{isId ? 'Hubungi saya' : 'Get in touch'}</span>
               </Button>
 
-              {/* OUTLINE — gold border */}
               <Button
                 variant="outline"
                 href="#projects"
@@ -298,19 +149,8 @@ export default function About() {
                   document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <Icon className="fa-solid fa-layer-group text-sm" aria-hidden="true" />
-                <span>{isId ? 'Lihat Proyek' : 'View Projects'}</span>
+                <span>{isId ? 'Lihat proyek' : 'View projects'}</span>
               </Button>
-            </div>
-
-            {/* Disclaimer / reassurance note */}
-            <div className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--color-muted)' }}>
-              <Icon className="fa-solid fa-circle-check text-sm" style={{ color: 'var(--color-gold)', flexShrink: 0 }} aria-hidden="true" />
-              <span>
-                {isId
-                  ? 'Fokus pada hasil nyata, kepuasan klien, dan komunikasi yang transparan.'
-                  : 'Committed to real results, client satisfaction, and transparent communication.'}
-              </span>
             </div>
           </div>
         </div>

@@ -30,34 +30,35 @@
     linear-gradient(145deg, #0A100D 0%, #070B09 58%, #050807 100%);
 }
 
-/* Accent bloom behind the browser window */
+/* Accent bloom behind the browser window — dosed, not dominant (R-13) */
 .project-poster__glow {
   position: absolute;
-  top: -30%;
-  right: -12%;
-  width: 68%;
-  height: 150%;
+  top: -20%;
+  right: -8%;
+  width: 52%;
+  height: 120%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--poster-accent) 40%, transparent),
+    color-mix(in srgb, var(--poster-accent) 28%, transparent),
     transparent
   );
-  opacity: 0.55;
+  opacity: 0.35;
   pointer-events: none;
-  transition: opacity 600ms var(--ease-luxury, ease);
+  transition: opacity 500ms var(--ease-luxury, ease);
 }
 
-/* Faint technical grid */
+/* Faint technical grid — minimal texture only (R-07) */
 .project-poster__grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(85% 90% at 72% 36%, #000 10%, transparent 78%);
-  mask-image: radial-gradient(85% 90% at 72% 36%, #000 10%, transparent 78%);
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(80% 85% at 70% 35%, #000 8%, transparent 75%);
+  mask-image: radial-gradient(80% 85% at 70% 35%, #000 8%, transparent 75%);
   pointer-events: none;
+  opacity: 0.6;
 }
 
 /* ---------- Copy column ---------- */
@@ -218,30 +219,29 @@
 .project-poster__shot {
   position: absolute;
   z-index: 1;
-  top: 18%;
-  right: -6%;
-  width: 54%;
+  top: 16%;
+  right: -4%;
+  width: 52%;
   height: 88%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--poster-accent) 42%, rgba(255, 255, 255, 0.14));
+  border: 1px solid color-mix(in srgb, var(--poster-accent) 30%, rgba(255, 255, 255, 0.1));
   border-radius: 0.5rem;
   background: #0A110E;
   box-shadow:
-    0 26px 46px -20px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 0 34px -14px color-mix(in srgb, var(--poster-accent) 60%, transparent);
-  transform: rotate(-1.6deg);
-  transition: transform 700ms var(--ease-luxury, ease);
+    0 20px 36px -16px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  transform: rotate(-1.2deg);
+  transition: transform 500ms var(--ease-luxury, ease);
 }
 
 .project-card:hover .project-poster__shot {
-  transform: rotate(0deg) scale(1.03);
+  transform: rotate(0deg) scale(1.02);
 }
 
 .project-card:hover .project-poster__glow {
-  opacity: 0.85;
+  opacity: 0.55;
 }
 
 .project-poster__chrome {
@@ -321,10 +321,10 @@
   background: linear-gradient(
     112deg,
     transparent 32%,
-    rgba(255, 255, 255, 0.14) 48%,
+    rgba(255, 255, 255, 0.08) 48%,
     transparent 64%
   );
-  opacity: 0.45;
+  opacity: 0.25;
   pointer-events: none;
 }
 

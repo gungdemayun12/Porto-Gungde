@@ -1,5 +1,5 @@
 /**
- * HeroLanyard — kartu ID 3D dengan fallback statis yang ringan.
+ * HeroLanyard: kartu ID 3D dengan fallback statis yang ringan.
  *
  * Strategi pemuatan (penting untuk performa):
  * 1. Semua perangkat langsung melihat `StaticBadge` (foto + CSS) sehingga
@@ -8,7 +8,7 @@
  *    layak: WebGL tersedia, bukan perangkat hemat data/lemah, bukan layar
  *    sentuh kecil, dan pengguna tidak meminta reduced-motion.
  * 3. Di layar sentuh, kartu tetap berbentuk 3D secara visual memakai fallback
- *    statis — jadi tampilan mobile konsisten tanpa biaya unduhan besar.
+ *    statis, jadi tampilan mobile konsisten tanpa biaya unduhan besar.
  */
 import { lazy, Suspense, useState, useEffect, useRef, Component } from 'react';
 import { useBreakpoint } from '../../hooks/useBreakpoint';
@@ -39,7 +39,7 @@ class WebGLErrorBoundary extends Component {
   }
 }
 
-/** Placeholder saat kartu 3D sedang dimuat — menjaga tinggi layout. */
+/** Placeholder saat kartu 3D sedang dimuat, menjaga tinggi layout. */
 function LanyardSkeleton() {
   return <StaticBadge />;
 }

@@ -10,20 +10,20 @@
 
 export const experienceData = [
   {
-    year: '2025 — Now',
-    yearId: '2025 — Sekarang',
+    year: '2025 – Now',
+    yearId: '2025 – Sekarang',
     type: 'work',
     role: { en: 'Freelance Web Developer', id: 'Freelance Web Developer' },
     company: { en: 'Independent', id: 'Mandiri' },
     location: 'Bali, Indonesia',
     description: {
-      en: 'Working independently with businesses across Bali — tour operators, spas, creative studios, and event services. I build custom systems and websites: tour booking platforms, online ordering, management dashboards, and company profiles, all light on mobile and structured to be found on Google.',
-      id: 'Bekerja secara mandiri bersama pelaku usaha di Bali — operator tour, spa, studio kreatif, dan layanan acara. Saya membangun sistem dan website sesuai kebutuhan: sistem pemesanan tour, pemesanan online, dashboard pengelolaan, hingga company profile, semuanya ringan di ponsel dan tersusun agar mudah ditemukan di Google.',
+      en: 'Working independently with businesses across Bali: tour operators, spas, creative studios, and event services. I build custom systems and websites: tour booking platforms, online ordering, management dashboards, and company profiles, all light on mobile and structured to be found on Google.',
+      id: 'Bekerja secara mandiri bersama pelaku usaha di Bali: operator tour, spa, studio kreatif, dan layanan acara. Saya membangun sistem dan website sesuai kebutuhan: sistem pemesanan tour, pemesanan online, dashboard pengelolaan, hingga company profile, semuanya ringan di ponsel dan tersusun agar mudah ditemukan di Google.',
     },
   },
   {
-    year: 'July — November 2026',
-    yearId: 'Juli — November 2026',
+    year: 'July – November 2026',
+    yearId: 'Juli – November 2026',
     type: 'work',
     role: { en: 'Web Developer & Digital Marketing Intern', id: 'Magang Web Developer & Digital Marketing' },
     company: { en: 'Artsyana ID', id: 'Artsyana ID' },
