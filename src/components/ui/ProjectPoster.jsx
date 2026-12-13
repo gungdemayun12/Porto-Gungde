@@ -16,7 +16,7 @@ const ACCENTS = {
   'bali-play-golf': '#2FA36B',
   'ubud-digital-creative': '#C9A24B',
   'undangan-digital-sony-dan-dewi': '#D1547F',
-  'receipt-generator': '#3B7BF6',
+  'receipt-generator': '#A83129',
   'zeisa-spa-seminyak-bali': '#C09A72',
   'sari-rasa-qr-ordering': '#E2683C',
   'warung-lestari-pos': '#E0A020',

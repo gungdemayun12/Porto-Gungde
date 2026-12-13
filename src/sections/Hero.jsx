@@ -22,7 +22,7 @@ const SHOTS = [
   { src: '/images/project/opt/audit-gungdev-ai-chatbot-workspace-card.webp', label: 'GungDev chatbot' },
   { src: '/images/project/opt/audit-undangan-digital-sony-dan-dewi-home-card.webp', label: 'Undangan digital' },
   { src: '/images/project/opt/audit-kakluna-bali-trans-home-card.webp', label: 'Kakluna Bali Trans' },
-  { src: '/images/project/opt/audit-receipt-generator-editor-card.webp', label: 'Cetak struk' },
+  { src: '/images/project/opt/audit-receipt-generator-preview-card.webp', label: 'ReceiptKu' },
   { src: '/images/project/opt/audit-bali-bruce-tours-home-card.webp', label: 'Bali Bruce Tours' },
   { src: '/images/project/opt/audit-maikebali-tour-home-card.webp', label: 'Maike Bali Tour' },
   { src: '/images/project/opt/audit-bali-charming-tours-home-card.webp', label: 'Bali Charming Tours' },

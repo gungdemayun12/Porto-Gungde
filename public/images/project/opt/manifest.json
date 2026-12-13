@@ -355,21 +355,29 @@
     "card": "/images/project/opt/audit-meru-jewelry-classes-mobile-card.webp",
     "detail": "/images/project/opt/audit-meru-jewelry-classes-mobile-detail.webp"
   },
-  "audit-receipt-generator-branding.jpg": {
-    "card": "/images/project/opt/audit-receipt-generator-branding-card.webp",
-    "detail": "/images/project/opt/audit-receipt-generator-branding-detail.webp"
+  "audit-receipt-generator-dark-theme.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-dark-theme-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-dark-theme-detail.webp"
   },
-  "audit-receipt-generator-editor.jpg": {
-    "card": "/images/project/opt/audit-receipt-generator-editor-card.webp",
-    "detail": "/images/project/opt/audit-receipt-generator-editor-detail.webp"
+  "audit-receipt-generator-footer.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-footer-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-footer-detail.webp"
   },
   "audit-receipt-generator-items.jpg": {
     "card": "/images/project/opt/audit-receipt-generator-items-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-items-detail.webp"
   },
+  "audit-receipt-generator-mobile-preview.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-mobile-preview-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-mobile-preview-detail.webp"
+  },
   "audit-receipt-generator-mobile.jpg": {
     "card": "/images/project/opt/audit-receipt-generator-mobile-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-mobile-detail.webp"
+  },
+  "audit-receipt-generator-paper-80.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-paper-80-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-paper-80-detail.webp"
   },
   "audit-receipt-generator-payment.jpg": {
     "card": "/images/project/opt/audit-receipt-generator-payment-card.webp",
@@ -379,13 +387,37 @@
     "card": "/images/project/opt/audit-receipt-generator-preview-card.webp",
     "detail": "/images/project/opt/audit-receipt-generator-preview-detail.webp"
   },
-  "audit-receipt-generator-print-settings.jpg": {
-    "card": "/images/project/opt/audit-receipt-generator-print-settings-card.webp",
-    "detail": "/images/project/opt/audit-receipt-generator-print-settings-detail.webp"
+  "audit-receipt-generator-settings-content.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-settings-content-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-settings-content-detail.webp"
   },
-  "audit-receipt-generator-transaction.jpg": {
-    "card": "/images/project/opt/audit-receipt-generator-transaction-card.webp",
-    "detail": "/images/project/opt/audit-receipt-generator-transaction-detail.webp"
+  "audit-receipt-generator-settings-history.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-settings-history-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-settings-history-detail.webp"
+  },
+  "audit-receipt-generator-settings-layout.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-settings-layout-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-settings-layout-detail.webp"
+  },
+  "audit-receipt-generator-settings-paper.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-settings-paper-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-settings-paper-detail.webp"
+  },
+  "audit-receipt-generator-settings-qr.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-settings-qr-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-settings-qr-detail.webp"
+  },
+  "audit-receipt-generator-settings-theme.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-settings-theme-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-settings-theme-detail.webp"
+  },
+  "audit-receipt-generator-store.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-store-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-store-detail.webp"
+  },
+  "audit-receipt-generator-summary.jpg": {
+    "card": "/images/project/opt/audit-receipt-generator-summary-card.webp",
+    "detail": "/images/project/opt/audit-receipt-generator-summary-detail.webp"
   },
   "audit-ubud-day-trip-about.jpg": {
     "card": "/images/project/opt/audit-ubud-day-trip-about-card.webp",
@@ -839,26 +871,6 @@
     "card": "/images/project/opt/posbigtree-9-card.webp",
     "detail": "/images/project/opt/posbigtree-9-detail.webp"
   },
-  "receipt generator1 (1).jpg": {
-    "card": "/images/project/opt/receipt-generator1-1-card.webp",
-    "detail": "/images/project/opt/receipt-generator1-1-detail.webp"
-  },
-  "receipt generator1 (2).jpg": {
-    "card": "/images/project/opt/receipt-generator1-2-card.webp",
-    "detail": "/images/project/opt/receipt-generator1-2-detail.webp"
-  },
-  "receipt generator1 (3).jpg": {
-    "card": "/images/project/opt/receipt-generator1-3-card.webp",
-    "detail": "/images/project/opt/receipt-generator1-3-detail.webp"
-  },
-  "receipt generator1 (4).jpg": {
-    "card": "/images/project/opt/receipt-generator1-4-card.webp",
-    "detail": "/images/project/opt/receipt-generator1-4-detail.webp"
-  },
-  "receipt generator1 (5).jpg": {
-    "card": "/images/project/opt/receipt-generator1-5-card.webp",
-    "detail": "/images/project/opt/receipt-generator1-5-detail.webp"
-  },
   "runtrack-icon.jpg": {
     "card": "/images/project/opt/runtrack-icon-card.webp",
     "detail": "/images/project/opt/runtrack-icon-detail.webp"
@@ -930,38 +942,6 @@
   "spa1 (5).jpg": {
     "card": "/images/project/opt/spa1-5-card.webp",
     "detail": "/images/project/opt/spa1-5-detail.webp"
-  },
-  "ubud-day-trip-featured-tour.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-featured-tour-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-featured-tour-detail.webp"
-  },
-  "ubud-day-trip-gallery-1.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-gallery-1-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-gallery-1-detail.webp"
-  },
-  "ubud-day-trip-home-hero.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-home-hero-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-home-hero-detail.webp"
-  },
-  "ubud-day-trip-monkey-forest.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-monkey-forest-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-monkey-forest-detail.webp"
-  },
-  "ubud-day-trip-tegalalang.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-tegalalang-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-tegalalang-detail.webp"
-  },
-  "ubud-day-trip-temple.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-temple-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-temple-detail.webp"
-  },
-  "ubud-day-trip-ubud.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-ubud-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-ubud-detail.webp"
-  },
-  "ubud-day-trip-waterfall.jpg": {
-    "card": "/images/project/opt/ubud-day-trip-waterfall-card.webp",
-    "detail": "/images/project/opt/ubud-day-trip-waterfall-detail.webp"
   },
   "ubuddigitalcreative1 (1).jpg": {
     "card": "/images/project/opt/ubuddigitalcreative1-1-card.webp",

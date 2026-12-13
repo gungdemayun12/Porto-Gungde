@@ -5,6 +5,7 @@ Audit awal: 2 Desember 2026, dengan bukti DOM dan skrip tersimpan di direktori s
 ## Hasil integrasi dan pengujian
 
 - Integrasi akhir mencakup 79 JPEG terkurasi pada 11 situs, masing-masing 4–12 gambar, termasuk tampilan mobile situs bisnis dan empat scene chatbot. Turunan WebP card/detail dibuat dengan pipeline yang ada.
+- 13 Desember 2026: entri `receipt-generator` diganti dengan ReceiptKu (https://receipt-ku.vercel.app/). Slug dipertahankan agar URL detail tetap stabil. Copy EN/ID ditulis langsung di `src/data/projects.js` dari dokumentasi aplikasi, dan override audit di `publicProjectCopy.js` dihapus. Galeri berisi 16 capture baru (desktop 1440 × 1000, mobile 390 × 844 pada 2x) yang menggantikan empat capture lama; aset `receipt generator1 (1–5)` beserta turunannya dihapus. `npm run images`, `npm run lint`, dan `npm run build` lulus.
 - Alur booking Bali Charming Tours, Bali Bruce Tours, dan Mai Kebali Tour diperiksa pada mesin booking online enam tahap: Product List, Product Details, Shopping Cart, Booking Details, Payment, dan Finish. Charming dan Bruce diuji hingga layar Booking Details/Payment; halaman detail Mai diperiksa dengan tanggal reservasi dan harga IDR. Tidak ada data pribadi, reservasi, atau pembayaran yang dikirim.
 - Copy EN/ID seluruh 11 proyek publik diganti melalui override terpisah `src/data/publicProjectCopy.js`. Pemetaan gambar ada di `src/data/publicProjectImages.js`; UI tidak diubah.
 - Pada 3 Desember 2026, seluruh 11 deskripsi ditinjau ulang terhadap teks live dan disamakan panjangnya (detail EN 104–125 kata, ID 93–117 kata). Form reservasi Bali Play Golf dan Meru berada di halaman detail lapangan/kelas, bukan beranda; Kak Luna memakai daftar harga transfer per destinasi, bukan pembagian zona. Charming, Bruce, dan Mai memakai checkout online enam tahap; pada Mai 25 dari 30 halaman tur menautkan checkout, lima tur berbasis penawaran memakai WhatsApp, dan jalur WhatsApp langsung tetap tersedia.
@@ -348,23 +349,38 @@ Situs: https://merujewelryclasses.com/
 
 ## receipt-generator
 
-Situs: https://receipt-generator-eight-indol.vercel.app/
+Situs: https://receipt-ku.vercel.app/
 
 ### URL yang diperiksa
 
-- https://receipt-generator-eight-indol.vercel.app/ : konten dibaca
+- https://receipt-ku.vercel.app/ : konten dibaca
+- https://receipt-ku.vercel.app/ : tab Input data, Preview & Cetak, dan Pengaturan (enam sub-tab) dibuka
 
 ### Langkah dan batas
 
-- Navigasi dan tujuan tautan diperiksa. Tidak ada formulir transaksi yang dikirim.
-- Tab Input Data dan Preview & Cetak dibuka. Sampel bawaan menampilkan subtotal 281.000, pajak 30.910, total 311.910, pembayaran 200.000, kembalian negatif. Printer/Bluetooth/ekspor dan penyimpanan riwayat tidak diuji.
+- Data uji diisi langsung di formulir: toko Kopi Senja, tiga barang, diskon Rp10.000, PB1 10%, biaya layanan 5%, bayar Rp200.000, total Rp162.150, kembalian Rp37.850. QR berisi https://kopisenja.id/menu, barcode aktif, nomor antrean A-012.
+- Pratinjau kertas 58 mm dan 80 mm diambil, termasuk tema terang, tema gelap, dan tampilan seluler 390 px.
+- Tiga struk disimpan untuk menampilkan riwayat, lalu formulir dikembalikan ke data uji. Tidak ada printer Bluetooth yang dihubungkan dan tidak ada cetak fisik, ekspor PNG, ekspor/impor JSON, maupun reset data yang dijalankan.
+- Cetak ESC/POS, kompatibilitas Web Bluetooth, dan hasil ekspor gambar tidak diklaim teruji; bagian tersebut dijelaskan dari dokumentasi aplikasi.
 
 ### Bukti tampilan
 
-- `public/images/project/web/audit-receipt-generator-branding.jpg`
-- `public/images/project/web/audit-receipt-generator-items.jpg`
 - `public/images/project/web/audit-receipt-generator-preview.jpg`
-- `public/images/project/web/audit-receipt-generator-transaction.jpg`
+- `public/images/project/web/audit-receipt-generator-summary.jpg`
+- `public/images/project/web/audit-receipt-generator-store.jpg`
+- `public/images/project/web/audit-receipt-generator-items.jpg`
+- `public/images/project/web/audit-receipt-generator-payment.jpg`
+- `public/images/project/web/audit-receipt-generator-footer.jpg`
+- `public/images/project/web/audit-receipt-generator-paper-80.jpg`
+- `public/images/project/web/audit-receipt-generator-dark-theme.jpg`
+- `public/images/project/web/audit-receipt-generator-settings-theme.jpg`
+- `public/images/project/web/audit-receipt-generator-settings-layout.jpg`
+- `public/images/project/web/audit-receipt-generator-settings-content.jpg`
+- `public/images/project/web/audit-receipt-generator-settings-paper.jpg`
+- `public/images/project/web/audit-receipt-generator-settings-qr.jpg`
+- `public/images/project/web/audit-receipt-generator-settings-history.jpg`
+- `public/images/project/web/audit-receipt-generator-mobile.jpg`
+- `public/images/project/web/audit-receipt-generator-mobile-preview.jpg`
 
 ## ubud-digital-creative
 

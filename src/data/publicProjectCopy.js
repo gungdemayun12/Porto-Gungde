@@ -36,14 +36,6 @@ export const publicProjectCopy = {
     ['Opening invitation cover', 'Event panel with venue and Google Maps directions', 'Photo gallery and gift note', 'RSVP form with Hadir/Tidak Hadir and guest message'],
     ['Sampul pembuka undangan', 'Panel acara dengan lokasi dan petunjuk arah Google Maps', 'Galeri foto dan catatan hadiah', 'Formulir RSVP Hadir/Tidak Hadir dengan ucapan tamu']),
 
-  'receipt-generator': entry(
-    'A browser receipt editor with store branding, item and tax controls, payment fields, and a separate thermal-style preview.',
-    'Editor struk di browser dengan identitas toko, pengaturan barang dan pajak, kolom pembayaran, serta pratinjau bergaya thermal terpisah.',
-    'Cetak Struk Online separates Input Data from Preview & Cetak. The editor exposes logo upload or text, logo shape and size, store headers, cashier and customer details, transaction labels, line items, discounts, tax, service charge, payment method, loyalty points, social media, Wi-Fi, and footer text. The preview renders the supplied sample items and totals in a narrow receipt layout.\n\nPrint and Bluetooth controls sit beside paper-width and font indicators, and the sample data can be replaced with real store details. The audit switched between editing and preview without connecting a printer, saving a receipt, or taking a payment. Physical printing, Bluetooth compatibility, and export output are therefore not claimed as tested.',
-    'Cetak Struk Online memisahkan Input Data dari Preview & Cetak. Editor menyediakan unggah logo atau teks, bentuk dan ukuran logo, header toko, data kasir dan pelanggan, label transaksi, barang, diskon, pajak, biaya layanan, metode pembayaran, poin loyalitas, media sosial, Wi-Fi, dan teks footer. Pratinjau merender contoh barang serta total dalam tata letak struk yang sempit.\n\nKontrol cetak dan Bluetooth berada di samping indikator lebar kertas dan font. Audit berpindah antara editor dan pratinjau tanpa menghubungkan printer, menyimpan struk, atau menerima pembayaran. Cetak fisik, kompatibilitas Bluetooth, dan hasil ekspor karena itu tidak diklaim telah diuji.',
-    ['Separate editing and preview tabs', 'Logo, store header, cashier, and customer fields', 'Items, discount, tax, service, and payment controls', 'Loyalty, social media, Wi-Fi, and footer options', 'Visible print and Bluetooth controls'],
-    ['Tab editor dan pratinjau terpisah', 'Kolom logo, header toko, kasir, dan pelanggan', 'Kontrol barang, diskon, pajak, layanan, dan pembayaran', 'Opsi loyalitas, media sosial, Wi-Fi, dan footer', 'Kontrol cetak dan Bluetooth yang terlihat']),
-
   'zeisa-spa-seminyak-bali': entry(
     'A Seminyak spa menu with ten treatments, duration-based prices, two combined packages, mobile spa details, and WhatsApp enquiries.',
     'Menu spa Seminyak dengan sepuluh perawatan, harga berdasarkan durasi, dua paket gabungan, informasi mobile spa, dan pertanyaan melalui WhatsApp.',
