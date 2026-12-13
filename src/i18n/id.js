@@ -16,7 +16,7 @@ const id = {
 
   // Hero
   hero: {
-    badge: 'Sedang menerima proyek baru',
+    badge: 'Tersedia untuk proyek',
     name: 'Gungde Mayun',
     roleLead: 'Web Developer',
     roleEmphasis: 'Digital Marketer',

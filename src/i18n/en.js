@@ -16,7 +16,7 @@ const en = {
 
   // Hero
   hero: {
-    badge: 'Currently taking on new projects',
+    badge: 'Available for work',
     name: 'Gungde Mayun',
     roleLead: 'Web Developer',
     roleEmphasis: 'Digital Marketer',

@@ -28,6 +28,9 @@ function ProjectCard({ project, lang, onClick, index }) {
   const isApp = Boolean(project.mobileApp);
   const canDownload = isApp && Boolean(project.downloadUrl);
   const category = categoryLabel(project.category, lang);
+  const role = typeof project.role === 'object'
+    ? (project.role[lang] || project.role.en)
+    : project.role;
 
   const activate = () => onClick();
 
@@ -46,6 +49,7 @@ function ProjectCard({ project, lang, onClick, index }) {
         }
       }}
     >
+      {/* ── Thumbnail / App Preview ── */}
       <div className="project-card__media">
         {isApp ? (
           <MobileAppPreview
@@ -61,16 +65,33 @@ function ProjectCard({ project, lang, onClick, index }) {
             wrapperClassName="project-card__image"
           />
         )}
+
+        {/* Category pill top-left */}
         <span className="project-card__cat">{category}</span>
+
+        {/* Year badge top-right */}
+        <span className="project-card__year-badge" aria-hidden="true">
+          {project.year}
+        </span>
+
+        {/* Hover overlay — "View project" call-to-action */}
+        <div className="project-card__overlay" aria-hidden="true">
+          <span className="project-card__overlay-cta">
+            {lang === 'id' ? 'Lihat proyek' : 'View project'}
+            <Icon className="fa-solid fa-arrow-up-right" />
+          </span>
+        </div>
       </div>
 
+      {/* ── Card body ── */}
       <div className="project-card__body">
-        <div className="project-card__meta">
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <span>{project.year}</span>
-        </div>
+        {/* Index line */}
+        <span className="project-card__idx" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
 
         <h3 className="project-card__title">{title}</h3>
+
         <p className="project-card__summary">{summary}</p>
 
         <div className="project-card__foot">
