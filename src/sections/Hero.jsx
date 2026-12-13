@@ -1,10 +1,14 @@
 /**
- * Hero — teks di tengah, di atas pita screenshot proyek yang melintang diagonal.
+ * Hero — editorial magazine layout.
  *
- * Pembeda dari tata letak dinding biasa: papan screenshot dimiringkan sedikit
- * (seperti gulungan film), tiap baris bergeser perlahan ke samping dengan
- * kecepatan berbeda, tile dibingkai sebagai kartu membulat, dan sapuan tengah
- * berbentuk pita horizontal agar teks tetap lapang dan terbaca.
+ * Satu layar penuh vertikal:
+ * - Badge di kiri atas, tepat di bawah navbar (tidak ada gap kosong)
+ * - Nama raksasa tumbuh dari bawah, mengisi ruang tengah-bawah
+ * - Divider row: peran + tahun
+ * - Ticker strip: proyek berjalan horizontal
+ * - Blok bawah: deskripsi + CTA kiri, meta kanan
+ *
+ * Dials: ENERGY 3 / RHYTHM 2 / MOTION 2
  */
 import Button from '../components/ui/Button';
 import Icon from '../components/ui/Icon';
@@ -12,113 +16,138 @@ import { whatsappLink } from '../data/contact';
 import { useLang } from '../hooks/useLang';
 import './Hero.css';
 
-const SHOTS = [
-  { src: '/images/project/opt/audit-ubud-day-trip-home-card.webp', label: 'Ubud Day Trip' },
-  { src: '/images/project/opt/audit-bali-play-golf-home-card.webp', label: 'Bali Play Golf' },
-  { src: '/images/project/opt/audit-ubud-digital-creative-home-card.webp', label: 'Ubud Digital Creative' },
-  { src: '/images/project/opt/audit-zeisa-spa-seminyak-bali-home-card.webp', label: 'Zeisa Spa Seminyak' },
-  { src: '/images/project/opt/audit-meru-jewelry-classes-home-card.webp', label: 'Meru Jewelry Classes' },
-  { src: '/images/project/opt/casa-luma-dashboard-card.webp', label: 'Casa Luma' },
-  { src: '/images/project/opt/audit-gungdev-ai-chatbot-workspace-card.webp', label: 'GungDev chatbot' },
-  { src: '/images/project/opt/audit-undangan-digital-sony-dan-dewi-home-card.webp', label: 'Undangan digital' },
-  { src: '/images/project/opt/audit-kakluna-bali-trans-home-card.webp', label: 'Kakluna Bali Trans' },
-  { src: '/images/project/opt/audit-receipt-generator-preview-card.webp', label: 'ReceiptKu' },
-  { src: '/images/project/opt/audit-bali-bruce-tours-home-card.webp', label: 'Bali Bruce Tours' },
-  { src: '/images/project/opt/audit-maikebali-tour-home-card.webp', label: 'Maike Bali Tour' },
-  { src: '/images/project/opt/audit-bali-charming-tours-home-card.webp', label: 'Bali Charming Tours' },
+/** Proyek untuk ticker strip */
+const TICKER_ITEMS = [
+  { label: 'Bali Play Golf' },
+  { label: 'Ubud Day Trip' },
+  { label: 'Casa Luma' },
+  { label: 'Zeisa Spa Seminyak' },
+  { label: 'Meru Jewelry' },
+  { label: 'ReceiptKu' },
+  { label: 'Bali Bruce Tours' },
+  { label: 'GungDev Chatbot' },
+  { label: 'Kakluna Bali Trans' },
+  { label: 'Undangan Digital' },
 ];
 
-const POSITIONS = ['16% 20%', '50% 32%', '82% 24%', '28% 70%', '72% 64%', '48% 84%'];
-const ZOOMS = [1.04, 1.16, 1.1, 1.2, 1.08, 1.14];
-const TILES_PER_ROW = 14;
-const ROW_COUNT = 8;
+function TickerSep() {
+  return <span className="hero__ticker-sep" aria-hidden="true" />;
+}
 
-const ROWS = Array.from({ length: ROW_COUNT }, (_, row) => ({
-  dir: row % 2 === 0 ? -1 : 1,
-  sway: `${26 + row * 4}s`,
-  brick: row % 2 === 1,
-  tiles: Array.from({ length: TILES_PER_ROW }, (_, index) => {
-    const shot = SHOTS[(index + row * 5) % SHOTS.length];
-    return {
-      ...shot,
-      id: `${row}-${index}`,
-      pos: POSITIONS[(index + row) % POSITIONS.length],
-      zoom: ZOOMS[(index + row * 2) % ZOOMS.length],
-    };
-  }),
-}));
+function TickerSet() {
+  return (
+    <span className="hero__ticker-set" aria-hidden="true">
+      {TICKER_ITEMS.map((item, i) => (
+        <span key={i} className="hero__ticker-item">
+          {item.label}
+          <TickerSep />
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export default function Hero() {
   const { t } = useLang();
-  const [firstName, ...restName] = t.hero.name.split(' ');
-  const lastName = restName.join(' ');
   const waLink = whatsappLink(t.contact.whatsappTemplate);
+
+  /* Pisah nama: "Gungde Mayun" → first="Gungde", last="Mayun" */
+  const [firstName, ...restParts] = t.hero.name.split(' ');
+  const lastName = restParts.join(' ');
 
   return (
     <section id="hero" className="hero" aria-labelledby="hero-heading">
-      <div className="hero__gallery" aria-hidden="true">
-        {ROWS.map((row, rowIndex) => (
-          <div
-            key={rowIndex}
-            className={`hero__row${row.brick ? ' hero__row--brick' : ''}`}
-            style={{ '--dir': row.dir, '--sway': row.sway }}
-          >
-            {row.tiles.map((tile) => (
-              <figure key={tile.id} className="hero__tile">
-                <img
-                  src={tile.src}
-                  alt=""
-                  width="640"
-                  height="444"
-                  draggable="false"
-                  decoding="async"
-                  loading={rowIndex < 5 ? 'eager' : 'lazy'}
-                  fetchPriority={rowIndex === 0 ? 'high' : 'low'}
-                  style={{ '--pos': tile.pos, '--zoom': tile.zoom }}
-                />
-              </figure>
-            ))}
-          </div>
-        ))}
-      </div>
 
-      <div className="hero__content">
-        <p className="hero__eyebrow">
-          <span className="hero__eyebrow-rule" aria-hidden="true" />
-          {t.hero.badge}
-          <span className="hero__eyebrow-rule" aria-hidden="true" />
-        </p>
+      {/* Dot grid background */}
+      <div className="hero__dots" aria-hidden="true" />
 
-        <h1 id="hero-heading" className="hero__title" aria-label={t.hero.name}>
-          <span className="hero__title-lead">{firstName}</span>
-          {lastName ? <span className="hero__title-accent">{lastName}</span> : null}
-        </h1>
+      {/* Accent line diagonal */}
+      <div className="hero__accent-line" aria-hidden="true" />
 
-        <p className="hero__lede">
-          {t.hero.roleLead}
-          {' & '}
-          <em>{t.hero.roleEmphasis}</em>
-        </p>
+      <div className="hero__inner">
 
-        <p className="hero__desc">{t.hero.description}</p>
-
-        <div className="hero__actions">
-          <Button variant="primary" href="#projects" className="hero-btn">
-            {t.hero.ctaPrimary}
-            <Icon className="fa-solid fa-arrow-right hero-btn__icon" aria-hidden="true" />
-          </Button>
-          <Button variant="outline" href={waLink} target="_blank" rel="noopener noreferrer" className="hero-btn">
-            {t.hero.ctaSecondary}
-            <Icon className="fa-brands fa-whatsapp hero-btn__icon" aria-hidden="true" />
-          </Button>
+        {/* Badge / eyebrow — tepat di bawah navbar */}
+        <div className="hero__eyebrow">
+          <span className="hero__badge">
+            <span className="hero__badge-dot" aria-hidden="true" />
+            {t.hero.badge}
+          </span>
         </div>
 
-        <p className="hero__meta">
-          <span>{t.hero.location}</span>
-          <span className="hero__meta-dot" aria-hidden="true" />
-          <a href={t.hero.latestProjectHref}>{t.hero.latestProject}</a>
-        </p>
+        {/* Spacer fleksibel — mendorong nama ke bawah */}
+        <div className="hero__spacer" aria-hidden="true" />
+
+        {/* Headline: nama kecil di atas, nama besar serif italic di bawah */}
+        <h1 id="hero-heading" className="hero__title" aria-label={t.hero.name}>
+          <span className="hero__title-top">{firstName}</span>
+          <span className="hero__title-main">{lastName}</span>
+        </h1>
+
+        {/* Divider row: peran + tahun */}
+        <div className="hero__divider" aria-hidden="true">
+          <span className="hero__role">{t.hero.roleLead}</span>
+          <span className="hero__role-sep" />
+          <span className="hero__role">{t.hero.roleEmphasis}</span>
+          <span className="hero__year">© {new Date().getFullYear()}</span>
+        </div>
+
+        {/* Ticker strip — proyek-proyek berjalan */}
+        <div className="hero__ticker-wrap" aria-label="Selected projects">
+          <div className="hero__ticker">
+            {/* Dua set untuk infinite loop */}
+            <TickerSet />
+            <TickerSet />
+          </div>
+        </div>
+
+        {/* Blok bawah: deskripsi + CTA kiri, meta kanan */}
+        <div className="hero__bottom">
+          <div>
+            <p className="hero__desc">
+              {t.hero.description}
+            </p>
+            <div className="hero__actions">
+              <Button variant="primary" href="#projects" className="hero-btn">
+                {t.hero.ctaPrimary}
+                <Icon className="fa-solid fa-arrow-right hero-btn__icon" aria-hidden="true" />
+              </Button>
+              <Button
+                variant="outline"
+                href={waLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-btn"
+              >
+                {t.hero.ctaSecondary}
+                <Icon className="fa-brands fa-whatsapp hero-btn__icon" aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Meta stack: lokasi + proyek terbaru */}
+          <div className="hero__meta-stack">
+            <span className="hero__meta-item">
+              <Icon className="fa-solid fa-location-dot hero__meta-icon" aria-hidden="true" />
+              {t.hero.location}
+            </span>
+            <a
+              href={t.hero.latestProjectHref}
+              className="hero__meta-item"
+            >
+              <Icon className="fa-solid fa-arrow-up-right-from-square hero__meta-icon" aria-hidden="true" />
+              {t.hero.latestProject}
+            </a>
+          </div>
+        </div>
+
       </div>
+
+      {/* Scroll cue */}
+      <div className="hero__scroll-cue" aria-hidden="true">
+        <div className="hero__scroll-line" />
+        <span>scroll</span>
+      </div>
+
     </section>
   );
 }

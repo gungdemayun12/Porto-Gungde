@@ -1,15 +1,14 @@
-/**
- * Stats — baris 4 statistik dengan animasi CountUp
- * Menggunakan counter sederhana yang diaktifkan saat terlihat di viewport.
- */
+// Refactored: replaced Tailwind utility chains with semantic BEM classes; added useScrollReveal on section.
 import { useState, useEffect, useRef } from 'react';
 import { useLang } from '../hooks/useLang';
 import { useInView } from '../hooks/useInView';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import { statsData } from '../data/stats';
 
 /**
- * CountUpNumber — angka yang naik dari 0 ke target saat terlihat
+ * CountUpNumber — counts from 0 to `end` when the element enters the viewport.
+ * Logic is unchanged from the original; only the output markup uses semantic classes.
  */
 function CountUpNumber({ end, suffix = '', duration = 2000 }) {
   const [count, setCount] = useState(0);
@@ -21,9 +20,7 @@ function CountUpNumber({ end, suffix = '', duration = 2000 }) {
     if (!isInView || hasAnimated.current) return;
     hasAnimated.current = true;
 
-    // Jika reduced motion, langsung tampilkan angka akhir
     if (prefersReduced) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCount(end);
       return;
     }
@@ -32,44 +29,40 @@ function CountUpNumber({ end, suffix = '', duration = 2000 }) {
     const animate = (currentTime) => {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-
-      // Easing ease-out
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.round(eased * end));
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
+      if (progress < 1) requestAnimationFrame(animate);
     };
 
     requestAnimationFrame(animate);
   }, [isInView, end, duration, prefersReduced]);
 
   return (
-    <span ref={ref} className="text-5xl lg:text-6xl font-heading font-normal gradient-gold-text tabular-nums tracking-tight">
+    <span ref={ref} className="stats-num">
       {count}{suffix}
     </span>
   );
 }
 
-// Data statistik — dihitung dari projectsData (lihat src/data/stats.js),
-// jadi angkanya selalu sama dengan jumlah proyek yang benar-benar tampil.
-
 export default function Stats() {
   const { t } = useLang();
+  const sectionRef = useScrollReveal();
 
   return (
-    <section className="py-16 lg:py-20 border-y border-border bg-surface/50" aria-label="Statistics">
-      <div className="container-main">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+    <section
+      className="stats-section"
+      aria-label="Statistics"
+      ref={sectionRef}
+    >
+        <div className="stats-grid">
           {statsData.map((stat) => (
-            <div key={stat.key} className="text-center">
+            <div key={stat.key} className="stats-item">
               <CountUpNumber end={stat.value} suffix={stat.suffix} />
-              <p className="text-muted text-sm font-medium mt-2">{t.stats[stat.key]}</p>
+              <span className="stats-num__line" aria-hidden="true" />
+              <p className="stats-label">{t.stats[stat.key]}</p>
             </div>
           ))}
         </div>
-      </div>
     </section>
   );
 }
